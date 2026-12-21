@@ -14,6 +14,8 @@ repo-defined `data-qa` / `data-row-id` hooks for the typed fields. They are not 
 | `cases/<case-id>/feed.json` | Independent reference feed (canonical numbers, explicit ISO currency) for UI-vs-feed reconciliation. |
 | `cases/<case-id>/case.json` | Policy (reference date, staleness limit, tolerances) and **labels** (expected verdict and error codes). Labels are read only by tests and scorers. |
 | `ui-only/scope-leak.html` | Page with a second section outside the suggestions region, used to show the legacy positive-dynamic XPath is not scoped. |
+| `explanations/<case-id>/*.json` | **Replay** explanations (schema `grounded-explanation/v1`), written by hand in this session to exercise the evidence verifier: grounded, sentinel numeric errors, advice language, incomplete, wrong row, uncited number, abstain. None is the output of a model call (`provenance.model_call: false`). |
+| `explanations/labels.json` | Expected verifier decision and reason codes per replay explanation. Labelled by the implementation agent (Claude) in this session; not yet reviewed by Slava. |
 
 Every row has a stable `row_id`; findings and explanations cite those ids, and each row keeps its source file and
 locator (CSV line, workbook row, JSON path) so a cited value can be traced back to the exact fixture row.
@@ -25,5 +27,19 @@ locator (CSV line, workbook row, JSON path) so a cited value can be traced back 
 | `stale-mismatch-2026-12-04` | FAIL | STALE_SNAPSHOT, CURRENCY_MISMATCH, SIGN_MISMATCH |
 | `missing-data-2026-12-18` | FAIL | DUPLICATE_TICKER, MISSING_AS_OF, MISSING_PRICE, MISSING_CHANGE |
 | `sign-error-2026-12-18` | FAIL | SIGN_MISMATCH ×2 |
+
+| Replay explanation | Expected decision | Expected reasons |
+|---|---|---|
+| `fresh-2026-12-18/grounded` | ACCEPTED | — |
+| `stale-mismatch-2026-12-04/grounded` | ACCEPTED | — |
+| `stale-mismatch-2026-12-04/sentinel-sign-flip` | REJECTED | EVIDENCE_VALUE_MISMATCH (feed change % cited +2.11, evidence -2.11) |
+| `stale-mismatch-2026-12-04/sentinel-currency-swap` | REJECTED | EVIDENCE_VALUE_MISMATCH (EUR/USD swapped) |
+| `stale-mismatch-2026-12-04/sentinel-text-sign` | REJECTED | TEXT_SIGN_CONFLICT (text drops the minus sign) |
+| `stale-mismatch-2026-12-04/advice-language` | REJECTED | POLICY_VIOLATION |
+| `stale-mismatch-2026-12-04/incomplete` | REJECTED | INCOMPLETE_COVERAGE |
+| `stale-mismatch-2026-12-04/misattributed-row` | REJECTED | UNKNOWN_ROW |
+| `stale-mismatch-2026-12-04/uncited-number` | REJECTED | UNSUPPORTED_MENTION |
+| `missing-data-2026-12-18/abstain` | ACCEPTED | — |
+| `missing-data-2026-12-18/should-have-abstained` | REJECTED | EVIDENCE_VALUE_MISMATCH, MUST_ABSTAIN |
 
 Changing any value here is a dataset change: bump the folder version (`v2`) rather than editing `v1` in place.

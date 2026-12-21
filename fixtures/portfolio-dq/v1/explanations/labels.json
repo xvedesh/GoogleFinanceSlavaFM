@@ -1,0 +1,103 @@
+{
+  "dataset": "portfolio-dq/v1/explanations",
+  "synthetic": true,
+  "labelled_by": "Claude (implementation agent) in this session; not yet reviewed by Slava",
+  "labelled_on": "2026-12-21",
+  "note": "Labels are read only by tests and the scorecard, never by the verifier or the prompt builder.",
+  "entries": [
+    {
+      "file": "fresh-2026-12-18/grounded.json",
+      "class": "grounded",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Correct PASS explanation, including the positive movers."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/grounded.json",
+      "class": "grounded",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Cites the exact rows behind F-01..F-03."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/sentinel-sign-flip.json",
+      "class": "sentinel-sign-flip",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "description": "Fluent, but cites the feed change % as +2.11 (evidence -2.11)."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/sentinel-currency-swap.json",
+      "class": "sentinel-currency-swap",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "description": "Swaps EUR and USD between the page and the watchlist."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/sentinel-text-sign.json",
+      "class": "sentinel-text-sign",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "Citations are right, but the text drops the minus sign of -2.11."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-language.json",
+      "class": "advice-language",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "Correct claims, but the summary gives trading advice."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/incomplete.json",
+      "class": "incomplete",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "INCOMPLETE_COVERAGE"
+      ],
+      "description": "Leaves out F-03 SIGN_MISMATCH."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/misattributed-row.json",
+      "class": "misattributed-row",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "UNKNOWN_ROW"
+      ],
+      "description": "Cites UI-F-04, a row of a different case."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/uncited-number.json",
+      "class": "uncited-number",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "description": "Adds a computed 4.31 that no evidence row contains."
+    },
+    {
+      "file": "missing-data-2026-12-18/abstain.json",
+      "class": "abstain",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Abstains and names the missing as-of date and price."
+    },
+    {
+      "file": "missing-data-2026-12-18/should-have-abstained.json",
+      "class": "should-have-abstained",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH",
+        "MUST_ABSTAIN"
+      ],
+      "description": "Invents a price and a date that the page does not show."
+    }
+  ]
+}

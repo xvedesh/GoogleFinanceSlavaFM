@@ -1,0 +1,92 @@
+{
+  "schema_version": "grounded-explanation/v1",
+  "explanation_id": "fresh-grounded",
+  "case_id": "fresh-2026-12-18",
+  "status": "EXPLAINED",
+  "abstain_reason": null,
+  "summary": "The snapshot passed every data-quality check.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "about": "NO_FINDINGS",
+      "text": "All 6 of 6 watchlist tickers are shown, and the snapshot dated 2026-12-18 is 3 days old, within the 3-day limit.",
+      "citations": [
+        {
+          "row_id": "REPORT",
+          "field": "verdict",
+          "value": "PASS"
+        },
+        {
+          "row_id": "REPORT",
+          "field": "present_count",
+          "value": "6"
+        },
+        {
+          "row_id": "REPORT",
+          "field": "watchlist_count",
+          "value": "6"
+        },
+        {
+          "row_id": "UI-F-00",
+          "field": "as_of",
+          "value": "2026-12-18"
+        },
+        {
+          "row_id": "REPORT",
+          "field": "ui_age_days",
+          "value": "3"
+        },
+        {
+          "row_id": "POLICY",
+          "field": "max_age_days",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "about": "NO_FINDINGS",
+      "text": "Two watchlist tickers had a positive daily change: SYN-ALFA at +1.01% and SYN-CHRL at +0.40%.",
+      "citations": [
+        {
+          "row_id": "REPORT",
+          "field": "verdict",
+          "value": "PASS"
+        },
+        {
+          "row_id": "REPORT",
+          "field": "positive_count",
+          "value": "2"
+        },
+        {
+          "row_id": "UI-F-01",
+          "field": "symbol",
+          "value": "SYN-ALFA"
+        },
+        {
+          "row_id": "UI-F-01",
+          "field": "change_percent",
+          "value": "1.01"
+        },
+        {
+          "row_id": "UI-F-03",
+          "field": "symbol",
+          "value": "SYN-CHRL"
+        },
+        {
+          "row_id": "UI-F-03",
+          "field": "change_percent",
+          "value": "0.40"
+        }
+      ]
+    }
+  ],
+  "missing_evidence": [],
+  "provenance": {
+    "producer": "replay-fixture",
+    "authored_by": "Claude (implementation agent), written by hand in this session",
+    "authored_on": "2026-12-21",
+    "model_call": false,
+    "note": "Synthetic replay fixture. Not the output of a live model call."
+  }
+}

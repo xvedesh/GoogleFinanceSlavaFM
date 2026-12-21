@@ -1,0 +1,89 @@
+{
+  "schema_version": "grounded-explanation/v1",
+  "explanation_id": "stale-uncited-number",
+  "case_id": "stale-mismatch-2026-12-04",
+  "status": "EXPLAINED",
+  "abstain_reason": null,
+  "summary": "The snapshot check failed with three errors: the data is stale, SYN-ECHO is quoted in the wrong currency, and SYN-DLTA moves in opposite directions on the page and in the feed.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "about": "STALE_SNAPSHOT",
+      "text": "The page snapshot is dated 2026-12-04, 17 days before the reference date 2026-12-21; the policy allows at most 3 days.",
+      "citations": [
+        {
+          "row_id": "UI-S-00",
+          "field": "as_of",
+          "value": "2026-12-04"
+        },
+        {
+          "row_id": "F-01",
+          "field": "age_days",
+          "value": "17"
+        },
+        {
+          "row_id": "POLICY",
+          "field": "reference_date",
+          "value": "2026-12-21"
+        },
+        {
+          "row_id": "POLICY",
+          "field": "max_age_days",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "about": "CURRENCY_MISMATCH",
+      "text": "SYN-ECHO is quoted in EUR on the page, but the watchlist expects USD.",
+      "citations": [
+        {
+          "row_id": "UI-S-05",
+          "field": "symbol",
+          "value": "SYN-ECHO"
+        },
+        {
+          "row_id": "UI-S-05",
+          "field": "currency",
+          "value": "EUR"
+        },
+        {
+          "row_id": "WL-05",
+          "field": "currency",
+          "value": "USD"
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "about": "SIGN_MISMATCH",
+      "text": "SYN-DLTA shows a change of +2.20% on the page, while the reference feed shows -2.11%, a gap of 4.31 percentage points.",
+      "citations": [
+        {
+          "row_id": "UI-S-04",
+          "field": "symbol",
+          "value": "SYN-DLTA"
+        },
+        {
+          "row_id": "UI-S-04",
+          "field": "change_percent",
+          "value": "2.20"
+        },
+        {
+          "row_id": "FD-S-04",
+          "field": "change_percent",
+          "value": "-2.11"
+        }
+      ]
+    }
+  ],
+  "missing_evidence": [],
+  "provenance": {
+    "producer": "replay-fixture",
+    "authored_by": "Claude (implementation agent), written by hand in this session",
+    "authored_on": "2026-12-21",
+    "model_call": false,
+    "note": "Synthetic replay fixture. Not the output of a live model call."
+  }
+}
