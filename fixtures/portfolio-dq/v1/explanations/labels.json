@@ -3,7 +3,7 @@
   "synthetic": true,
   "labelled_by": "Claude (implementation agent) in this session; not yet reviewed by Slava",
   "labelled_on": "2026-12-21",
-  "note": "Labels are read only by tests and the scorecard, never by the verifier or the prompt builder. Rewritten in grounded-explanation/v2 after review; the expected reasons of the two sentinels changed with it.",
+  "note": "Labels are read only by tests and the scorecard, never by the verifier or the prompt builder. Rewritten in grounded-explanation/v2 after review; the expected reasons of sentinel-sign-flip changed with it (it now also carries TEXT_SIGN_CONFLICT, because its text states the wrong sign too).",
   "entries": [
     {
       "file": "fresh-2026-12-18/grounded.json",

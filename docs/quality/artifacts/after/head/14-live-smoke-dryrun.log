@@ -27,12 +27,12 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.runners.CukesRunner
-Dec 21, 2026 7:07:00 AM net.masterthought.cucumber.ReportParser parseJsonFiles
-INFO: File '%USERPROFILE%\AppData\Local\Temp\cucumber5592462244261064972.json' contains 1 feature(s)
+Dec 21, 2026 8:09:43 AM net.masterthought.cucumber.ReportParser parseJsonFiles
+INFO: File '%USERPROFILE%\AppData\Local\Temp\cucumber1586429447410504659.json' contains 1 feature(s)
 SLF4J(W): No SLF4J providers were found.
 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.022 s - in com.runners.CukesRunner
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.978 s - in com.runners.CukesRunner
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -44,6 +44,6 @@ SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  4.303 s
-[INFO] Finished at: 2026-12-21T07:07:00-08:00
+[INFO] Total time:  4.057 s
+[INFO] Finished at: 2026-12-21T08:09:44-08:00
 [INFO] ------------------------------------------------------------------------

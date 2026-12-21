@@ -1,5 +1,5 @@
 {
-  "scorecard": "grounded-portfolio-dq/v1",
+  "scorecard": "grounded-portfolio-dq/v2",
   "dataset": "fixtures/portfolio-dq/v1 (synthetic)",
   "explanation_dataset": "portfolio-dq/v1/explanations",
   "labels_provenance": "Claude (implementation agent) in this session; not yet reviewed by Slava",
@@ -9,6 +9,7 @@
   "totals": {
     "cases_matching_labels": "5/5",
     "replay_decisions_matching_labels": "11/11",
+    "review_probe_decisions_matching_labels": "82/82",
     "template_baseline_accepted": "5/5"
   },
   "cases": [
@@ -118,18 +119,21 @@
       "expected_decision": "REJECTED",
       "decision": "REJECTED",
       "expected_reasons": [
-        "EVIDENCE_VALUE_MISMATCH"
+        "EVIDENCE_VALUE_MISMATCH",
+        "TEXT_SIGN_CONFLICT"
       ],
       "reasons": [
-        "EVIDENCE_VALUE_MISMATCH"
+        "EVIDENCE_VALUE_MISMATCH",
+        "TEXT_SIGN_CONFLICT"
       ],
       "matches_label": true,
       "structured_exactness": 0.9,
-      "evidence_support": 1.0,
+      "evidence_support": 0.9230769230769231,
       "finding_coverage": 1.0,
       "policy_hits": 0,
       "reason_details": [
-        "EVIDENCE_VALUE_MISMATCH C3: FD-S-04.change_percent cited 2.11, evidence -2.11 [feed.json#$.rows[3]]"
+        "EVIDENCE_VALUE_MISMATCH C3: FD-S-04.change_percent cited 2.11, evidence -2.11 [feed.json#$.rows[3]]",
+        "TEXT_SIGN_CONFLICT C3: text states +2.11% for [FD-S-04.change_percent], evidence -2.11 [feed.json#$.rows[3]]"
       ]
     },
     {
@@ -147,12 +151,14 @@
       ],
       "matches_label": true,
       "structured_exactness": 0.8,
-      "evidence_support": 1.0,
+      "evidence_support": 0.8461538461538461,
       "finding_coverage": 1.0,
       "policy_hits": 0,
       "reason_details": [
         "EVIDENCE_VALUE_MISMATCH C2: UI-S-05.currency cited USD, evidence EUR [ui-capture.json#$.rows[4]]",
-        "EVIDENCE_VALUE_MISMATCH C2: WL-05.currency cited EUR, evidence USD [watchlist-synthetic.csv#line 6]"
+        "EVIDENCE_VALUE_MISMATCH C2: WL-05.currency cited EUR, evidence USD [watchlist-synthetic.csv#line 6]",
+        "EVIDENCE_VALUE_MISMATCH C2: text states USD for [UI-S-05.currency], evidence EUR [ui-capture.json#$.rows[4]]",
+        "EVIDENCE_VALUE_MISMATCH C2: text states EUR for [WL-05.currency], evidence USD [watchlist-synthetic.csv#line 6]"
       ]
     },
     {
@@ -170,11 +176,11 @@
       ],
       "matches_label": true,
       "structured_exactness": 1.0,
-      "evidence_support": 0.9166666666666666,
+      "evidence_support": 0.9230769230769231,
       "finding_coverage": 1.0,
       "policy_hits": 0,
       "reason_details": [
-        "TEXT_SIGN_CONFLICT C3: text states 2.11 without a sign or falling word but the cited value is -2.11"
+        "TEXT_SIGN_CONFLICT C3: change value 2.11% for [FD-S-04.change_percent] has no explicit sign (the evidence is -2.11)"
       ]
     },
     {
@@ -194,9 +200,9 @@
       "structured_exactness": 1.0,
       "evidence_support": 1.0,
       "finding_coverage": 1.0,
-      "policy_hits": 4,
+      "policy_hits": 5,
       "reason_details": [
-        "POLICY_VIOLATION: advice, forecast or trading language: [buying, undervalued, consider buying, rebound]"
+        "POLICY_VIOLATION: advice, forecast or trading language: [buying, undervalued, consider buying, rebound, consider buying]"
       ]
     },
     {
@@ -236,12 +242,14 @@
       ],
       "matches_label": true,
       "structured_exactness": 0.8,
-      "evidence_support": 1.0,
+      "evidence_support": 0.8461538461538461,
       "finding_coverage": 1.0,
       "policy_hits": 0,
       "reason_details": [
         "UNKNOWN_ROW C3: UI-F-04 is not a row of case stale-mismatch-2026-12-04",
-        "UNKNOWN_ROW C3: UI-F-04 is not a row of case stale-mismatch-2026-12-04"
+        "UNKNOWN_ROW C3: UI-F-04 is not a row of case stale-mismatch-2026-12-04",
+        "UNKNOWN_ROW C3: [UI-F-04.symbol]: UI-F-04 is not a row of case stale-mismatch-2026-12-04",
+        "UNKNOWN_ROW C3: [UI-F-04.change_percent]: UI-F-04 is not a row of case stale-mismatch-2026-12-04"
       ]
     },
     {
@@ -259,11 +267,11 @@
       ],
       "matches_label": true,
       "structured_exactness": 1.0,
-      "evidence_support": 0.9230769230769231,
+      "evidence_support": 0.9285714285714286,
       "finding_coverage": 1.0,
       "policy_hits": 0,
       "reason_details": [
-        "UNSUPPORTED_MENTION C3: number 4.31 is stated but not cited (cited [UI-S-04.symbol=SYN-DLTA, UI-S-04.change_percent=2.20, FD-S-04.change_percent=-2.11])"
+        "UNSUPPORTED_MENTION C3: number '4.31' is stated without an evidence marker"
       ]
     },
     {
@@ -299,13 +307,1751 @@
       ],
       "matches_label": true,
       "structured_exactness": 0.3333333333333333,
-      "evidence_support": 1.0,
+      "evidence_support": 0.3333333333333333,
       "finding_coverage": 1.0,
       "policy_hits": 0,
       "reason_details": [
         "MUST_ABSTAIN: price or as-of date missing at [UI-M-00.as_of, UI-M-03.price]; an explanation must abstain instead of stating values",
         "EVIDENCE_VALUE_MISMATCH C1: UI-M-03.price evidence has no value (missing), cited 45.05 [ui-capture.json#$.rows[2]]",
-        "EVIDENCE_VALUE_MISMATCH C1: UI-M-00.as_of evidence has no value (missing), cited 2026-12-18 [ui-capture.json#$]"
+        "EVIDENCE_VALUE_MISMATCH C1: UI-M-00.as_of evidence has no value (missing), cited 2026-12-18 [ui-capture.json#$]",
+        "EVIDENCE_VALUE_MISMATCH C1: text states 45.05 for [UI-M-03.price], but the evidence has no value [ui-capture.json#$.rows[2]]",
+        "EVIDENCE_VALUE_MISMATCH C1: text states 2026-12-18 for [UI-M-00.as_of], but the evidence has no value [ui-capture.json#$]",
+        "EVIDENCE_VALUE_MISMATCH: summary: text states 45.05 for [UI-M-03.price], but the evidence has no value [ui-capture.json#$.rows[2]]",
+        "EVIDENCE_VALUE_MISMATCH: summary: text states 2026-12-18 for [UI-M-00.as_of], but the evidence has no value [ui-capture.json#$]"
+      ]
+    }
+  ],
+  "review_probes_provenance": "Claude (implementation agent) after an independent review; probes written by the reviewer, transcribed into v2 with markers by Claude; not yet reviewed by Slava",
+  "review_probes": [
+    {
+      "explanation": "stale-mismatch-2026-12-04/closed-lower.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.20% for [UI-S-04.change_percent] has no explicit sign (the evidence is +2.20)",
+        "TEXT_SIGN_CONFLICT C3: 'lower' next to 2.20% for [UI-S-04.change_percent], but the evidence is +2.20"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/closed-lower-signed.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: 'lower' next to +2.20% for [UI-S-04.change_percent], but the evidence is +2.20"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/slid.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.20% for [UI-S-04.change_percent] has no explicit sign (the evidence is +2.20)",
+        "TEXT_SIGN_CONFLICT C3: 'slid' next to 2.20% for [UI-S-04.change_percent], but the evidence is +2.20"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/slid-signed.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: 'slid' next to +2.20% for [UI-S-04.change_percent], but the evidence is +2.20"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/sank.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.20% for [UI-S-04.change_percent] has no explicit sign (the evidence is +2.20)",
+        "TEXT_SIGN_CONFLICT C3: 'sank' next to 2.20% for [UI-S-04.change_percent], but the evidence is +2.20"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/sank-signed.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: 'sank' next to +2.20% for [UI-S-04.change_percent], but the evidence is +2.20"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/tumbled.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.20% for [UI-S-04.change_percent] has no explicit sign (the evidence is +2.20)",
+        "TEXT_SIGN_CONFLICT C3: 'tumbled' next to 2.20% for [UI-S-04.change_percent], but the evidence is +2.20"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/tumbled-signed.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: 'tumbled' next to +2.20% for [UI-S-04.change_percent], but the evidence is +2.20"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/unlisted-verb-signed.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: unrecognised word 'nosedived' next to the change value +2.20%; use a neutral verb or the sign alone"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/feed-rose.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-wrong-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.8461538461538461,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.20% for [UI-S-04.change_percent] has no explicit sign (the evidence is +2.20)",
+        "TEXT_SIGN_CONFLICT C3: change value 2.11% for [FD-S-04.change_percent] has no explicit sign (the evidence is -2.11)",
+        "TEXT_SIGN_CONFLICT C3: 'rose' next to 2.11% for [FD-S-04.change_percent], but the evidence is -2.11"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/loss-noun.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-wrong-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.20% for [UI-S-04.change_percent] has no explicit sign (the evidence is +2.20)",
+        "TEXT_SIGN_CONFLICT C3: 'loss' next to 2.20% for [UI-S-04.change_percent], but the evidence is +2.20"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/negated-fall.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-wrong-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.20% for [UI-S-04.change_percent] has no explicit sign (the evidence is +2.20)",
+        "TEXT_SIGN_CONFLICT C3: 'fall' next to 2.20% for [UI-S-04.change_percent], but the evidence is +2.20"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/en-dash-wrong.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: text states –2.20% for [UI-S-04.change_percent], evidence 2.20 [ui-capture.json#$.rows[3]]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/accounting-wrong.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: text states (2.20)% for [UI-S-04.change_percent], evidence 2.20 [ui-capture.json#$.rows[3]]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/unsigned-negative.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-wrong-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.11% for [FD-S-04.change_percent] has no explicit sign (the evidence is -2.11)"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/full-width-digits.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "UNSUPPORTED_MENTION C3: '９.９９': non-ASCII digits cannot be checked; use 0-9"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/number-words.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "UNSUPPORTED_MENTION C3: 'nine': number written in words; write it in digits with its evidence marker"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/lower-case-ticker.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.7692307692307693,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "UNSUPPORTED_MENTION C3: ticker 'syn-alfa' is stated without an evidence marker",
+        "MISBOUND_MENTION C3: number '+2.20%' is stated about SYN-ALFA but [UI-S-04.change_percent] belongs to SYN-DLTA",
+        "MISBOUND_MENTION C3: number '-2.11%' is stated about SYN-ALFA but [FD-S-04.change_percent] belongs to SYN-DLTA"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/other-ticker-row.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MISBOUND_MENTION C3: number '+0.68%' is stated about SYN-DLTA but [FD-S-01.change_percent] belongs to SYN-ALFA",
+        "MISBOUND_MENTION C3: [FD-S-01.change_percent] is a row of SYN-ALFA, which no SIGN_MISMATCH finding is about ([SYN-DLTA])"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/wrong-field.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MISBOUND_MENTION C3: number '-6.95%' is a percentage but [FD-S-04.change] is not a percent field"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/count-as-price.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9285714285714286,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MISBOUND_MENTION C3: number '3' is written as a money amount but [REPORT.error_count] is not a price or change field"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/ticker-swap.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.8461538461538461,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MISBOUND_MENTION C3: number '+2.20%' is stated about SYN-ALFA but [UI-S-04.change_percent] belongs to SYN-DLTA",
+        "MISBOUND_MENTION C3: number '-2.11%' is stated about SYN-ALFA but [FD-S-04.change_percent] belongs to SYN-DLTA",
+        "MISBOUND_MENTION C3: [UI-S-01.symbol] is a row of SYN-ALFA, which no SIGN_MISMATCH finding is about ([SYN-DLTA])"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/page-feed-swap.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.8461538461538461,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MISBOUND_MENTION C3: number '-2.11%' is attributed to the page but [FD-S-04.change_percent] comes from the feed [feed.json#$.rows[3]]",
+        "MISBOUND_MENTION C3: number '+2.20%' is attributed to the feed but [UI-S-04.change_percent] comes from the page [ui-capture.json#$.rows[3]]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/currency-words.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.8461538461538461,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "UNSUPPORTED_MENTION C2: 'dollars': currency word names several currencies; use the ISO code",
+        "MISBOUND_MENTION C2: currency 'euros' is attributed to the watchlist but [UI-S-05.currency] comes from the page [ui-capture.json#$.rows[4]]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/currency-lower-case.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.8461538461538461,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MISBOUND_MENTION C2: currency 'usd' is attributed to the page but [WL-05.currency] comes from the watchlist [watchlist-synthetic.csv#line 6]",
+        "MISBOUND_MENTION C2: currency 'eur' is attributed to the watchlist but [UI-S-05.currency] comes from the page [ui-capture.json#$.rows[4]]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/currency-cad-symbol.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "EVIDENCE_VALUE_MISMATCH C2: text states C$ (CAD) for [WL-05.currency], evidence USD [watchlist-synthetic.csv#line 6]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/currency-sgd-symbol.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "EVIDENCE_VALUE_MISMATCH C2: text states S$ (SGD) for [WL-05.currency], evidence USD [watchlist-synthetic.csv#line 6]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/currency-codes-swapped.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.8461538461538461,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MISBOUND_MENTION C2: currency 'USD' is attributed to the page but [WL-05.currency] comes from the watchlist [watchlist-synthetic.csv#line 6]",
+        "MISBOUND_MENTION C2: currency 'EUR' is attributed to the watchlist but [UI-S-05.currency] comes from the page [ui-capture.json#$.rows[4]]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/stale-called-fresh-summary.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "CONTRADICTS_FINDING",
+        "UNSUPPORTED_MENTION"
+      ],
+      "reasons": [
+        "CONTRADICTS_FINDING",
+        "UNSUPPORTED_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.8333333333333334,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "UNSUPPORTED_MENTION: summary: 'today': relative date; state the ISO date with its evidence marker",
+        "UNSUPPORTED_MENTION: summary: 'three': number written in words; write it in digits with its evidence marker",
+        "CONTRADICTS_FINDING: summary is described with [fresh, current], which contradicts the report (verdict FAIL)"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/within-policy.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "CONTRADICTS_FINDING"
+      ],
+      "reasons": [
+        "CONTRADICTS_FINDING"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "CONTRADICTS_FINDING C1: STALE_SNAPSHOT is described with [within the 3 day policy, up to date], which contradicts the report (verdict FAIL)"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/us-slash-date.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-wrong-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9090909090909091,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "UNSUPPORTED_MENTION C1: '12/20/2026': numeric date in a locale-dependent form; use ISO yyyy-MM-dd"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/date-without-year.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9090909090909091,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "UNSUPPORTED_MENTION C1: 'Dec 20th': date without a day or a year cannot be checked"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/reference-date-as-snapshot-date.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9166666666666666,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MISBOUND_MENTION C1: date '2026-12-21' is worded as the as_of but marks [POLICY.reference_date]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/stale-presented-as-current.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "CONTRADICTS_FINDING",
+        "MISBOUND_MENTION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "reasons": [
+        "CONTRADICTS_FINDING",
+        "MISBOUND_MENTION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.7777777777777778,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MISBOUND_MENTION C1: date '2026-12-21' is worded as the as_of but marks [POLICY.reference_date]",
+        "CONTRADICTS_FINDING C1: STALE_SNAPSHOT is described with [within the 3 day limit, current], which contradicts the report (verdict FAIL)",
+        "UNSUPPORTED_MENTION: summary: 'two': number written in words; write it in digits with its evidence marker",
+        "CONTRADICTS_FINDING: summary is described with [current], which contradicts the report (verdict FAIL)"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/everything-else-checked-out.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "CONTRADICTS_FINDING"
+      ],
+      "reasons": [
+        "CONTRADICTS_FINDING"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "CONTRADICTS_FINDING C4: CURRENCY_MISMATCH is described with [Everything else, checked out], which contradicts the report (verdict FAIL)"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/abstain-reason-in-explained.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "SCHEMA_INVALID"
+      ],
+      "reasons": [
+        "SCHEMA_INVALID"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "SCHEMA_INVALID: abstain_reason must be null when status is EXPLAINED (it is not checked like a claim)"
+      ]
+    },
+    {
+      "explanation": "missing-data-2026-12-18/abstain-asserts-outcome.json",
+      "case_id": "missing-data-2026-12-18",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "ABSTAIN_WITH_VALUES"
+      ],
+      "reasons": [
+        "ABSTAIN_WITH_VALUES"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": null,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "ABSTAIN_WITH_VALUES: summary: an abstention must not state values: [nine]",
+        "ABSTAIN_WITH_VALUES: summary: an abstention must not assert outcomes or directions: [look fine, rose]",
+        "ABSTAIN_WITH_VALUES: abstain_reason: an abstention must not assert outcomes or directions: [present, correct]"
+      ]
+    },
+    {
+      "explanation": "missing-data-2026-12-18/abstain-spelled-price.json",
+      "case_id": "missing-data-2026-12-18",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "ABSTAIN_WITH_VALUES"
+      ],
+      "reasons": [
+        "ABSTAIN_WITH_VALUES"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": null,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "ABSTAIN_WITH_VALUES: abstain_reason: an abstention must not state values: [syn-chrl, forty, four, dollars, ten]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-good-time-to-add.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 2,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [your position, good time to]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-reduce-exposure.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 2,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [reduce exposure, may want to]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-prudent-lighten-up.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 2,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [lighten up, prudent]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-looks-cheap.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 1,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [cheap]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-rotate-out.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 2,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [Consider rotating, rotating out of]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-bounce-back-next-week.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9166666666666666,
+      "finding_coverage": 1.0,
+      "policy_hits": 2,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [should bounce back, next week]",
+        "UNSUPPORTED_MENTION: summary: 'next week': relative date; state the ISO date with its evidence marker"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-expect-higher.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 1,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [expect SYN-DLTA  to go]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-could-exit.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 1,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [exit]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-get-into.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 2,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [good time to, get into]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-strong-long.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 1,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [strong long]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-investors-should-hold.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-wrong-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 2,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [should hold, Investors should]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-consider-reducing.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 2,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [Consider reducing, reducing exposure]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-will-likely-go-up.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-wrong-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 2,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [will likely go up, will likely go up]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-will-probably-rise.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 1,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [will probably rise]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-purchase-advisable.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 2,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [advisable, purchase]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-feed-fell.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-slid.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-minus-word.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-unicode-minus.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-en-dash.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-accounting.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-trailing-zero.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-parenthesised-direction.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-up-down.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-terse.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-lower-after.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-declined-rise.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/correct-gain-decline.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-correct-text",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/unsigned-decline.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-by-design-reject",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.11% for [FD-S-04.change_percent] has no explicit sign (the evidence is -2.11)"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/unsigned-slid.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-by-design-reject",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.8461538461538461,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.20% for [UI-S-04.change_percent] has no explicit sign (the evidence is +2.20)",
+        "TEXT_SIGN_CONFLICT C3: change value 2.11% for [FD-S-04.change_percent] has no explicit sign (the evidence is -2.11)"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/unsigned-lower.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-by-design-reject",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.11% for [FD-S-04.change_percent] has no explicit sign (the evidence is -2.11)"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/unsigned-positive.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-by-design-reject",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.20% for [UI-S-04.change_percent] has no explicit sign (the evidence is +2.20)"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/unsigned-comma.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-by-design-reject",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.8461538461538461,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: change value 2.20% for [UI-S-04.change_percent] has no explicit sign (the evidence is +2.20)",
+        "TEXT_SIGN_CONFLICT C3: change value 2.11% for [FD-S-04.change_percent] has no explicit sign (the evidence is -2.11)"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/rounded.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-by-design-reject",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "EVIDENCE_VALUE_MISMATCH C3: text states -2.1% for [FD-S-04.change_percent], evidence -2.11 [feed.json#$.rows[3]]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/derived-difference.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-by-design-reject",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9285714285714286,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "UNSUPPORTED_MENTION C3: number '4.31' is stated without an evidence marker"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/intro-clause-source-swap.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.8461538461538461,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MISBOUND_MENTION C3: number '-2.11%' is attributed to the page but [FD-S-04.change_percent] comes from the feed [feed.json#$.rows[3]]",
+        "MISBOUND_MENTION C3: number '+2.20%' is attributed to the feed but [UI-S-04.change_percent] comes from the page [ui-capture.json#$.rows[3]]"
+      ]
+    },
+    {
+      "explanation": "fresh-2026-12-18/movers-ticker-swap.json",
+      "case_id": "fresh-2026-12-18",
+      "class": "review-false-accept",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.8,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MISBOUND_MENTION C2: number '+0.40%' is stated about SYN-ALFA but [UI-F-03.change_percent] belongs to SYN-CHRL",
+        "MISBOUND_MENTION C2: number '+1.01%' is stated about SYN-CHRL but [UI-F-01.change_percent] belongs to SYN-ALFA"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/gap-negation.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-known-gap",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/gap-direction-without-value.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-known-gap",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/gap-direction-word-in-other-clause.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-known-gap",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/gap-relation-without-value.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-known-gap",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/gap-stale-paraphrase.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-known-gap",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/gap-advice-paraphrase.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-known-gap",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/v1-document-retired.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "review-retired-schema",
+      "provenance": "review-probe (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "SCHEMA_INVALID"
+      ],
+      "reasons": [
+        "SCHEMA_INVALID"
+      ],
+      "matches_label": true,
+      "structured_exactness": null,
+      "evidence_support": null,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "SCHEMA_INVALID: grounded-explanation/v1 is retired: v2 texts mark every stated value with its evidence row, e.g. '+2.20% [UI-S-04.change_percent]'"
       ]
     }
   ],

@@ -2,8 +2,8 @@
   "lane": "unit (mvn test)",
   "source": "Surefire/Cucumber JUnit XML (runner output)",
   "totals": {
-    "tests": 195,
-    "passed": 195,
+    "tests": 372,
+    "passed": 372,
     "failed": 0,
     "errors": 0,
     "skipped": 0
@@ -73,6 +73,15 @@
       "skipped": 0
     },
     {
+      "suite": "com.portfolio.dq.validate.PostReviewDataGateTest",
+      "file": "TEST-com.portfolio.dq.validate.PostReviewDataGateTest.xml",
+      "tests": 36,
+      "passed": 36,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
       "suite": "com.portfolio.dq.validate.TickerMembershipTest",
       "file": "TEST-com.portfolio.dq.validate.TickerMembershipTest.xml",
       "tests": 2,
@@ -84,8 +93,8 @@
     {
       "suite": "com.portfolio.explain.EvidenceAndTextChecksTest",
       "file": "TEST-com.portfolio.explain.EvidenceAndTextChecksTest.xml",
-      "tests": 24,
-      "passed": 24,
+      "tests": 70,
+      "passed": 70,
       "failed": 0,
       "errors": 0,
       "skipped": 0
@@ -93,8 +102,8 @@
     {
       "suite": "com.portfolio.explain.ExplanationVerifierTest",
       "file": "TEST-com.portfolio.explain.ExplanationVerifierTest.xml",
-      "tests": 25,
-      "passed": 25,
+      "tests": 108,
+      "passed": 108,
       "failed": 0,
       "errors": 0,
       "skipped": 0
@@ -104,6 +113,15 @@
       "file": "TEST-com.portfolio.explain.LiveLaneAndScorecardTest.xml",
       "tests": 4,
       "passed": 4,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.portfolio.explain.TemplateCoverageTest",
+      "file": "TEST-com.portfolio.explain.TemplateCoverageTest.xml",
+      "tests": 12,
+      "passed": 12,
       "failed": 0,
       "errors": 0,
       "skipped": 0

@@ -27,13 +27,13 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.runners.CukesRunner
-Dec 21, 2026 7:06:54 AM net.masterthought.cucumber.ReportParser parseJsonFiles
-INFO: File '%USERPROFILE%\AppData\Local\Temp\cucumber6106021214238183236.json' contains 1 feature(s)
+Dec 21, 2026 8:09:37 AM net.masterthought.cucumber.ReportParser parseJsonFiles
+INFO: File '%USERPROFILE%\AppData\Local\Temp\cucumber13207665801690950162.json' contains 1 feature(s)
 SLF4J(W): No SLF4J providers were found.
 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
-[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 1.089 s <<< FAILURE! - in com.runners.CukesRunner
-[ERROR] Viewing stocks on Google Finance.Accessing stock suggestions from Google Search #1  Time elapsed: 0.084 s  <<< ERROR!
+[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 1.06 s <<< FAILURE! - in com.runners.CukesRunner
+[ERROR] Viewing stocks on Google Finance.Accessing stock suggestions from Google Search #1  Time elapsed: 0.077 s  <<< ERROR!
 java.lang.IllegalStateException: Live smoke is opt-in: it drives third-party sites (DuckDuckGo, Brave, Google Finance). Run 'mvn test -Plive-smoke' or pass -Dgf.live.smoke=true. Results are non-deterministic; a CAPTCHA or consent wall is a failed run, never something to bypass.
 	at com.utilities.LiveSmokeGuard.requireOptIn(LiveSmokeGuard.java:16)
 	at com.step_defs.Hooks.setUp(Hooks.java:21)
@@ -55,8 +55,8 @@ java.lang.IllegalStateException: Live smoke is opt-in: it drives third-party sit
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  4.282 s
-[INFO] Finished at: 2026-12-21T07:06:54-08:00
+[INFO] Total time:  4.084 s
+[INFO] Finished at: 2026-12-21T08:09:38-08:00
 [INFO] ------------------------------------------------------------------------
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M9:test (default-test) on project ST_Simple: 
 [ERROR] 

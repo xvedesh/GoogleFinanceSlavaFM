@@ -54,17 +54,19 @@ After the repairs (Task 1 state, evidence in `docs/quality/artifacts/after/`, ex
 A4 and A5 use an invalid browser name and an unroutable URL as a second safety net, so they cannot reach a
 third-party site even if the guard were broken.
 
-At the branch head (after Task 2 and the CI commit; same commands, evidence in `docs/quality/artifacts/after/head/`):
+At the branch head (after Task 2, the CI commit and the fixes from the independent review, §11; same commands,
+evidence in `docs/quality/artifacts/after/head/`):
 
 | # | Command | Exit | Result |
 |---|---|---|---|
-| H1 | `mvn clean test` | 0 | 195 tests, 195 passed (142 from Task 1 + 53 for the explanation layer) |
-| H2 | `mvn test -Pui-snapshot` | 0 | 8 scenarios, 8 passed |
-| H3 | `mvn test -Pseeded-failure` | 1 (expected) | 2 tests, 2 failed for the named reasons (data gate: `expected: <PASS> but was: <FAIL>` with F-01..F-03; explanation gate: `expected: <ACCEPTED> but was: <REJECTED>` with `EVIDENCE_VALUE_MISMATCH`) |
+| H1 | `mvn clean test` | 0 | 372 tests, 372 passed: 142 from Task 1, 36 data-gate tests added after review (`PostReviewDataGateTest`), 194 for the explanation layer (`EvidenceAndTextChecksTest` 70, `ExplanationVerifierTest` 108 including the 82 post-review probes, `TemplateCoverageTest` 12, `LiveLaneAndScorecardTest` 4) |
+| H2 | `mvn test -Pui-snapshot` | 0 | 9 scenarios, 9 passed (the 9th, added after review: a page without `<html lang>` records the en-US assumption and fails with `ASSUMED_LOCALE`) |
+| H3 | `mvn test -Pseeded-failure` | 1 (expected) | 2 tests, 2 failed for the named reasons (data gate: `expected: <PASS> but was: <FAIL>` with F-01..F-03; explanation gate: `expected: <ACCEPTED> but was: <REJECTED>` with `EVIDENCE_VALUE_MISMATCH` and `TEXT_SIGN_CONFLICT`) |
 | H4 / H5 | as A4 / A5 | 1 / 0 (expected) | refused, 0 browsers started / 2 scenarios listed, nothing executed |
-| H6 | `mvn -q compile exec:java -Dexec.mainClass=com.portfolio.demo.DemoMain` | 0 | `RESULT: all demo expectations met` (`15-demo.log`, `scorecard.md`) |
-| H7 | the same demo on a copy of the fixtures with one sign flipped in the accepted stale explanation | 1 (expected) | `REJECTED EVIDENCE_VALUE_MISMATCH, TEXT_SIGN_CONFLICT`, `decisions matching labels: 10/11` (`16-demo-tampered.log`) |
-| H8 | the workflow's commands on JDK 17.0.11 | 0 / 0 / 1 (expected) / 0 | unit, demo, seeded-failure, ui-snapshot (`ci-local-jdk17-*.txt`); YAML parsed with PyYAML (`ci-workflow-yaml-validation.txt`) |
+| H6 | `mvn -q compile exec:java -Dexec.mainClass=com.portfolio.demo.DemoMain` | 0 | `RESULT: all demo expectations met`: verdicts 5/5, main explanations 11/11, post-review probes 82/82, template 5/5 (`15-demo.log`, `scorecard.md`) |
+| H7 | the same demo on a copy of the fixtures with one cited sign flipped in the accepted stale explanation | 1 (expected) | `REJECTED EVIDENCE_VALUE_MISMATCH`, `decisions matching labels: 10/11` (`16-demo-tampered.log`) |
+| H8 | the workflow's commands on JDK 17.0.11 | 0 / 0 / 1 (expected) / 0 | unit 372 (count floor met), demo, seeded-failure, ui-snapshot 9 (count floor met) (`ci-local-jdk17-*.txt`); YAML parsed with PyYAML (`ci-workflow-yaml-validation.txt`) |
+| H9 | `mvn -o test -Dsurefire.includes=**/NoSuchRunner*.java` (JDK 17) | 1 (expected) | `No tests were executed!` Before the review fix this exited 0 (`17-zero-test-selection-fails.log`) |
 
 ## 3. Inventory
 
@@ -164,10 +166,10 @@ At the branch head (`docs/quality/artifacts/after/head/coverage-summary.json`, s
 |---|---|---|---|
 | Legacy, the 13 baseline classes | 72/258 (27.9 %), 25/96 (26.0 %) | 149/258 (57.8 %), 57/96 (59.4 %) | 167/258 (64.7 %), 64/96 (66.7 %) |
 | Legacy logic subset | 47/127 (37.0 %), 17/59 (28.8 %) | 97/127 (76.4 %), 42/59 (71.2 %) | 102/127 (80.3 %), 44/59 (74.6 %) |
-| `com.portfolio.dq.*` (36 classes) | 1046/1106 (94.6 %), 491/586 (83.8 %) | 859/1106 (77.7 %), 340/586 (58.0 %) | 1052/1106 (95.1 %), 491/586 (83.8 %) |
-| `com.portfolio.explain` (33 classes, Task 2) | 1025/1130 (90.7 %), 410/513 (79.9 %) | not exercised | 1025/1130 (90.7 %), 410/513 (79.9 %) |
-| `com.portfolio.demo` (1 class) | 51/62 (82.3 %), 31/40 (77.5 %) | not exercised | 51/62 (82.3 %), 31/40 (77.5 %) |
-| All of `target/classes` (70 classes) | 2122/2298 (92.3 %), 932/1139 (81.8 %) | 859/2298 (37.4 %), 340/1139 (29.9 %) | 2128/2298 (92.6 %), 932/1139 (81.8 %) |
+| `com.portfolio.dq.*` (36 classes) | 1136/1207 (94.1 %), 556/670 (83.0 %) | 914/1207 (75.7 %), 384/670 (57.3 %) | 1145/1207 (94.9 %), 557/670 (83.1 %) |
+| `com.portfolio.explain` (38 classes, Task 2) | 1576/1663 (94.8 %), 831/985 (84.4 %) | not exercised | 1576/1663 (94.8 %), 831/985 (84.4 %) |
+| `com.portfolio.demo` (1 class) | 63/77 (81.8 %), 38/50 (76.0 %) | not exercised | 63/77 (81.8 %), 38/50 (76.0 %) |
+| All of `target/classes` (75 classes) | 2775/2947 (94.2 %), 1425/1705 (83.6 %) | 914/2947 (31.0 %), 384/1705 (22.5 %) | 2784/2947 (94.5 %), 1426/1705 (83.6 %) |
 
 The legacy denominator grew from 252 to 258 lines because of the CI-only `-Dgf.chrome.args` option in `Driver`.
 
@@ -225,3 +227,22 @@ the step texts, and the `config.properties` keys.
 | `FailedTestRunner` | not run | A previous failed Cucumber run that writes `target/rerun.txt` |
 | Live LLM explainer / rubric judge (Task 2) | not run — awaiting Slava's approval for model spend | Slava's approval, a model client (none is bundled), and `AI_EVAL_LIVE=1` with provider, exact model id, `AI_EVAL_MAX_CALLS` ≤ 50, `AI_EVAL_MAX_TOKENS` ≤ 4000 |
 | GitHub Actions `offline-quality.yml` | added, validated locally (syntax/commands), not yet run remotely | Slava pushes the branch |
+
+## 11. Independent review (after `7e319a5`)
+
+An independent review ran probes against the branch at `7e319a5` and reported 13 items. The data-gate and build
+items are fixed here; the explanation items are described in `docs/feature/grounded-explanation-layer.md`.
+
+| Item | Problem shown by the probe | Fix | Regression test |
+|---|---|---|---|
+| R-07 | a value that rounds to zero broke the sign rule (`+0.01` / `0.00%` / "up" gave 2 `SIGN_MISMATCH`; UI `0.00%` vs feed `0.004` gave `SIGN_MISMATCH`) | zero at the displayed precision is compatible with either sign | `PostReviewDataGateTest` |
+| R-08 | only the sign of change % was compared: UI `+2.20%` vs feed `+0.68%` passed | `CHANGE_MISMATCH` when change % differs by more than `percent_tolerance` (0.05 points) or, in the same currency, the change differs by more than `price_tolerance` (0.01); both are case policy values; skipped when the signs already disagree (that is `SIGN_MISMATCH`) | `PostReviewDataGateTest`, drift case in `PortfolioDataValidatorTest` |
+| R-09 | `AsOfDateParser` used JDK month names; on JDK 18 en-GB `4 Sep 2026` was unparseable ("Sept") | explicit English month table, both "Sep" and "Sept" accepted; the unit lane runs on JDK 18 and JDK 17 | `PostReviewDataGateTest` |
+| R-10 | a blank watchlist currency silently skipped the currency check; empty watchlist + empty snapshot passed; a page without `<html lang>` was read as en-US silently | `MISSING_EXPECTED_CURRENCY`, `UNKNOWN_CURRENCY` (not an upper-case ISO code), `EMPTY_INPUT`, and `ASSUMED_LOCALE` recorded in the capture | `PostReviewDataGateTest`, UI scenario 9 |
+| R-11 | a lane that selected zero tests was green; `ArchitectureTest` missed `Clock`, `LocalDateTime.now`, `getenv` | `failIfNoTests` (all profiles), CI test-count floors, wider architecture bans (H9) | `ArchitectureTest`, `check_test_counts.py` |
+
+Other changes in the same fixes: `MoneyParser` and `LocaleNumberParser` accept every Unicode dash or minus as a
+minus sign, and an implied previous close of zero or less is `INCONSISTENT_CHANGE`. Not changed, by design: a feed
+ticker that is not on the watchlist is not a finding (the feed is a reference); textual months are supported for
+English locales only (a de-DE textual month stays unparseable, and the de-DE fixture uses numeric dates).
+

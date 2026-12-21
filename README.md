@@ -19,7 +19,7 @@ portfolios.
 | Selenium POM + live scenarios (original) | `src/test/java/com/{pages,step_defs,utilities,mapping}`, `src/test/resources/features/Stocks.feature` | Search DuckDuckGo/Brave for Google Finance, open it, check the title, compare the "You may be interested in" tickers with `Stocks.xlsx`. The two helper steps now **assert** instead of printing. Opt-in only (third-party sites). |
 | Page-reading layer | `com/readers/GoogleFinanceSnapshotReader` | Turns what the preserved page object reads into a typed snapshot (displayed strings, row ids, source locators). |
 | Pure data-quality module (no browser) | `src/main/java/com/portfolio/dq` | Locale-aware parsing of numbers, money, dates; checks ticker membership, duplicates, missing data, sign, currency, staleness, UI-vs-feed reconciliation. Every finding cites fixture row ids. |
-| Grounded explanation layer | `src/main/java/com/portfolio/explain` | Advisory explanations of the computed findings. A verifier accepts one only if every cited value matches the evidence exactly and the text has no advice or forecasts. It never changes the verdict. Design: [docs/feature/grounded-explanation-layer.md](docs/feature/grounded-explanation-layer.md). |
+| Grounded explanation layer | `src/main/java/com/portfolio/explain` | Advisory explanations of the computed findings. Every ticker, date, number and currency in the text carries a marker of its evidence row; the verifier accepts an explanation only if each marked value matches that row exactly (with its sign) and fits the stated ticker, source and field, and if the text has none of the phrases on an advice/forecast deny-list. The deny-list and word lists have stated limits (negation, paraphrase and claims with no stated value are not understood). It never changes the verdict. Design: [docs/feature/grounded-explanation-layer.md](docs/feature/grounded-explanation-layer.md). |
 | Synthetic fixtures | `fixtures/portfolio-dq/v1` | Self-made HTML pages, golden captures, JSON feeds, CSV/XLSX watchlists, labelled cases and replay explanations. Fictional `SYN-*` tickers; no real market data. |
 
 ## Prerequisites and platforms
@@ -38,7 +38,7 @@ portfolios.
 | Unit (parsers, validator, explanation verifier, legacy utilities) + JaCoCo | `mvn test` | JDK + Maven | yes |
 | Offline UI snapshot: the POM reads synthetic local pages (`file://`) in headless Chrome | `mvn test -Pui-snapshot` | Chrome (driver resolved as above) | no |
 | Offline demo | `mvn -q compile exec:java -Dexec.mainClass=com.portfolio.demo.DemoMain` | JDK + Maven | no |
-| Seeded failures (must fail: proves both gates block bad input) | `mvn test -Pseeded-failure` | JDK + Maven | no |
+| Seeded failures (must fail: shows both gates block a known bad input) | `mvn test -Pseeded-failure` | JDK + Maven | no |
 | Live smoke: DuckDuckGo / Brave → Google Finance (original `Stocks.feature`) | `mvn test -Plive-smoke` | Chrome, internet, consent to automated traffic to those **third-party sites** | no |
 
 Reports: `target/surefire-reports/`, `target/site/jacoco/` (unit lane), `target/site/jacoco-ui-snapshot/`,
@@ -80,6 +80,8 @@ credential variable is read. Status: not run — awaiting Slava's approval for m
 ## CI
 
 `.github/workflows/offline-quality.yml` runs the unit lane, the demo, the seeded-failure lane (which must fail for
-the named reasons) and the headless UI snapshot lane on every push and pull request, and uploads the reports. The
+the named reasons) and the headless UI snapshot lane on every push and pull request, and uploads the reports. A lane
+that runs no tests fails (`failIfNoTests`), and a test-count floor (`.github/scripts/check_test_counts.py`) fails a
+lane that runs fewer tests than expected. The
 live smoke runs only on a manual dispatch with `run_live_smoke = true`, and only as a non-blocking job.
 Status: added and validated locally (YAML parsed, every command run on JDK 17); not yet run remotely.

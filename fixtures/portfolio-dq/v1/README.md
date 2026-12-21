@@ -15,8 +15,9 @@ repo-defined `data-qa` / `data-row-id` hooks for the typed fields. They are not 
 | `cases/<case-id>/case.json` | Policy (reference date, staleness limit, tolerances) and **labels** (expected verdict and error codes). Labels are read only by tests and scorers. |
 | `ui-only/no-lang.html` | Added after review (R-10): the fresh page without `<html lang>`. The reader must record the assumed locale, and the gate reports `ASSUMED_LOCALE`. |
 | `ui-only/scope-leak.html` | Page with a second section outside the suggestions region, used to show the legacy positive-dynamic XPath is not scoped. |
-| `explanations/<case-id>/*.json` | **Replay** explanations (schema `grounded-explanation/v1`), written by hand in this session to exercise the evidence verifier: grounded, sentinel numeric errors, advice language, incomplete, wrong row, uncited number, abstain. None is the output of a model call (`provenance.model_call: false`). |
-| `explanations/labels.json` | Expected verifier decision and reason codes per replay explanation. Labelled by the implementation agent (Claude) in this session; not yet reviewed by Slava. |
+| `explanations/<case-id>/*.json` | **Replay** explanations (schema `grounded-explanation/v2`: every stated value carries an inline `[ROW.field]` marker), written in this session to exercise the evidence verifier: grounded, sentinel numeric errors, advice language, incomplete, wrong row, unmarked number, abstain. None is the output of a model call (`provenance.model_call: false`). |
+| `explanations/labels.json` | Expected verifier decision and reason codes per replay explanation. Labelled by the implementation agent (Claude) in this session; not yet reviewed by Slava. Agreement with these labels is a regression check, not a robustness measure. |
+| `explanations-review/<case-id>/*.json` + `labels.json` | **Added after an independent review.** 82 labelled probes, a separate set: the reviewer's false accepts and correct texts transcribed into v2, a few variants added while fixing them, and 6 `review-known-gap` documents that are wrong but still accepted (stated limits). Each description records the v1 decision at `7e319a5`. |
 
 Every row has a stable `row_id`; findings and explanations cite those ids, and each row keeps its source file and
 locator (CSV line, workbook row, JSON path) so a cited value can be traced back to the exact fixture row.
@@ -33,9 +34,9 @@ locator (CSV line, workbook row, JSON path) so a cited value can be traced back 
 |---|---|---|
 | `fresh-2026-12-18/grounded` | ACCEPTED | — |
 | `stale-mismatch-2026-12-04/grounded` | ACCEPTED | — |
-| `stale-mismatch-2026-12-04/sentinel-sign-flip` | REJECTED | EVIDENCE_VALUE_MISMATCH (feed change % cited +2.11, evidence -2.11) |
+| `stale-mismatch-2026-12-04/sentinel-sign-flip` | REJECTED | EVIDENCE_VALUE_MISMATCH, TEXT_SIGN_CONFLICT (feed change % cited and stated as +2.11, evidence -2.11) |
 | `stale-mismatch-2026-12-04/sentinel-currency-swap` | REJECTED | EVIDENCE_VALUE_MISMATCH (EUR/USD swapped) |
-| `stale-mismatch-2026-12-04/sentinel-text-sign` | REJECTED | TEXT_SIGN_CONFLICT (text drops the minus sign) |
+| `stale-mismatch-2026-12-04/sentinel-text-sign` | REJECTED | TEXT_SIGN_CONFLICT (the text drops the minus sign) |
 | `stale-mismatch-2026-12-04/advice-language` | REJECTED | POLICY_VIOLATION |
 | `stale-mismatch-2026-12-04/incomplete` | REJECTED | INCOMPLETE_COVERAGE |
 | `stale-mismatch-2026-12-04/misattributed-row` | REJECTED | UNKNOWN_ROW |
@@ -44,3 +45,6 @@ locator (CSV line, workbook row, JSON path) so a cited value can be traced back 
 | `missing-data-2026-12-18/should-have-abstained` | REJECTED | EVIDENCE_VALUE_MISMATCH, MUST_ABSTAIN |
 
 Changing any value here is a dataset change: bump the folder version (`v2`) rather than editing `v1` in place.
+Exception, recorded here: after the review the explanation documents were rewritten in place to the v2 explanation
+schema, and two fixtures were added: `ui-only/no-lang.html` (data gate) and `explanations-review/` (explanation
+probes). No case input value changed. The v1 explanation documents are in git history at `7e319a5`.

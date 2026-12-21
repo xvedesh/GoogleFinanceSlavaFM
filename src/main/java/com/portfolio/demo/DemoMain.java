@@ -91,7 +91,7 @@ public final class DemoMain {
             ps.println();
             ps.println("[2b] Post-review probes (added after review; a separate labelled set, not part of the counts above)");
             String[][] classes = {
-                    {"review-false-accept", "wrong text that v1 accepted, now rejected"},
+                    {"review-false-accept", "wrong text v1 accepted (or a variant), now rejected"},
                     {"review-wrong-text", "wrong text v1 already rejected"},
                     {"review-correct-text", "correct text, accepted"},
                     {"review-by-design-reject", "correct prose a stated rule rejects"},

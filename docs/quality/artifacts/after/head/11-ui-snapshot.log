@@ -34,11 +34,11 @@ Browser: chrome-headless
 SLF4J(W): No SLF4J providers were found.
 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
-Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 31384
+Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 7765
 Only local connections are allowed.
 Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
-ChromeDriver was started successfully on port 31384.
-Dec 21, 2026 7:06:32 AM org.openqa.selenium.remote.ProtocolHandshake createSession
+ChromeDriver was started successfully on port 7765.
+Dec 21, 2026 8:09:16 AM org.openqa.selenium.remote.ProtocolHandshake createSession
 INFO: Detected dialect: W3C
   Given the synthetic snapshot page for case "fresh-2026-12-18" is open                                                # com.step_defs.OfflineSnapshotStepDefs.the_synthetic_snapshot_page_for_case_is_open(java.lang.String)
   When the page-reading layer captures the suggestions section                                                         # com.step_defs.OfflineSnapshotStepDefs.the_page_reading_layer_captures_the_suggestions_section()
@@ -49,11 +49,11 @@ INFO: Detected dialect: W3C
 @offline-snapshot
 Scenario Outline: The page-reading layer turns fresh-de-DE-2026-12-18 into the golden typed capture and the expected verdict # src/test/resources/features/offline/OfflineSnapshot.feature:16
 Browser: chrome-headless
-Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 18464
+Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 35082
 Only local connections are allowed.
 Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
-ChromeDriver was started successfully on port 18464.
-Dec 21, 2026 7:06:35 AM org.openqa.selenium.remote.ProtocolHandshake createSession
+ChromeDriver was started successfully on port 35082.
+Dec 21, 2026 8:09:18 AM org.openqa.selenium.remote.ProtocolHandshake createSession
 INFO: Detected dialect: W3C
   Given the synthetic snapshot page for case "fresh-de-DE-2026-12-18" is open                                                # com.step_defs.OfflineSnapshotStepDefs.the_synthetic_snapshot_page_for_case_is_open(java.lang.String)
   When the page-reading layer captures the suggestions section                                                               # com.step_defs.OfflineSnapshotStepDefs.the_page_reading_layer_captures_the_suggestions_section()
@@ -64,11 +64,11 @@ INFO: Detected dialect: W3C
 @offline-snapshot
 Scenario Outline: The page-reading layer turns stale-mismatch-2026-12-04 into the golden typed capture and the expected verdict # src/test/resources/features/offline/OfflineSnapshot.feature:17
 Browser: chrome-headless
-Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 5782
+Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 27734
 Only local connections are allowed.
 Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
-ChromeDriver was started successfully on port 5782.
-Dec 21, 2026 7:06:36 AM org.openqa.selenium.remote.ProtocolHandshake createSession
+ChromeDriver was started successfully on port 27734.
+Dec 21, 2026 8:09:19 AM org.openqa.selenium.remote.ProtocolHandshake createSession
 INFO: Detected dialect: W3C
   Given the synthetic snapshot page for case "stale-mismatch-2026-12-04" is open                                                # com.step_defs.OfflineSnapshotStepDefs.the_synthetic_snapshot_page_for_case_is_open(java.lang.String)
   When the page-reading layer captures the suggestions section                                                                  # com.step_defs.OfflineSnapshotStepDefs.the_page_reading_layer_captures_the_suggestions_section()
@@ -79,11 +79,11 @@ INFO: Detected dialect: W3C
 @offline-snapshot
 Scenario Outline: The page-reading layer turns missing-data-2026-12-18 into the golden typed capture and the expected verdict # src/test/resources/features/offline/OfflineSnapshot.feature:18
 Browser: chrome-headless
-Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 58847
+Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 39147
 Only local connections are allowed.
 Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
-ChromeDriver was started successfully on port 58847.
-Dec 21, 2026 7:06:37 AM org.openqa.selenium.remote.ProtocolHandshake createSession
+ChromeDriver was started successfully on port 39147.
+Dec 21, 2026 8:09:20 AM org.openqa.selenium.remote.ProtocolHandshake createSession
 INFO: Detected dialect: W3C
   Given the synthetic snapshot page for case "missing-data-2026-12-18" is open                                                # com.step_defs.OfflineSnapshotStepDefs.the_synthetic_snapshot_page_for_case_is_open(java.lang.String)
   When the page-reading layer captures the suggestions section                                                                # com.step_defs.OfflineSnapshotStepDefs.the_page_reading_layer_captures_the_suggestions_section()
@@ -94,11 +94,11 @@ INFO: Detected dialect: W3C
 @offline-snapshot
 Scenario Outline: The page-reading layer turns sign-error-2026-12-18 into the golden typed capture and the expected verdict # src/test/resources/features/offline/OfflineSnapshot.feature:19
 Browser: chrome-headless
-Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 37186
+Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 9993
 Only local connections are allowed.
 Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
-ChromeDriver was started successfully on port 37186.
-Dec 21, 2026 7:06:38 AM org.openqa.selenium.remote.ProtocolHandshake createSession
+ChromeDriver was started successfully on port 9993.
+Dec 21, 2026 8:09:21 AM org.openqa.selenium.remote.ProtocolHandshake createSession
 INFO: Detected dialect: W3C
   Given the synthetic snapshot page for case "sign-error-2026-12-18" is open                                                # com.step_defs.OfflineSnapshotStepDefs.the_synthetic_snapshot_page_for_case_is_open(java.lang.String)
   When the page-reading layer captures the suggestions section                                                              # com.step_defs.OfflineSnapshotStepDefs.the_page_reading_layer_captures_the_suggestions_section()
@@ -109,11 +109,11 @@ INFO: Detected dialect: W3C
 @offline-snapshot
 Scenario: Repaired legacy steps assert membership and positive movers instead of printing them # src/test/resources/features/offline/OfflineSnapshot.feature:21
 Browser: chrome-headless
-Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 34725
+Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 37094
 Only local connections are allowed.
 Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
-ChromeDriver was started successfully on port 34725.
-Dec 21, 2026 7:06:40 AM org.openqa.selenium.remote.ProtocolHandshake createSession
+ChromeDriver was started successfully on port 37094.
+Dec 21, 2026 8:09:22 AM org.openqa.selenium.remote.ProtocolHandshake createSession
 INFO: Detected dialect: W3C
   Given the expected watchlist workbook is "watchlists/watchlist-synthetic.xlsx"               # com.step_defs.OfflineSnapshotStepDefs.the_expected_watchlist_workbook_is(java.lang.String)
   And the synthetic snapshot page for case "fresh-2026-12-18" is open                          # com.step_defs.OfflineSnapshotStepDefs.the_synthetic_snapshot_page_for_case_is_open(java.lang.String)
@@ -125,11 +125,11 @@ Expected tickers with a positive daily change: [SYN-ALFA, SYN-CHRL]
 @offline-snapshot
 Scenario: The legacy positive-dynamic XPath is not scoped to the suggestions section # src/test/resources/features/offline/OfflineSnapshot.feature:27
 Browser: chrome-headless
-Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 37092
+Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 40329
 Only local connections are allowed.
 Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
-ChromeDriver was started successfully on port 37092.
-Dec 21, 2026 7:06:41 AM org.openqa.selenium.remote.ProtocolHandshake createSession
+ChromeDriver was started successfully on port 40329.
+Dec 21, 2026 8:09:24 AM org.openqa.selenium.remote.ProtocolHandshake createSession
 INFO: Detected dialect: W3C
   Given the synthetic UI-only page "scope-leak.html" is open                         # com.step_defs.OfflineSnapshotStepDefs.the_synthetic_ui_only_page_is_open(java.lang.String)
   Then the legacy positive-dynamic locator returns "SYN-ALFA,SYN-IDXA"               # com.step_defs.OfflineSnapshotStepDefs.the_legacy_positive_dynamic_locator_returns(java.lang.String)
@@ -139,30 +139,44 @@ Detected as expected: positive-dynamic locator returned tickers outside the sugg
 @offline-snapshot
 Scenario: The legacy '+' text classification marks a falling ticker as positive          # src/test/resources/features/offline/OfflineSnapshot.feature:32
 Browser: chrome-headless
-Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 24319
+Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 8502
 Only local connections are allowed.
 Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
-ChromeDriver was started successfully on port 24319.
-Dec 21, 2026 7:06:42 AM org.openqa.selenium.remote.ProtocolHandshake createSession
+ChromeDriver was started successfully on port 8502.
+Dec 21, 2026 8:09:25 AM org.openqa.selenium.remote.ProtocolHandshake createSession
 INFO: Detected dialect: W3C
   Given the expected watchlist workbook is "watchlists/watchlist-synthetic.xlsx"         # com.step_defs.OfflineSnapshotStepDefs.the_expected_watchlist_workbook_is(java.lang.String)
   And the synthetic snapshot page for case "sign-error-2026-12-18" is open               # com.step_defs.OfflineSnapshotStepDefs.the_synthetic_snapshot_page_for_case_is_open(java.lang.String)
   Then the legacy positive-dynamic locator returns "SYN-ALFA,SYN-BRVO,SYN-CHRL,SYN-FXTR" # com.step_defs.OfflineSnapshotStepDefs.the_legacy_positive_dynamic_locator_returns(java.lang.String)
 Detected as expected: legacy '+' classification disagrees with the parsed change %: [SYN-BRVO -0.74%]
   And the repaired legacy positive-dynamic step fails mentioning "SYN-BRVO"              # com.step_defs.OfflineSnapshotStepDefs.the_repaired_legacy_positive_dynamic_step_fails_mentioning(java.lang.String)
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.957 s - in com.runners.OfflineSnapshotRunner
+
+@offline-snapshot
+Scenario: A page that declares no locale is captured with the assumption recorded and fails the gate     # src/test/resources/features/offline/OfflineSnapshot.feature:39
+Browser: chrome-headless
+Starting ChromeDriver 159.0.8154.112 (320e043c27115e490236803d38a3bac84239eff5-refs/branch-heads/8154@{#3434}) on port 28742
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+ChromeDriver was started successfully on port 28742.
+Dec 21, 2026 8:09:26 AM org.openqa.selenium.remote.ProtocolHandshake createSession
+INFO: Detected dialect: W3C
+  Given the synthetic UI-only page "no-lang.html" is open                                                # com.step_defs.OfflineSnapshotStepDefs.the_synthetic_ui_only_page_is_open(java.lang.String)
+  When the page-reading layer captures the suggestions section                                           # com.step_defs.OfflineSnapshotStepDefs.the_page_reading_layer_captures_the_suggestions_section()
+  Then the capture records the assumption "locale"                                                       # com.step_defs.OfflineSnapshotStepDefs.the_capture_records_the_assumption(java.lang.String)
+  And validated against case "fresh-2026-12-18", the verdict is "FAIL" with error codes "ASSUMED_LOCALE" # com.step_defs.OfflineSnapshotStepDefs.validated_against_case_the_verdict_is_with_error_codes(java.lang.String,java.lang.String,java.lang.String)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.718 s - in com.runners.OfflineSnapshotRunner
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] --- jacoco:0.8.12:report (report) @ ST_Simple ---
 [INFO] Loading execution data file %USERPROFILE%\ai-qa-portfolio\GoogleFinanceSlavaFM\target\jacoco-ui-snapshot.exec
-[INFO] Analyzed bundle 'ST_Simple' with 70 classes
+[INFO] Analyzed bundle 'ST_Simple' with 75 classes
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  18.656 s
-[INFO] Finished at: 2026-12-21T07:06:43-08:00
+[INFO] Total time:  17.937 s
+[INFO] Finished at: 2026-12-21T08:09:27-08:00
 [INFO] ------------------------------------------------------------------------

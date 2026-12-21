@@ -1,5 +1,5 @@
 GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
-JaCoCo Coverage Report,com.step_defs,OfflineSnapshotStepDefs,270,0,8,0,62,0,19,0,15,0
+JaCoCo Coverage Report,com.step_defs,OfflineSnapshotStepDefs,300,0,8,0,68,0,21,0,17,0
 JaCoCo Coverage Report,com.step_defs,StocksStepDefs,22,0,0,0,13,0,7,0,7,0
 JaCoCo Coverage Report,com.step_defs,Hooks,31,0,6,0,10,0,6,0,3,0
 JaCoCo Coverage Report,com.runners,OfflineSnapshotRunner,3,0,0,0,1,0,1,0,1,0
@@ -14,5 +14,5 @@ JaCoCo Coverage Report,com.utilities,Driver,141,43,20,5,35,9,18,3,4,3
 JaCoCo Coverage Report,com.pages,Brave,12,0,0,0,5,0,3,0,3,0
 JaCoCo Coverage Report,com.pages,DuckDuckGo,12,0,0,0,5,0,3,0,3,0
 JaCoCo Coverage Report,com.pages,GoogleFinance,31,0,0,0,11,0,5,0,5,0
-JaCoCo Coverage Report,com.readers,GoogleFinanceSnapshotReader,248,0,36,0,42,0,24,0,6,0
+JaCoCo Coverage Report,com.readers,GoogleFinanceSnapshotReader,254,0,38,0,43,0,25,0,6,0
 JaCoCo Coverage Report,com.mapping,StocksMapping,3,56,3,5,1,11,4,5,1,4

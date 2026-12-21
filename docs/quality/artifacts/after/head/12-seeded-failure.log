@@ -27,8 +27,8 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.portfolio.seeded.DataGateSeededFailure
-[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.123 s <<< FAILURE! - in com.portfolio.seeded.DataGateSeededFailure
-[ERROR] com.portfolio.seeded.DataGateSeededFailure.staleAndMismatchedSnapshotIsWronglyExpectedToPass  Time elapsed: 0.104 s  <<< FAILURE!
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.113 s <<< FAILURE! - in com.portfolio.seeded.DataGateSeededFailure
+[ERROR] com.portfolio.seeded.DataGateSeededFailure.staleAndMismatchedSnapshotIsWronglyExpectedToPass  Time elapsed: 0.096 s  <<< FAILURE!
 org.opentest4j.AssertionFailedError: 
 SEEDED FAILURE: data gate should block this input; findings:
   F-01 STALE_SNAPSHOT [ERROR] UI snapshot as of 2026-12-04 is 17 days old (max 3) on 2026-12-21 (evidence [UI-S-00, POLICY])
@@ -111,15 +111,15 @@ SEEDED FAILURE: data gate should block this input; findings:
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:581)
 
 [INFO] Running com.portfolio.seeded.ExplanationGateSeededFailure
-[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.075 s <<< FAILURE! - in com.portfolio.seeded.ExplanationGateSeededFailure
-[ERROR] com.portfolio.seeded.ExplanationGateSeededFailure.sentinelSignFlipIsWronglyExpectedToBeAccepted  Time elapsed: 0.073 s  <<< FAILURE!
-org.opentest4j.AssertionFailedError: SEEDED FAILURE: the sentinel explanation should be rejected; reasons: [EVIDENCE_VALUE_MISMATCH C3: FD-S-04.change_percent cited 2.11, evidence -2.11 [feed.json#$.rows[3]]] ==> expected: <ACCEPTED> but was: <REJECTED>
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.097 s <<< FAILURE! - in com.portfolio.seeded.ExplanationGateSeededFailure
+[ERROR] com.portfolio.seeded.ExplanationGateSeededFailure.sentinelSignFlipIsWronglyExpectedToBeAccepted  Time elapsed: 0.095 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: SEEDED FAILURE: the sentinel explanation should be rejected; reasons: [EVIDENCE_VALUE_MISMATCH C3: FD-S-04.change_percent cited 2.11, evidence -2.11 [feed.json#$.rows[3]], TEXT_SIGN_CONFLICT C3: text states +2.11% for [FD-S-04.change_percent], evidence -2.11 [feed.json#$.rows[3]]] ==> expected: <ACCEPTED> but was: <REJECTED>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
 	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
 	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1153)
-	at com.portfolio.seeded.ExplanationGateSeededFailure.sentinelSignFlipIsWronglyExpectedToBeAccepted(ExplanationGateSeededFailure.java:27)
+	at com.portfolio.seeded.ExplanationGateSeededFailure.sentinelSignFlipIsWronglyExpectedToBeAccepted(ExplanationGateSeededFailure.java:29)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:577)
 	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:727)
@@ -198,15 +198,15 @@ org.opentest4j.AssertionFailedError: SEEDED FAILURE: the sentinel explanation sh
   F-01 STALE_SNAPSHOT [ERROR] UI snapshot as of 2026-12-04 is 17 days old (max 3) on 2026-12-21 (evidence [UI-S-00, POLICY])
   F-02 CURRENCY_MISMATCH [ERROR] SYN-ECHO is quoted in EUR (UI-S-05) but the watchlist expects USD (WL-05) (evidence [UI-S-05, WL-05])
   F-03 SIGN_MISMATCH [ERROR] SYN-DLTA change % +2.20 (UI-S-04) vs feed -2.11 (FD-S-04): opposite signs (evidence [UI-S-04, FD-S-04]) ==> expected: <PASS> but was: <FAIL>
-[ERROR]   ExplanationGateSeededFailure.sentinelSignFlipIsWronglyExpectedToBeAccepted:27 SEEDED FAILURE: the sentinel explanation should be rejected; reasons: [EVIDENCE_VALUE_MISMATCH C3: FD-S-04.change_percent cited 2.11, evidence -2.11 [feed.json#$.rows[3]]] ==> expected: <ACCEPTED> but was: <REJECTED>
+[ERROR]   ExplanationGateSeededFailure.sentinelSignFlipIsWronglyExpectedToBeAccepted:29 SEEDED FAILURE: the sentinel explanation should be rejected; reasons: [EVIDENCE_VALUE_MISMATCH C3: FD-S-04.change_percent cited 2.11, evidence -2.11 [feed.json#$.rows[3]], TEXT_SIGN_CONFLICT C3: text states +2.11% for [FD-S-04.change_percent], evidence -2.11 [feed.json#$.rows[3]]] ==> expected: <ACCEPTED> but was: <REJECTED>
 [INFO] 
 [ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  3.050 s
-[INFO] Finished at: 2026-12-21T07:06:48-08:00
+[INFO] Total time:  2.822 s
+[INFO] Finished at: 2026-12-21T08:09:32-08:00
 [INFO] ------------------------------------------------------------------------
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M9:test (default-test) on project ST_Simple: There are test failures.
 [ERROR] 

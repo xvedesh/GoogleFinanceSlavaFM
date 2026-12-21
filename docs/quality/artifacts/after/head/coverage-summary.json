@@ -2,49 +2,49 @@
   "tool": "JaCoCo 0.8.12 (maven plugin for main scope; CLI report for the test-classes scope)",
   "scopes": {
     "main, all of target/classes (unit)": {
-      "classes": 70,
-      "lines_covered": 2122,
-      "lines_total": 2298,
-      "line_pct": 92.3,
-      "branches_covered": 932,
-      "branches_total": 1139,
-      "branch_pct": 81.8
+      "classes": 75,
+      "lines_covered": 2775,
+      "lines_total": 2947,
+      "line_pct": 94.2,
+      "branches_covered": 1425,
+      "branches_total": 1705,
+      "branch_pct": 83.6
     },
     "main com.portfolio.dq.* (unit)": {
       "classes": 36,
-      "lines_covered": 1046,
-      "lines_total": 1106,
-      "line_pct": 94.6,
-      "branches_covered": 491,
-      "branches_total": 586,
-      "branch_pct": 83.8
+      "lines_covered": 1136,
+      "lines_total": 1207,
+      "line_pct": 94.1,
+      "branches_covered": 556,
+      "branches_total": 670,
+      "branch_pct": 83.0
     },
     "main com.portfolio.explain (unit)": {
-      "classes": 33,
-      "lines_covered": 1025,
-      "lines_total": 1130,
-      "line_pct": 90.7,
-      "branches_covered": 410,
-      "branches_total": 513,
-      "branch_pct": 79.9
+      "classes": 38,
+      "lines_covered": 1576,
+      "lines_total": 1663,
+      "line_pct": 94.8,
+      "branches_covered": 831,
+      "branches_total": 985,
+      "branch_pct": 84.4
     },
     "main com.portfolio.demo (unit)": {
       "classes": 1,
-      "lines_covered": 51,
-      "lines_total": 62,
-      "line_pct": 82.3,
-      "branches_covered": 31,
-      "branches_total": 40,
-      "branch_pct": 77.5
+      "lines_covered": 63,
+      "lines_total": 77,
+      "line_pct": 81.8,
+      "branches_covered": 38,
+      "branches_total": 50,
+      "branch_pct": 76.0
     },
     "legacy test-classes, all page/step/utility/reader classes (unit)": {
       "classes": 17,
       "lines_covered": 75,
-      "lines_total": 366,
-      "line_pct": 20.5,
+      "lines_total": 373,
+      "line_pct": 20.1,
       "branches_covered": 27,
-      "branches_total": 142,
-      "branch_pct": 19.0
+      "branches_total": 144,
+      "branch_pct": 18.8
     },
     "legacy, the 13 baseline classes (unit)": {
       "classes": 13,
@@ -65,49 +65,49 @@
       "branch_pct": 28.8
     },
     "main, all of target/classes (ui)": {
-      "classes": 70,
-      "lines_covered": 859,
-      "lines_total": 2298,
-      "line_pct": 37.4,
-      "branches_covered": 340,
-      "branches_total": 1139,
-      "branch_pct": 29.9
+      "classes": 75,
+      "lines_covered": 914,
+      "lines_total": 2947,
+      "line_pct": 31.0,
+      "branches_covered": 384,
+      "branches_total": 1705,
+      "branch_pct": 22.5
     },
     "main com.portfolio.dq.* (ui)": {
       "classes": 36,
-      "lines_covered": 859,
-      "lines_total": 1106,
-      "line_pct": 77.7,
-      "branches_covered": 340,
-      "branches_total": 586,
-      "branch_pct": 58.0
+      "lines_covered": 914,
+      "lines_total": 1207,
+      "line_pct": 75.7,
+      "branches_covered": 384,
+      "branches_total": 670,
+      "branch_pct": 57.3
     },
     "main com.portfolio.explain (ui)": {
-      "classes": 33,
+      "classes": 38,
       "lines_covered": 0,
-      "lines_total": 1130,
+      "lines_total": 1663,
       "line_pct": 0.0,
       "branches_covered": 0,
-      "branches_total": 513,
+      "branches_total": 985,
       "branch_pct": 0.0
     },
     "main com.portfolio.demo (ui)": {
       "classes": 1,
       "lines_covered": 0,
-      "lines_total": 62,
+      "lines_total": 77,
       "line_pct": 0.0,
       "branches_covered": 0,
-      "branches_total": 40,
+      "branches_total": 50,
       "branch_pct": 0.0
     },
     "legacy test-classes, all page/step/utility/reader classes (ui)": {
       "classes": 17,
-      "lines_covered": 247,
-      "lines_total": 366,
-      "line_pct": 67.5,
-      "branches_covered": 84,
-      "branches_total": 142,
-      "branch_pct": 59.2
+      "lines_covered": 254,
+      "lines_total": 373,
+      "line_pct": 68.1,
+      "branches_covered": 88,
+      "branches_total": 144,
+      "branch_pct": 61.1
     },
     "legacy, the 13 baseline classes (ui)": {
       "classes": 13,
@@ -128,49 +128,49 @@
       "branch_pct": 71.2
     },
     "main, all of target/classes (merged)": {
-      "classes": 70,
-      "lines_covered": 2128,
-      "lines_total": 2298,
-      "line_pct": 92.6,
-      "branches_covered": 932,
-      "branches_total": 1139,
-      "branch_pct": 81.8
+      "classes": 75,
+      "lines_covered": 2784,
+      "lines_total": 2947,
+      "line_pct": 94.5,
+      "branches_covered": 1426,
+      "branches_total": 1705,
+      "branch_pct": 83.6
     },
     "main com.portfolio.dq.* (merged)": {
       "classes": 36,
-      "lines_covered": 1052,
-      "lines_total": 1106,
-      "line_pct": 95.1,
-      "branches_covered": 491,
-      "branches_total": 586,
-      "branch_pct": 83.8
+      "lines_covered": 1145,
+      "lines_total": 1207,
+      "line_pct": 94.9,
+      "branches_covered": 557,
+      "branches_total": 670,
+      "branch_pct": 83.1
     },
     "main com.portfolio.explain (merged)": {
-      "classes": 33,
-      "lines_covered": 1025,
-      "lines_total": 1130,
-      "line_pct": 90.7,
-      "branches_covered": 410,
-      "branches_total": 513,
-      "branch_pct": 79.9
+      "classes": 38,
+      "lines_covered": 1576,
+      "lines_total": 1663,
+      "line_pct": 94.8,
+      "branches_covered": 831,
+      "branches_total": 985,
+      "branch_pct": 84.4
     },
     "main com.portfolio.demo (merged)": {
       "classes": 1,
-      "lines_covered": 51,
-      "lines_total": 62,
-      "line_pct": 82.3,
-      "branches_covered": 31,
-      "branches_total": 40,
-      "branch_pct": 77.5
+      "lines_covered": 63,
+      "lines_total": 77,
+      "line_pct": 81.8,
+      "branches_covered": 38,
+      "branches_total": 50,
+      "branch_pct": 76.0
     },
     "legacy test-classes, all page/step/utility/reader classes (merged)": {
       "classes": 17,
-      "lines_covered": 268,
-      "lines_total": 366,
-      "line_pct": 73.2,
-      "branches_covered": 93,
-      "branches_total": 142,
-      "branch_pct": 65.5
+      "lines_covered": 275,
+      "lines_total": 373,
+      "line_pct": 73.7,
+      "branches_covered": 97,
+      "branches_total": 144,
+      "branch_pct": 67.4
     },
     "legacy, the 13 baseline classes (merged)": {
       "classes": 13,

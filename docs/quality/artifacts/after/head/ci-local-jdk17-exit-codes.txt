@@ -1,4 +1,7 @@
 unit lane: mvn -B -ntp clean test -> 0
+target/surefire-reports/TEST-*.xml: 14 report file(s), 372 tests, 0 failures, 0 errors, 0 skipped (floor 372)
+unit count floor -> 0
+zero-test selection: mvn -B -ntp -o test -Dsurefire.includes=**/NoSuchRunner*.java -> 1 (expected non-zero)
 demo: mvn -B -ntp -q exec:java -Dexec.mainClass=com.portfolio.demo.DemoMain -> 0
 seeded-failure: mvn -B -ntp test -Pseeded-failure -> 1 (expected non-zero)
   seeded log contains: expected: <PASS> but was: <FAIL>
@@ -6,3 +9,5 @@ seeded-failure: mvn -B -ntp test -Pseeded-failure -> 1 (expected non-zero)
   seeded log contains: expected: <ACCEPTED> but was: <REJECTED>
   seeded log contains: EVIDENCE_VALUE_MISMATCH
 ui-snapshot: mvn -B -ntp test -Pui-snapshot -Dgf.chrome.args=--no-sandbox -> 0 (local: WebDriverManager driver instead of $CHROMEWEBDRIVER)
+target/surefire-reports/TEST-com.runners.OfflineSnapshotRunner.xml: 1 report file(s), 9 tests, 0 failures, 0 errors, 0 skipped (floor 9)
+ui count floor -> 0
