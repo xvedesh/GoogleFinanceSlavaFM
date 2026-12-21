@@ -47,12 +47,13 @@ public class Driver {
             switch (browser) {
                 case "chrome":
                     setupChromeDriver();
-                    driverPool.set(new ChromeDriver());
+                    driverPool.set(new ChromeDriver(new ChromeOptions().addArguments(extraChromeArgs())));
                     break;
                 case "chrome-headless":
                     setupChromeDriver();
                     driverPool.set(new ChromeDriver(new ChromeOptions().setHeadless(true)
-                            .addArguments("--window-size=1366,900", "--disable-dev-shm-usage")));
+                            .addArguments("--window-size=1366,900", "--disable-dev-shm-usage")
+                            .addArguments(extraChromeArgs())));
                     break;
                 case "firefox":
                     setupFirefoxDriver();
@@ -71,6 +72,17 @@ public class Driver {
             }
         }
         return driverPool.get();
+    }
+
+    /** Extra Chrome switches from -Dgf.chrome.args (comma-separated), e.g. --no-sandbox on a CI container. Empty by default. */
+    static java.util.List<String> extraChromeArgs() {
+        java.util.List<String> args = new java.util.ArrayList<>();
+        for (String a : System.getProperty("gf.chrome.args", "").split(",")) {
+            if (!a.isBlank()) {
+                args.add(a.strip());
+            }
+        }
+        return args;
     }
 
     /** True when the current thread already owns a browser (so teardown never starts one just to screenshot it). */

@@ -2,6 +2,7 @@ package com.utilities;
 
 import com.mapping.StocksMapping;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -15,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Browser-free regression tests for the repaired legacy utilities (no driver is ever started here). */
 class LegacyUtilitiesTest {
 
+    @BeforeEach
     @AfterEach
     void clear() {
         System.clearProperty("gf.watchlist.xlsx");
