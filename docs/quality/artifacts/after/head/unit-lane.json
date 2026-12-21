@@ -1,0 +1,121 @@
+{
+  "lane": "unit (mvn test)",
+  "source": "Surefire/Cucumber JUnit XML (runner output)",
+  "totals": {
+    "tests": 195,
+    "passed": 195,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "suite": "com.portfolio.dq.ArchitectureTest",
+      "file": "TEST-com.portfolio.dq.ArchitectureTest.xml",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.portfolio.dq.FixtureDatasetTest",
+      "file": "TEST-com.portfolio.dq.FixtureDatasetTest.xml",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.portfolio.dq.io.SnapshotAndCaseLoaderTest",
+      "file": "TEST-com.portfolio.dq.io.SnapshotAndCaseLoaderTest.xml",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.portfolio.dq.io.WatchlistReadersTest",
+      "file": "TEST-com.portfolio.dq.io.WatchlistReadersTest.xml",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.portfolio.dq.parse.LocaleNumberParserTest",
+      "file": "TEST-com.portfolio.dq.parse.LocaleNumberParserTest.xml",
+      "tests": 56,
+      "passed": 56,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.portfolio.dq.parse.MoneyAndDateParserTest",
+      "file": "TEST-com.portfolio.dq.parse.MoneyAndDateParserTest.xml",
+      "tests": 34,
+      "passed": 34,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.portfolio.dq.validate.PortfolioDataValidatorTest",
+      "file": "TEST-com.portfolio.dq.validate.PortfolioDataValidatorTest.xml",
+      "tests": 17,
+      "passed": 17,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.portfolio.dq.validate.TickerMembershipTest",
+      "file": "TEST-com.portfolio.dq.validate.TickerMembershipTest.xml",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.portfolio.explain.EvidenceAndTextChecksTest",
+      "file": "TEST-com.portfolio.explain.EvidenceAndTextChecksTest.xml",
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.portfolio.explain.ExplanationVerifierTest",
+      "file": "TEST-com.portfolio.explain.ExplanationVerifierTest.xml",
+      "tests": 25,
+      "passed": 25,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.portfolio.explain.LiveLaneAndScorecardTest",
+      "file": "TEST-com.portfolio.explain.LiveLaneAndScorecardTest.xml",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.utilities.LegacyUtilitiesTest",
+      "file": "TEST-com.utilities.LegacyUtilitiesTest.xml",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

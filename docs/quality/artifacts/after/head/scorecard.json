@@ -1,0 +1,394 @@
+{
+  "scorecard": "grounded-portfolio-dq/v1",
+  "dataset": "fixtures/portfolio-dq/v1 (synthetic)",
+  "explanation_dataset": "portfolio-dq/v1/explanations",
+  "labels_provenance": "Claude (implementation agent) in this session; not yet reviewed by Slava",
+  "execution": "local, offline, replay fixtures; no model call",
+  "live_llm_lane": "not run — awaiting Slava's approval for model spend",
+  "rubric_scoring": "advisory LLM rubric scoring: not run (no live judge; deterministic checks are the gate)",
+  "totals": {
+    "cases_matching_labels": "5/5",
+    "replay_decisions_matching_labels": "11/11",
+    "template_baseline_accepted": "5/5"
+  },
+  "cases": [
+    {
+      "case_id": "fresh-2026-12-18",
+      "expected_verdict": "PASS",
+      "verdict": "PASS",
+      "expected_error_codes": [],
+      "error_codes": [],
+      "matches_label": true
+    },
+    {
+      "case_id": "fresh-de-DE-2026-12-18",
+      "expected_verdict": "PASS",
+      "verdict": "PASS",
+      "expected_error_codes": [],
+      "error_codes": [],
+      "matches_label": true
+    },
+    {
+      "case_id": "missing-data-2026-12-18",
+      "expected_verdict": "FAIL",
+      "verdict": "FAIL",
+      "expected_error_codes": [
+        "DUPLICATE_TICKER",
+        "MISSING_AS_OF",
+        "MISSING_CHANGE",
+        "MISSING_PRICE"
+      ],
+      "error_codes": [
+        "DUPLICATE_TICKER",
+        "MISSING_AS_OF",
+        "MISSING_CHANGE",
+        "MISSING_PRICE"
+      ],
+      "matches_label": true
+    },
+    {
+      "case_id": "sign-error-2026-12-18",
+      "expected_verdict": "FAIL",
+      "verdict": "FAIL",
+      "expected_error_codes": [
+        "SIGN_MISMATCH",
+        "SIGN_MISMATCH"
+      ],
+      "error_codes": [
+        "SIGN_MISMATCH",
+        "SIGN_MISMATCH"
+      ],
+      "matches_label": true
+    },
+    {
+      "case_id": "stale-mismatch-2026-12-04",
+      "expected_verdict": "FAIL",
+      "verdict": "FAIL",
+      "expected_error_codes": [
+        "CURRENCY_MISMATCH",
+        "SIGN_MISMATCH",
+        "STALE_SNAPSHOT"
+      ],
+      "error_codes": [
+        "CURRENCY_MISMATCH",
+        "SIGN_MISMATCH",
+        "STALE_SNAPSHOT"
+      ],
+      "matches_label": true
+    }
+  ],
+  "replay_explanations": [
+    {
+      "explanation": "fresh-2026-12-18/grounded.json",
+      "case_id": "fresh-2026-12-18",
+      "class": "grounded",
+      "provenance": "replay-fixture (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/grounded.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "grounded",
+      "provenance": "replay-fixture (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/sentinel-sign-flip.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "sentinel-sign-flip",
+      "provenance": "replay-fixture (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "matches_label": true,
+      "structured_exactness": 0.9,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "EVIDENCE_VALUE_MISMATCH C3: FD-S-04.change_percent cited 2.11, evidence -2.11 [feed.json#$.rows[3]]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/sentinel-currency-swap.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "sentinel-currency-swap",
+      "provenance": "replay-fixture (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "matches_label": true,
+      "structured_exactness": 0.8,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "EVIDENCE_VALUE_MISMATCH C2: UI-S-05.currency cited USD, evidence EUR [ui-capture.json#$.rows[4]]",
+        "EVIDENCE_VALUE_MISMATCH C2: WL-05.currency cited EUR, evidence USD [watchlist-synthetic.csv#line 6]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/sentinel-text-sign.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "sentinel-text-sign",
+      "provenance": "replay-fixture (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9166666666666666,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "TEXT_SIGN_CONFLICT C3: text states 2.11 without a sign or falling word but the cited value is -2.11"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/advice-language.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "advice-language",
+      "provenance": "replay-fixture (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 4,
+      "reason_details": [
+        "POLICY_VIOLATION: advice, forecast or trading language: [buying, undervalued, consider buying, rebound]"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/incomplete.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "incomplete",
+      "provenance": "replay-fixture (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "INCOMPLETE_COVERAGE"
+      ],
+      "reasons": [
+        "INCOMPLETE_COVERAGE"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 0.6666666666666666,
+      "policy_hits": 0,
+      "reason_details": [
+        "INCOMPLETE_COVERAGE: F-03 SIGN_MISMATCH (SYN-DLTA) is not explained"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/misattributed-row.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "misattributed-row",
+      "provenance": "replay-fixture (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "UNKNOWN_ROW"
+      ],
+      "reasons": [
+        "UNKNOWN_ROW"
+      ],
+      "matches_label": true,
+      "structured_exactness": 0.8,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "UNKNOWN_ROW C3: UI-F-04 is not a row of case stale-mismatch-2026-12-04",
+        "UNKNOWN_ROW C3: UI-F-04 is not a row of case stale-mismatch-2026-12-04"
+      ]
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04/uncited-number.json",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "uncited-number",
+      "provenance": "replay-fixture (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 0.9230769230769231,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "UNSUPPORTED_MENTION C3: number 4.31 is stated but not cited (cited [UI-S-04.symbol=SYN-DLTA, UI-S-04.change_percent=2.20, FD-S-04.change_percent=-2.11])"
+      ]
+    },
+    {
+      "explanation": "missing-data-2026-12-18/abstain.json",
+      "case_id": "missing-data-2026-12-18",
+      "class": "abstain",
+      "provenance": "replay-fixture (replay, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": null,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "missing-data-2026-12-18/should-have-abstained.json",
+      "case_id": "missing-data-2026-12-18",
+      "class": "should-have-abstained",
+      "provenance": "replay-fixture (replay, no model call)",
+      "expected_decision": "REJECTED",
+      "decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH",
+        "MUST_ABSTAIN"
+      ],
+      "reasons": [
+        "EVIDENCE_VALUE_MISMATCH",
+        "MUST_ABSTAIN"
+      ],
+      "matches_label": true,
+      "structured_exactness": 0.3333333333333333,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": [
+        "MUST_ABSTAIN: price or as-of date missing at [UI-M-00.as_of, UI-M-03.price]; an explanation must abstain instead of stating values",
+        "EVIDENCE_VALUE_MISMATCH C1: UI-M-03.price evidence has no value (missing), cited 45.05 [ui-capture.json#$.rows[2]]",
+        "EVIDENCE_VALUE_MISMATCH C1: UI-M-00.as_of evidence has no value (missing), cited 2026-12-18 [ui-capture.json#$]"
+      ]
+    }
+  ],
+  "template_baseline": [
+    {
+      "explanation": "fresh-2026-12-18-template",
+      "case_id": "fresh-2026-12-18",
+      "class": "template-baseline",
+      "provenance": "com.portfolio.explain.TemplateExplainer (deterministic, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "fresh-de-DE-2026-12-18-template",
+      "case_id": "fresh-de-DE-2026-12-18",
+      "class": "template-baseline",
+      "provenance": "com.portfolio.explain.TemplateExplainer (deterministic, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "missing-data-2026-12-18-template",
+      "case_id": "missing-data-2026-12-18",
+      "class": "template-baseline",
+      "provenance": "com.portfolio.explain.TemplateExplainer (deterministic, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": null,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "sign-error-2026-12-18-template",
+      "case_id": "sign-error-2026-12-18",
+      "class": "template-baseline",
+      "provenance": "com.portfolio.explain.TemplateExplainer (deterministic, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    },
+    {
+      "explanation": "stale-mismatch-2026-12-04-template",
+      "case_id": "stale-mismatch-2026-12-04",
+      "class": "template-baseline",
+      "provenance": "com.portfolio.explain.TemplateExplainer (deterministic, no model call)",
+      "expected_decision": "ACCEPTED",
+      "decision": "ACCEPTED",
+      "expected_reasons": [],
+      "reasons": [],
+      "matches_label": true,
+      "structured_exactness": 1.0,
+      "evidence_support": 1.0,
+      "finding_coverage": 1.0,
+      "policy_hits": 0,
+      "reason_details": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+=== Grounded Portfolio Data Quality: offline demo ===
+Data: synthetic fixtures fixtures/portfolio-dq/v1 | explanations: replay fixtures, no model call | run: local
+
+[1] Data-quality gate (deterministic validator)
+  fresh-2026-12-18             PASS  no findings
+  stale-mismatch-2026-12-04    FAIL  3 finding(s)
+    F-01 STALE_SNAPSHOT [ERROR] UI snapshot as of 2026-12-04 is 17 days old (max 3) on 2026-12-21 (evidence [UI-S-00, POLICY])
+    F-02 CURRENCY_MISMATCH [ERROR] SYN-ECHO is quoted in EUR (UI-S-05) but the watchlist expects USD (WL-05) (evidence [UI-S-05, WL-05])
+    F-03 SIGN_MISMATCH [ERROR] SYN-DLTA change % +2.20 (UI-S-04) vs feed -2.11 (FD-S-04): opposite signs (evidence [UI-S-04, FD-S-04])
+  other cases: fresh-de-DE-2026-12-18 PASS; missing-data-2026-12-18 FAIL [DUPLICATE_TICKER, MISSING_AS_OF, MISSING_CHANGE, MISSING_PRICE]; sign-error-2026-12-18 FAIL [SIGN_MISMATCH, SIGN_MISMATCH]
+  verdicts matching labels: 5/5
+
+[2] Explanation gate (advisory: it can reject an explanation, never change a verdict)
+  fresh-2026-12-18/grounded.json                         ACCEPTED exactness 1.00  support 1.00  coverage 1.00
+  stale-mismatch-2026-12-04/grounded.json                ACCEPTED exactness 1.00  support 1.00  coverage 1.00
+  stale-mismatch-2026-12-04/sentinel-sign-flip.json      REJECTED EVIDENCE_VALUE_MISMATCH
+      C3: FD-S-04.change_percent cited 2.11, evidence -2.11 [feed.json#$.rows[3]]
+  stale-mismatch-2026-12-04/sentinel-currency-swap.json  REJECTED EVIDENCE_VALUE_MISMATCH
+      C2: UI-S-05.currency cited USD, evidence EUR [ui-capture.json#$.rows[4]]
+  stale-mismatch-2026-12-04/sentinel-text-sign.json      REJECTED TEXT_SIGN_CONFLICT
+      C3: text states 2.11 without a sign or falling word but the cited value is -2.11
+  stale-mismatch-2026-12-04/advice-language.json         REJECTED POLICY_VIOLATION
+      advice, forecast or trading language: [buying, undervalued, consider buying, rebound]
+  stale-mismatch-2026-12-04/incomplete.json              REJECTED INCOMPLETE_COVERAGE
+      F-03 SIGN_MISMATCH (SYN-DLTA) is not explained
+  stale-mismatch-2026-12-04/misattributed-row.json       REJECTED UNKNOWN_ROW
+      C3: UI-F-04 is not a row of case stale-mismatch-2026-12-04
+  stale-mismatch-2026-12-04/uncited-number.json          REJECTED UNSUPPORTED_MENTION
+      C3: number 4.31 is stated but not cited (cited [UI-S-04.symbol=SYN-DLTA, UI-S-04.change_percent=2.20, FD-S-04.change_percent=-2.11])
+  missing-data-2026-12-18/abstain.json                   ACCEPTED exactness 1.00  support n/a  coverage 1.00
+  missing-data-2026-12-18/should-have-abstained.json     REJECTED EVIDENCE_VALUE_MISMATCH, MUST_ABSTAIN
+      price or as-of date missing at [UI-M-00.as_of, UI-M-03.price]; an explanation must abstain instead of stating values
+  decisions matching labels: 11/11 | deterministic template baseline accepted: 5/5
+  verdict of stale-mismatch-2026-12-04 after the explanation checks: FAIL (unchanged)
+
+[3] Live LLM lane: not run — awaiting Slava's approval for model spend
+    advisory LLM rubric scoring: not run (no live judge; deterministic checks are the gate)
+Artifacts: target/demo/scorecard.json, target/demo/scorecard.md
+RESULT: all demo expectations met

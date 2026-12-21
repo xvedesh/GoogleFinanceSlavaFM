@@ -2,7 +2,8 @@
 
 Scope: the existing Selenium/Cucumber framework at the baseline commit, what its tests really prove, and the
 repairs made before any new feature work. The Task 2 feature (grounded explanation layer) is documented
-separately and is not counted here.
+separately in `docs/feature/grounded-explanation-layer.md`. Only its head-state test counts and coverage are listed
+here (§2, §6).
 
 All results below are **local** runs on Slava's Windows machine, **synthetic fixtures** unless stated otherwise.
 Nothing here is remote CI. Test counts come from Surefire/Cucumber JUnit XML (summarised by
@@ -52,6 +53,18 @@ After the repairs (Task 1 state, evidence in `docs/quality/artifacts/after/`, ex
 
 A4 and A5 use an invalid browser name and an unroutable URL as a second safety net, so they cannot reach a
 third-party site even if the guard were broken.
+
+At the branch head (after Task 2 and the CI commit; same commands, evidence in `docs/quality/artifacts/after/head/`):
+
+| # | Command | Exit | Result |
+|---|---|---|---|
+| H1 | `mvn clean test` | 0 | 195 tests, 195 passed (142 from Task 1 + 53 for the explanation layer) |
+| H2 | `mvn test -Pui-snapshot` | 0 | 8 scenarios, 8 passed |
+| H3 | `mvn test -Pseeded-failure` | 1 (expected) | 2 tests, 2 failed for the named reasons (data gate: `expected: <PASS> but was: <FAIL>` with F-01..F-03; explanation gate: `expected: <ACCEPTED> but was: <REJECTED>` with `EVIDENCE_VALUE_MISMATCH`) |
+| H4 / H5 | as A4 / A5 | 1 / 0 (expected) | refused, 0 browsers started / 2 scenarios listed, nothing executed |
+| H6 | `mvn -q compile exec:java -Dexec.mainClass=com.portfolio.demo.DemoMain` | 0 | `RESULT: all demo expectations met` (`15-demo.log`, `scorecard.md`) |
+| H7 | the same demo on a copy of the fixtures with one sign flipped in the accepted stale explanation | 1 (expected) | `REJECTED EVIDENCE_VALUE_MISMATCH, TEXT_SIGN_CONFLICT`, `decisions matching labels: 10/11` (`16-demo-tampered.log`) |
+| H8 | the workflow's commands on JDK 17.0.11 | 0 / 0 / 1 (expected) / 0 | unit, demo, seeded-failure, ui-snapshot (`ci-local-jdk17-*.txt`); YAML parsed with PyYAML (`ci-workflow-yaml-validation.txt`) |
 
 ## 3. Inventory
 
@@ -144,7 +157,19 @@ Notes:
 - Still unexecuted legacy code: `StocksStepDefs` (0/13), `Brave`/`DuckDuckGo` page objects (0/5 each), the
   search paths of `BrowserUtils`/`PageUtils`. All of it is reachable only through the live lane.
 - The 36 classes in the pure module are the Task 1 state (packages `io`, `model`, `parse`, `validate`).
-  Final numbers including the Task 2 package are in the delivery report.
+
+At the branch head (`docs/quality/artifacts/after/head/coverage-summary.json`, same tool and method):
+
+| Scope (denominator) | Unit lane | UI lane | Merged |
+|---|---|---|---|
+| Legacy, the 13 baseline classes | 72/258 (27.9 %), 25/96 (26.0 %) | 149/258 (57.8 %), 57/96 (59.4 %) | 167/258 (64.7 %), 64/96 (66.7 %) |
+| Legacy logic subset | 47/127 (37.0 %), 17/59 (28.8 %) | 97/127 (76.4 %), 42/59 (71.2 %) | 102/127 (80.3 %), 44/59 (74.6 %) |
+| `com.portfolio.dq.*` (36 classes) | 1046/1106 (94.6 %), 491/586 (83.8 %) | 859/1106 (77.7 %), 340/586 (58.0 %) | 1052/1106 (95.1 %), 491/586 (83.8 %) |
+| `com.portfolio.explain` (33 classes, Task 2) | 1025/1130 (90.7 %), 410/513 (79.9 %) | not exercised | 1025/1130 (90.7 %), 410/513 (79.9 %) |
+| `com.portfolio.demo` (1 class) | 51/62 (82.3 %), 31/40 (77.5 %) | not exercised | 51/62 (82.3 %), 31/40 (77.5 %) |
+| All of `target/classes` (70 classes) | 2122/2298 (92.3 %), 932/1139 (81.8 %) | 859/2298 (37.4 %), 340/1139 (29.9 %) | 2128/2298 (92.6 %), 932/1139 (81.8 %) |
+
+The legacy denominator grew from 252 to 258 lines because of the CI-only `-Dgf.chrome.args` option in `Driver`.
 
 ## 7. Repairs made (where)
 
@@ -198,3 +223,5 @@ the step texts, and the `config.properties` keys.
 | Live smoke `@SuggestedStocks` (DuckDuckGo, Brave, Google Finance) | not executed in this session (third-party site; opt-in) | Slava's decision to send automated traffic to those sites; then `mvn test -Plive-smoke` (headed Chrome, or `-Dgf.browser=chrome-headless`). Results are non-deterministic; a CAPTCHA or consent wall counts as a failed run and must not be bypassed. |
 | Firefox / firefox-headless | not run | Firefox installed; `-Dgf.browser=firefox-headless` with the UI lane |
 | `FailedTestRunner` | not run | A previous failed Cucumber run that writes `target/rerun.txt` |
+| Live LLM explainer / rubric judge (Task 2) | not run — awaiting Slava's approval for model spend | Slava's approval, a model client (none is bundled), and `AI_EVAL_LIVE=1` with provider, exact model id, `AI_EVAL_MAX_CALLS` ≤ 50, `AI_EVAL_MAX_TOKENS` ≤ 4000 |
+| GitHub Actions `offline-quality.yml` | added, validated locally (syntax/commands), not yet run remotely | Slava pushes the branch |

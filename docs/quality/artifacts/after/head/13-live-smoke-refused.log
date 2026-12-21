@@ -1,0 +1,71 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< come.example:ST_Simple >-----------------------
+[INFO] Building ST_Simple 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ ST_Simple ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ST_Simple ---
+[INFO] skip non existing resourceDirectory %USERPROFILE%\ai-qa-portfolio\GoogleFinanceSlavaFM\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ ST_Simple ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ST_Simple ---
+[INFO] Copying 3 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ ST_Simple ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.0.0-M9:test (default-test) @ ST_Simple ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.runners.CukesRunner
+Dec 21, 2026 7:06:54 AM net.masterthought.cucumber.ReportParser parseJsonFiles
+INFO: File '%USERPROFILE%\AppData\Local\Temp\cucumber6106021214238183236.json' contains 1 feature(s)
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 1.089 s <<< FAILURE! - in com.runners.CukesRunner
+[ERROR] Viewing stocks on Google Finance.Accessing stock suggestions from Google Search #1  Time elapsed: 0.084 s  <<< ERROR!
+java.lang.IllegalStateException: Live smoke is opt-in: it drives third-party sites (DuckDuckGo, Brave, Google Finance). Run 'mvn test -Plive-smoke' or pass -Dgf.live.smoke=true. Results are non-deterministic; a CAPTCHA or consent wall is a failed run, never something to bypass.
+	at com.utilities.LiveSmokeGuard.requireOptIn(LiveSmokeGuard.java:16)
+	at com.step_defs.Hooks.setUp(Hooks.java:21)
+
+[ERROR] Viewing stocks on Google Finance.Accessing stock suggestions from Google Search #2  Time elapsed: 0.009 s  <<< ERROR!
+java.lang.IllegalStateException: Live smoke is opt-in: it drives third-party sites (DuckDuckGo, Brave, Google Finance). Run 'mvn test -Plive-smoke' or pass -Dgf.live.smoke=true. Results are non-deterministic; a CAPTCHA or consent wall is a failed run, never something to bypass.
+	at com.utilities.LiveSmokeGuard.requireOptIn(LiveSmokeGuard.java:16)
+	at com.step_defs.Hooks.setUp(Hooks.java:21)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   Live smoke is opt-in: it drives third-party sites (DuckDuckGo, Brave, Google Finance). Run 'mvn test -Plive-smoke' or pass -Dgf.live.smoke=true. Results are non-deterministic; a CAPTCHA or consent wall is a failed run, never something to bypass.
+[ERROR]   Live smoke is opt-in: it drives third-party sites (DuckDuckGo, Brave, Google Finance). Run 'mvn test -Plive-smoke' or pass -Dgf.live.smoke=true. Results are non-deterministic; a CAPTCHA or consent wall is a failed run, never something to bypass.
+[INFO] 
+[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.282 s
+[INFO] Finished at: 2026-12-21T07:06:54-08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M9:test (default-test) on project ST_Simple: 
+[ERROR] 
+[ERROR] Please refer to %USERPROFILE%\ai-qa-portfolio\GoogleFinanceSlavaFM\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,18 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+JaCoCo Coverage Report,com.step_defs,OfflineSnapshotStepDefs,0,270,1,7,0,62,1,18,0,15
+JaCoCo Coverage Report,com.step_defs,StocksStepDefs,22,0,0,0,13,0,7,0,7,0
+JaCoCo Coverage Report,com.step_defs,Hooks,15,16,4,2,3,7,3,3,0,3
+JaCoCo Coverage Report,com.runners,OfflineSnapshotRunner,3,0,0,0,1,0,1,0,1,0
+JaCoCo Coverage Report,com.runners,FailedTestRunner,3,0,0,0,1,0,1,0,1,0
+JaCoCo Coverage Report,com.runners,CukesRunner,3,0,0,0,1,0,1,0,1,0
+JaCoCo Coverage Report,com.utilities,ConfigurationReader,41,0,2,0,11,0,4,0,3,0
+JaCoCo Coverage Report,com.utilities,PageUtils,90,267,10,27,23,55,13,14,5,3
+JaCoCo Coverage Report,com.utilities,ExcelUtil,17,138,4,10,5,32,4,7,0,4
+JaCoCo Coverage Report,com.utilities,BrowserUtils,73,39,3,1,22,8,7,3,5,3
+JaCoCo Coverage Report,com.utilities,LiveSmokeGuard,9,0,2,0,3,0,2,0,1,0
+JaCoCo Coverage Report,com.utilities,Driver,69,115,13,12,18,26,13,8,2,5
+JaCoCo Coverage Report,com.pages,Brave,12,0,0,0,5,0,3,0,3,0
+JaCoCo Coverage Report,com.pages,DuckDuckGo,12,0,0,0,5,0,3,0,3,0
+JaCoCo Coverage Report,com.pages,GoogleFinance,0,31,0,0,0,11,0,5,0,5
+JaCoCo Coverage Report,com.readers,GoogleFinanceSnapshotReader,53,195,16,20,6,36,15,9,0,6
+JaCoCo Coverage Report,com.mapping,StocksMapping,8,51,3,5,2,10,5,4,2,3

@@ -1,0 +1,22 @@
+{
+  "lane": "live-smoke dry run (nothing executed)",
+  "source": "Surefire/Cucumber JUnit XML (runner output)",
+  "totals": {
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "suite": "com.runners.CukesRunner",
+      "file": "TEST-com.runners.CukesRunner.xml",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

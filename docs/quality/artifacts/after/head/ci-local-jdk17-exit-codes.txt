@@ -1,0 +1,8 @@
+unit lane: mvn -B -ntp clean test -> 0
+demo: mvn -B -ntp -q exec:java -Dexec.mainClass=com.portfolio.demo.DemoMain -> 0
+seeded-failure: mvn -B -ntp test -Pseeded-failure -> 1 (expected non-zero)
+  seeded log contains: expected: <PASS> but was: <FAIL>
+  seeded log contains: STALE_SNAPSHOT
+  seeded log contains: expected: <ACCEPTED> but was: <REJECTED>
+  seeded log contains: EVIDENCE_VALUE_MISMATCH
+ui-snapshot: mvn -B -ntp test -Pui-snapshot -Dgf.chrome.args=--no-sandbox -> 0 (local: WebDriverManager driver instead of $CHROMEWEBDRIVER)
