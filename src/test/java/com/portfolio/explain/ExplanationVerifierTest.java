@@ -49,6 +49,18 @@ class ExplanationVerifierTest {
         }));
     }
 
+    /** ADDED AFTER REVIEW: the reviewer's probes, transcribed into v2, kept as a separate labelled set. */
+    @TestFactory
+    Stream<DynamicTest> everyPostReviewProbeGetsItsLabelledDecision() {
+        List<ExplanationDataset.Entry> entries = ExplanationDataset.load(ROOT, ExplanationDataset.REVIEW_PROBES).entries();
+        assertTrue(entries.size() >= 70, "the probe set is complete: " + entries.size());
+        return entries.stream().map(e -> DynamicTest.dynamicTest(e.explanationClass() + " " + e.file(), () -> {
+            VerificationResult r = verifier.verify(report(e.caseId()), ExplanationJson.read(e.path()));
+            assertEquals(e.expectedDecision(), r.decision().name(), r::summaryLine);
+            assertEquals(e.expectedReasons(), r.reasonCodes(), r::summaryLine);
+        }));
+    }
+
     @TestFactory
     Stream<DynamicTest> templateBaselineIsAcceptedForEveryCase() {
         TemplateExplainer explainer = new TemplateExplainer();
@@ -71,7 +83,10 @@ class ExplanationVerifierTest {
         assertEquals(ReasonCode.EVIDENCE_VALUE_MISMATCH, reason.code());
         assertEquals("C3", reason.claimId());
         assertEquals("FD-S-04.change_percent cited 2.11, evidence -2.11 [feed.json#$.rows[3]]", reason.detail());
-        assertEquals(1, r.reasons().size(), r::summaryLine);
+        VerificationResult.Reason text = r.reasons().get(1);
+        assertEquals(ReasonCode.TEXT_SIGN_CONFLICT, text.code());
+        assertEquals("text states +2.11% for [FD-S-04.change_percent], evidence -2.11 [feed.json#$.rows[3]]", text.detail());
+        assertEquals(2, r.reasons().size(), r::summaryLine);
     }
 
     @Test
@@ -84,33 +99,54 @@ class ExplanationVerifierTest {
         assertEquals(1.0, r.metrics().evidenceSupport());
         assertEquals(1.0, r.metrics().findingCoverage());
         assertEquals(10, r.metrics().citationsTotal());
+        assertEquals(13, r.metrics().mentionsTotal(), "10 marked facts in the claims and 3 in the summary");
+        assertEquals(13, r.metrics().mentionsSupported());
         assertEquals(before, report.summaryLine(), "verification never changes the report");
     }
 
     @Test
-    void signAndDirectionWordsInTextMustAgreeWithTheCitedValue() {
+    void signAndDirectionWordsInTextMustAgreeWithTheEvidence() {
         Explanation grounded = fixture(STALE, "grounded");
         Explanation.Claim c3 = grounded.claims().get(2);
-        assertEquals(VerificationResult.Decision.ACCEPTED, verifier.verify(report(STALE),
-                replaceClaim(grounded, 2, withText(c3, "SYN-DLTA rose +2.20% on the page, while the feed fell 2.11%."))).decision());
-        VerificationResult rising = verifier.verify(report(STALE),
-                replaceClaim(grounded, 2, withText(c3, "SYN-DLTA gained +2.20% on the page and the feed went up 2.11%.")));
-        assertEquals(List.of("TEXT_SIGN_CONFLICT"), rising.reasonCodes(), rising::summaryLine);
-        VerificationResult wrongSign = verifier.verify(report(STALE),
-                replaceClaim(grounded, 2, withText(c3, "SYN-DLTA shows -2.20% on the page and -2.11% in the feed.")));
-        assertEquals(List.of("TEXT_SIGN_CONFLICT"), wrongSign.reasonCodes(), wrongSign::summaryLine);
+        String u = " [UI-S-04.change_percent]";
+        String f = " [FD-S-04.change_percent]";
+        String s = "SYN-DLTA [UI-S-04.symbol]";
+        assertEquals(List.of(), codes(replaceClaim(grounded, 2, withText(c3, s + " rose +2.20%" + u + " on the page, while the feed fell -2.11%" + f + "."))));
+        assertEquals(List.of("TEXT_SIGN_CONFLICT"),
+                codes(replaceClaim(grounded, 2, withText(c3, s + " gained +2.20%" + u + " on the page and the feed went up -2.11%" + f + "."))));
+        assertEquals(List.of("TEXT_SIGN_CONFLICT"),
+                codes(replaceClaim(grounded, 2, withText(c3, s + " shows -2.20%" + u + " on the page and -2.11%" + f + " in the feed."))));
+        assertEquals(List.of("TEXT_SIGN_CONFLICT"),
+                codes(replaceClaim(grounded, 2, withText(c3, s + " shows +2.20%" + u + " on the page and 2.11%" + f + " in the feed."))),
+                "change values need an explicit sign");
     }
 
     @Test
-    void uncitedTickerDateAndCurrencyAreUnsupported() {
+    void everyStatedFactNeedsAMarker() {
         Explanation grounded = fixture(STALE, "grounded");
         Explanation.Claim c2 = grounded.claims().get(1);
         VerificationResult r = verifier.verify(report(STALE), replaceClaim(grounded, 1, withText(c2,
-                "SYN-ECHO is quoted in EUR on the page, but the watchlist expects USD; SYN-ZULU and GBP on 2026-12-01 too.")));
+                c2.text() + " SYN-ZULU and GBP on 2026-12-01 too.")));
         assertEquals(List.of("UNSUPPORTED_MENTION"), r.reasonCodes(), r::summaryLine);
         assertEquals(3, r.reasons().size(), r::summaryLine);
         assertEquals(1.0, r.metrics().structuredExactness());
         assertTrue(r.metrics().evidenceSupport() < 1.0);
+        VerificationResult unmarked = verifier.verify(report(STALE), replaceClaim(grounded, 1, withText(c2,
+                "SYN-ECHO is quoted in EUR on the page, but the watchlist expects USD.")));
+        assertEquals(List.of("CLAIM_NOT_ANCHORED", "INCOMPLETE_COVERAGE", "MARKER_INVALID", "UNSUPPORTED_MENTION"),
+                unmarked.reasonCodes(), unmarked::summaryLine);
+    }
+
+    @Test
+    void markersMustFollowAFactAndBeCited() {
+        Explanation grounded = fixture(STALE, "grounded");
+        Explanation.Claim c2 = grounded.claims().get(1);
+        VerificationResult dangling = verifier.verify(report(STALE), replaceClaim(grounded, 1, withText(c2,
+                c2.text().replace("is quoted in EUR [UI-S-05.currency]", "is quoted [UI-S-05.currency] in EUR"))));
+        assertEquals(List.of("MARKER_INVALID", "UNSUPPORTED_MENTION"), dangling.reasonCodes(), dangling::summaryLine);
+        VerificationResult notCited = verifier.verify(report(STALE), replaceClaim(grounded, 1, withText(c2,
+                c2.text().replace("[WL-05.currency]", "[FD-S-05.currency]"))));
+        assertTrue(notCited.reasonCodes().contains("MARKER_INVALID"), notCited::summaryLine);
     }
 
     @Test
@@ -120,7 +156,7 @@ class ExplanationVerifierTest {
         Explanation.Claim wrongAbout = new Explanation.Claim("C1", "PRICE_MISMATCH", c1.text(), c1.citations());
         assertEquals(List.of("INCOMPLETE_COVERAGE", "UNKNOWN_FINDING"),
                 verifier.verify(report(STALE), replaceClaim(grounded, 0, wrongAbout)).reasonCodes());
-        Explanation.Claim unanchored = new Explanation.Claim("C1", "STALE_SNAPSHOT", "SYN-ALFA is on the watchlist.",
+        Explanation.Claim unanchored = new Explanation.Claim("C1", "STALE_SNAPSHOT", "SYN-ALFA [WL-01.symbol] is on the watchlist.",
                 List.of(new Explanation.Citation("WL-01", "symbol", "SYN-ALFA")));
         VerificationResult r = verifier.verify(report(STALE), replaceClaim(grounded, 0, unanchored));
         assertTrue(r.reasonCodes().contains("CLAIM_NOT_ANCHORED"), r::summaryLine);
@@ -139,7 +175,7 @@ class ExplanationVerifierTest {
     void abstentionRules() {
         Explanation abstain = fixture("missing-data-2026-12-18", "abstain");
         VerificationResult unnecessary = verifier.verify(report(STALE), new Explanation(abstain.schemaVersion(), "x", STALE,
-                Explanation.Status.ABSTAIN, "nothing", "Withheld.", List.of(),
+                Explanation.Status.ABSTAIN, "Withheld.", "Withheld.", List.of(),
                 List.of(new Explanation.FieldRef("UI-S-04", "price")), abstain.provenance()));
         assertEquals(List.of("ABSTAIN_EVIDENCE_INVALID", "UNNECESSARY_ABSTAIN"), unnecessary.reasonCodes(), unnecessary::summaryLine);
 
@@ -153,23 +189,31 @@ class ExplanationVerifierTest {
     @Test
     void passingCaseCannotBeExplainedAsAFailure() {
         Explanation fresh = fixture("fresh-2026-12-18", "grounded");
-        Explanation.Claim fake = new Explanation.Claim("C1", "STALE_SNAPSHOT", "The snapshot is stale.",
+        Explanation.Claim fake = new Explanation.Claim("C1", "STALE_SNAPSHOT", "The snapshot dated 2026-12-18 [UI-F-00.as_of] is stale.",
                 List.of(new Explanation.Citation("UI-F-00", "as_of", "2026-12-18")));
         VerificationResult r = verifier.verify(report("fresh-2026-12-18"), replaceClaim(fresh, 0, fake));
         assertTrue(r.reasonCodes().contains("UNKNOWN_FINDING"), r::summaryLine);
-        Explanation.Claim noFindingsOnFailure = new Explanation.Claim("C9", Explanation.Claim.NO_FINDINGS, "All good.",
-                List.of(new Explanation.Citation("REPORT", "verdict", "PASS")));
+        Explanation.Claim stalePass = new Explanation.Claim("C1", Explanation.Claim.NO_FINDINGS,
+                "The snapshot dated 2026-12-18 [UI-F-00.as_of] is stale.", List.of(new Explanation.Citation("UI-F-00", "as_of", "2026-12-18")));
+        VerificationResult r1 = verifier.verify(report("fresh-2026-12-18"), replaceClaim(fresh, 0, stalePass));
+        assertTrue(r1.reasonCodes().contains("CONTRADICTS_FINDING"), r1::summaryLine);
+        Explanation.Claim noFindingsOnFailure = new Explanation.Claim("C9", Explanation.Claim.NO_FINDINGS,
+                "The error count is 0 [REPORT.error_count].", List.of(new Explanation.Citation("REPORT", "error_count", "0")));
         Explanation stale = fixture(STALE, "grounded");
         VerificationResult r2 = verifier.verify(report(STALE), replaceClaim(stale, 0, noFindingsOnFailure));
         assertTrue(r2.reasonCodes().contains("UNKNOWN_FINDING"), r2::summaryLine);
-        assertTrue(r2.reasonCodes().contains("EVIDENCE_VALUE_MISMATCH"), "REPORT.verdict is FAIL: " + r2.summaryLine());
+        assertTrue(r2.reasonCodes().contains("EVIDENCE_VALUE_MISMATCH"), "REPORT.error_count is 3: " + r2.summaryLine());
     }
 
     @Test
     void reasonCodesAreDistinctAndSorted() {
         CaseFixture c = CaseLoader.load(ROOT, STALE);
         VerificationResult r = verifier.verify(c.validate(), fixture(STALE, "sentinel-currency-swap"));
-        assertEquals(2, r.reasons().size(), "USD and EUR both swapped");
+        assertEquals(4, r.reasons().size(), "USD and EUR both swapped, in the citations and in the text");
         assertEquals(List.of("EVIDENCE_VALUE_MISMATCH"), r.reasonCodes());
+    }
+
+    private List<String> codes(Explanation e) {
+        return verifier.verify(report(e.caseId()), e).reasonCodes();
     }
 }

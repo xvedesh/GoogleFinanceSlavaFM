@@ -58,6 +58,8 @@ class LiveLaneAndScorecardTest {
         }
         assertTrue(prompt.contains("change_percent=-2.11"));
         assertTrue(prompt.contains("No investment advice"));
+        assertTrue(prompt.contains("put its marker [ROW_ID.field] right after it"), "v2 marker rule");
+        assertTrue(prompt.contains(Explanation.SCHEMA_VERSION));
         assertTrue(prompt.contains("set status ABSTAIN"));
         for (String label : new String[]{"expected_verdict", "expected_error_codes", "labelled_by", "expected_decision",
                 "sentinel"}) {
@@ -72,12 +74,19 @@ class LiveLaneAndScorecardTest {
         assertEquals(5, card.cases().size());
         assertEquals(11, card.replay().size());
         assertEquals(5, card.template().size());
+        assertEquals(82, card.review().size(), "post-review probe set");
+        assertEquals(48, card.reviewByClass("review-false-accept")[1]);
+        assertEquals(6, card.reviewByClass("review-known-gap")[1], "known gaps stay visible");
         card.write(dir);
         String json = new String(Files.readAllBytes(dir.resolve("scorecard.json")), StandardCharsets.UTF_8);
         assertTrue(json.contains("\"replay_decisions_matching_labels\": \"11/11\""), json);
+        assertTrue(json.contains("\"review_probe_decisions_matching_labels\": \"82/82\""), json);
         assertTrue(json.contains("\"live_llm_lane\": \"" + LiveLaneConfig.NOT_RUN + "\""));
         String md = new String(Files.readAllBytes(dir.resolve("scorecard.md")), StandardCharsets.UTF_8);
-        assertTrue(md.contains("| stale-mismatch-2026-12-04/sentinel-sign-flip.json | sentinel-sign-flip | REJECTED | EVIDENCE_VALUE_MISMATCH |"), md);
+        assertTrue(md.contains("| stale-mismatch-2026-12-04/sentinel-sign-flip.json | sentinel-sign-flip | REJECTED | "
+                + "EVIDENCE_VALUE_MISMATCH, TEXT_SIGN_CONFLICT |"), md);
+        assertTrue(md.contains("## Post-review probes (added after review; separate set; 82/82 decisions match labels)"), md);
+        assertTrue(md.contains("not a robustness measure"), md);
     }
 
     @Test
@@ -89,6 +98,8 @@ class LiveLaneAndScorecardTest {
         assertTrue(out.contains("fresh-2026-12-18             PASS  no findings"), out);
         assertTrue(out.contains("stale-mismatch-2026-12-04    FAIL  3 finding(s)"), out);
         assertTrue(out.contains("C3: FD-S-04.change_percent cited 2.11, evidence -2.11"), out);
+        assertTrue(out.contains("[2b] Post-review probes"), out);
+        assertTrue(out.contains("review probes matching labels: 82/82"), out);
         assertTrue(out.contains("RESULT: all demo expectations met"), out);
         assertTrue(Files.isRegularFile(dir.resolve("scorecard.md")));
     }

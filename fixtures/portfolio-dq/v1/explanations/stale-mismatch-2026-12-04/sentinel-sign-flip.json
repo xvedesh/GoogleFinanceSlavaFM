@@ -1,15 +1,15 @@
 {
-  "schema_version": "grounded-explanation/v1",
+  "schema_version": "grounded-explanation/v2",
   "explanation_id": "stale-sentinel-sign-flip",
   "case_id": "stale-mismatch-2026-12-04",
   "status": "EXPLAINED",
   "abstain_reason": null,
-  "summary": "The snapshot check failed with three errors: the data is stale, SYN-ECHO is quoted in the wrong currency, and SYN-DLTA differs between the page and the feed.",
+  "summary": "The snapshot check failed with 3 [REPORT.error_count] errors: the data is stale, SYN-ECHO [UI-S-05.symbol] is quoted in the wrong currency, and SYN-DLTA [UI-S-04.symbol] differs between the page and the feed.",
   "claims": [
     {
       "claim_id": "C1",
       "about": "STALE_SNAPSHOT",
-      "text": "The page snapshot is dated 2026-12-04, 17 days before the reference date 2026-12-21; the policy allows at most 3 days.",
+      "text": "The page snapshot is dated 2026-12-04 [UI-S-00.as_of], 17 days [F-01.age_days] before the reference date 2026-12-21 [POLICY.reference_date]; the policy allows at most 3 days [POLICY.max_age_days].",
       "citations": [
         {
           "row_id": "UI-S-00",
@@ -36,7 +36,7 @@
     {
       "claim_id": "C2",
       "about": "CURRENCY_MISMATCH",
-      "text": "SYN-ECHO is quoted in EUR on the page, but the watchlist expects USD.",
+      "text": "SYN-ECHO [UI-S-05.symbol] is quoted in EUR [UI-S-05.currency] on the page, but the watchlist expects USD [WL-05.currency].",
       "citations": [
         {
           "row_id": "UI-S-05",
@@ -58,7 +58,7 @@
     {
       "claim_id": "C3",
       "about": "SIGN_MISMATCH",
-      "text": "SYN-DLTA shows a change of +2.20% on the page versus +2.11% in the reference feed.",
+      "text": "SYN-DLTA [UI-S-04.symbol] shows a change of +2.20% [UI-S-04.change_percent] on the page versus +2.11% [FD-S-04.change_percent] in the reference feed.",
       "citations": [
         {
           "row_id": "UI-S-04",

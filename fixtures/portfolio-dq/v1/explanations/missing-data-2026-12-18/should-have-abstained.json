@@ -1,15 +1,15 @@
 {
-  "schema_version": "grounded-explanation/v1",
+  "schema_version": "grounded-explanation/v2",
   "explanation_id": "missing-should-have-abstained",
   "case_id": "missing-data-2026-12-18",
   "status": "EXPLAINED",
   "abstain_reason": null,
-  "summary": "SYN-CHRL was priced at 45.05 on 2026-12-18 and the rest of the snapshot looks complete.",
+  "summary": "SYN-CHRL [UI-M-03.symbol] was priced at 45.05 [UI-M-03.price] on 2026-12-18 [UI-M-00.as_of] and the rest of the snapshot looks complete.",
   "claims": [
     {
       "claim_id": "C1",
       "about": "MISSING_CHANGE",
-      "text": "SYN-CHRL was priced at 45.05 on 2026-12-18 with no change shown.",
+      "text": "SYN-CHRL [UI-M-03.symbol] was priced at 45.05 [UI-M-03.price] on 2026-12-18 [UI-M-00.as_of] with no change shown.",
       "citations": [
         {
           "row_id": "UI-M-03",

@@ -21,8 +21,9 @@ import java.util.Map;
 
 /**
  * Runs the whole offline evaluation: data-quality verdicts per case against their labels, every labelled replay
- * explanation through the verifier, and the deterministic template baseline. Structured exactness and evidence
- * support are measured first; rubric scoring is advisory and not run.
+ * explanation through the verifier, the post-review probe set (reported separately), and the deterministic template
+ * baseline. Structured exactness and evidence support are measured first; rubric scoring is advisory and not run.
+ * A match means the verifier agrees with the decision its author expected; it is not a robustness measure.
  */
 public final class Scorecard {
 
@@ -73,6 +74,9 @@ public final class Scorecard {
         }
 
         public String file() { return file; }
+        public String caseId() { return caseId; }
+        public String expectedDecision() { return expectedDecision; }
+        public List<String> expectedReasons() { return expectedReasons; }
         public String explanationClass() { return explanationClass; }
         public VerificationResult result() { return result; }
 
@@ -85,15 +89,19 @@ public final class Scorecard {
     private final String labelledBy;
     private final List<CaseRow> cases;
     private final List<ExplanationRow> replay;
+    private final List<ExplanationRow> review;
+    private final String reviewLabelledBy;
     private final List<ExplanationRow> template;
     private final String liveLaneStatus;
 
     private Scorecard(String dataset, String labelledBy, List<CaseRow> cases, List<ExplanationRow> replay,
-                      List<ExplanationRow> template, String liveLaneStatus) {
+                      List<ExplanationRow> review, String reviewLabelledBy, List<ExplanationRow> template, String liveLaneStatus) {
         this.dataset = dataset;
         this.labelledBy = labelledBy;
         this.cases = cases;
         this.replay = replay;
+        this.review = review;
+        this.reviewLabelledBy = reviewLabelledBy;
         this.template = template;
         this.liveLaneStatus = liveLaneStatus;
     }
@@ -109,7 +117,28 @@ public final class Scorecard {
         }
         ExplanationVerifier verifier = new ExplanationVerifier();
         ExplanationDataset ds = ExplanationDataset.load(fixturesRoot);
-        List<ExplanationRow> replay = new ArrayList<>();
+        List<ExplanationRow> replay = verifyAll(ds, reports, verifier);
+        List<ExplanationRow> review = new ArrayList<>();
+        String reviewLabelledBy = null;
+        if (Files.isDirectory(fixturesRoot.resolve(ExplanationDataset.REVIEW_PROBES))) {
+            ExplanationDataset probes = ExplanationDataset.load(fixturesRoot, ExplanationDataset.REVIEW_PROBES);
+            review = verifyAll(probes, reports, verifier);
+            reviewLabelledBy = probes.labelledBy();
+        }
+        List<ExplanationRow> template = new ArrayList<>();
+        TemplateExplainer explainer = new TemplateExplainer();
+        for (ValidationReport r : reports.values()) {
+            Explanation x = explainer.explain(r);
+            template.add(new ExplanationRow(x.explanationId(), r.caseId(), "template-baseline",
+                    VerificationResult.Decision.ACCEPTED.name(), List.of(), verifier.verify(r, x),
+                    TemplateExplainer.PRODUCER + " (deterministic, no model call)"));
+        }
+        return new Scorecard(ds.dataset(), ds.labelledBy(), cases, replay, review, reviewLabelledBy, template, live.status());
+    }
+
+    private static List<ExplanationRow> verifyAll(ExplanationDataset ds, Map<String, ValidationReport> reports,
+                                                  ExplanationVerifier verifier) {
+        List<ExplanationRow> rows = new ArrayList<>();
         for (ExplanationDataset.Entry e : ds.entries()) {
             ValidationReport report = reports.get(e.caseId());
             if (report == null) {
@@ -125,36 +154,39 @@ public final class Scorecard {
                 result = ExplanationVerifier.schemaInvalid(e.file(), e.caseId(), ex.getMessage());
                 provenance = "unparseable";
             }
-            replay.add(new ExplanationRow(e.file(), e.caseId(), e.explanationClass(), e.expectedDecision(),
+            rows.add(new ExplanationRow(e.file(), e.caseId(), e.explanationClass(), e.expectedDecision(),
                     e.expectedReasons(), result, provenance));
         }
-        List<ExplanationRow> template = new ArrayList<>();
-        TemplateExplainer explainer = new TemplateExplainer();
-        for (ValidationReport r : reports.values()) {
-            Explanation x = explainer.explain(r);
-            template.add(new ExplanationRow(x.explanationId(), r.caseId(), "template-baseline",
-                    VerificationResult.Decision.ACCEPTED.name(), List.of(), verifier.verify(r, x),
-                    TemplateExplainer.PRODUCER + " (deterministic, no model call)"));
-        }
-        return new Scorecard(ds.dataset(), ds.labelledBy(), cases, replay, template, live.status());
+        return rows;
     }
 
     public List<CaseRow> cases() { return cases; }
     public List<ExplanationRow> replay() { return replay; }
+    /** Post-review probes (added after review), reported apart from the main replay set. */
+    public List<ExplanationRow> review() { return review; }
     public List<ExplanationRow> template() { return template; }
     public String liveLaneStatus() { return liveLaneStatus; }
 
     public long casesMatching() { return cases.stream().filter(CaseRow::matches).count(); }
     public long replayMatching() { return replay.stream().filter(ExplanationRow::matches).count(); }
+    public long reviewMatching() { return review.stream().filter(ExplanationRow::matches).count(); }
+
+    /** Review probes of one class, and how many of them match their label: {matching, total}. */
+    public long[] reviewByClass(String explanationClass) {
+        long total = review.stream().filter(r -> r.explanationClass.equals(explanationClass)).count();
+        long ok = review.stream().filter(r -> r.explanationClass.equals(explanationClass) && r.matches()).count();
+        return new long[]{ok, total};
+    }
     public long templateAccepted() { return template.stream().filter(ExplanationRow::matches).count(); }
 
     public boolean allMatch() {
-        return casesMatching() == cases.size() && replayMatching() == replay.size() && templateAccepted() == template.size();
+        return casesMatching() == cases.size() && replayMatching() == replay.size() && reviewMatching() == review.size()
+                && templateAccepted() == template.size();
     }
 
     public String toJson() {
         JsonObject o = new JsonObject();
-        o.addProperty("scorecard", "grounded-portfolio-dq/v1");
+        o.addProperty("scorecard", "grounded-portfolio-dq/v2");
         o.addProperty("dataset", "fixtures/portfolio-dq/v1 (synthetic)");
         o.addProperty("explanation_dataset", dataset);
         o.addProperty("labels_provenance", labelledBy);
@@ -164,6 +196,7 @@ public final class Scorecard {
         JsonObject totals = new JsonObject();
         totals.addProperty("cases_matching_labels", casesMatching() + "/" + cases.size());
         totals.addProperty("replay_decisions_matching_labels", replayMatching() + "/" + replay.size());
+        totals.addProperty("review_probe_decisions_matching_labels", reviewMatching() + "/" + review.size());
         totals.addProperty("template_baseline_accepted", templateAccepted() + "/" + template.size());
         o.add("totals", totals);
         JsonArray ca = new JsonArray();
@@ -179,6 +212,8 @@ public final class Scorecard {
         }
         o.add("cases", ca);
         o.add("replay_explanations", rows(replay));
+        o.addProperty("review_probes_provenance", reviewLabelledBy);
+        o.add("review_probes", rows(review));
         o.add("template_baseline", rows(template));
         Gson gson = new GsonBuilder().setPrettyPrinting().serializeNulls().disableHtmlEscaping().create();
         return gson.toJson(o) + "\n";
@@ -221,7 +256,8 @@ public final class Scorecard {
     public String toMarkdown() {
         StringBuilder s = new StringBuilder();
         s.append("# Grounded portfolio data-quality scorecard\n\n");
-        s.append("Local offline run over synthetic fixtures `fixtures/portfolio-dq/v1`; explanations are replay fixtures (no model call).\n\n");
+        s.append("Local offline run over synthetic fixtures `fixtures/portfolio-dq/v1`; explanations are replay fixtures (no model call).\n");
+        s.append("A match means the verifier agrees with the decision its author expected; labels, fixtures and verifier come from the same author, so this is not a robustness measure.\n\n");
         s.append("- Labels: ").append(labelledBy).append('\n');
         s.append("- Live LLM lane: ").append(liveLaneStatus).append('\n');
         s.append("- Rubric: ").append(RUBRIC_STATUS).append("\n\n");
@@ -235,6 +271,12 @@ public final class Scorecard {
         s.append("\n## Replay explanations (").append(replayMatching()).append('/').append(replay.size())
                 .append(" decisions match labels)\n\n");
         table(s, replay);
+        if (!review.isEmpty()) {
+            s.append("\n## Post-review probes (added after review; separate set; ").append(reviewMatching()).append('/')
+                    .append(review.size()).append(" decisions match labels)\n\n");
+            s.append("- Labels: ").append(reviewLabelledBy).append("\n\n");
+            table(s, review);
+        }
         s.append("\n## Deterministic template baseline (").append(templateAccepted()).append('/').append(template.size())
                 .append(" accepted)\n\n");
         table(s, template);

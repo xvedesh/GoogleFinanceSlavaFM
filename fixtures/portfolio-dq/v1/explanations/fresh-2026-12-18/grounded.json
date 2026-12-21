@@ -1,5 +1,5 @@
 {
-  "schema_version": "grounded-explanation/v1",
+  "schema_version": "grounded-explanation/v2",
   "explanation_id": "fresh-grounded",
   "case_id": "fresh-2026-12-18",
   "status": "EXPLAINED",
@@ -9,13 +9,8 @@
     {
       "claim_id": "C1",
       "about": "NO_FINDINGS",
-      "text": "All 6 of 6 watchlist tickers are shown, and the snapshot dated 2026-12-18 is 3 days old, within the 3-day limit.",
+      "text": "All 6 [REPORT.present_count] of 6 [REPORT.watchlist_count] watchlist tickers are shown, and the snapshot dated 2026-12-18 [UI-F-00.as_of] is 3 [REPORT.ui_age_days] days old, within the 3-day [POLICY.max_age_days] limit.",
       "citations": [
-        {
-          "row_id": "REPORT",
-          "field": "verdict",
-          "value": "PASS"
-        },
         {
           "row_id": "REPORT",
           "field": "present_count",
@@ -46,13 +41,8 @@
     {
       "claim_id": "C2",
       "about": "NO_FINDINGS",
-      "text": "Two watchlist tickers had a positive daily change: SYN-ALFA at +1.01% and SYN-CHRL at +0.40%.",
+      "text": "2 [REPORT.positive_count] watchlist tickers had a positive daily change: SYN-ALFA [UI-F-01.symbol] at +1.01% [UI-F-01.change_percent] and SYN-CHRL [UI-F-03.symbol] at +0.40% [UI-F-03.change_percent].",
       "citations": [
-        {
-          "row_id": "REPORT",
-          "field": "verdict",
-          "value": "PASS"
-        },
         {
           "row_id": "REPORT",
           "field": "positive_count",

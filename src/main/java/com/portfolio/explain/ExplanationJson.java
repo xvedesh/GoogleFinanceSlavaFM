@@ -71,7 +71,7 @@ public final class ExplanationJson {
     private static Explanation fromObject(JsonObject o, String where) {
         Json.requireOnly(o, TOP, where);
         String schema = Json.requireString(o, "schema_version", where);
-        if (!Explanation.SCHEMA_VERSION.equals(schema)) {
+        if (!Explanation.SCHEMA_VERSION.equals(schema) && !ExplanationVerifier.RETIRED_SCHEMA.equals(schema)) {
             throw new SchemaException(where + ": schema_version must be " + Explanation.SCHEMA_VERSION + " (was " + schema + ")");
         }
         String statusText = Json.requireString(o, "status", where);

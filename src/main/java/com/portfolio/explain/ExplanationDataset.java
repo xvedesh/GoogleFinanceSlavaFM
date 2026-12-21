@@ -61,11 +61,20 @@ public final class ExplanationDataset {
         this.entries = Collections.unmodifiableList(entries);
     }
 
+    /** Folder of the main labelled set. */
+    public static final String MAIN = "explanations";
+    /** Folder of the post-review probe set (added after review, kept apart from the main set). */
+    public static final String REVIEW_PROBES = "explanations-review";
+
     public static ExplanationDataset load(Path fixturesRoot) {
-        Path dir = fixturesRoot.resolve("explanations");
+        return load(fixturesRoot, MAIN);
+    }
+
+    public static ExplanationDataset load(Path fixturesRoot, String folder) {
+        Path dir = fixturesRoot.resolve(folder);
         Path labelsFile = dir.resolve("labels.json");
         JsonObject o = Json.readObject(labelsFile);
-        String where = "explanations/labels.json";
+        String where = folder + "/labels.json";
         Json.requireOnly(o, TOP, where);
         if (!Json.optBoolean(o, "synthetic", false, where)) {
             throw new IllegalArgumentException(where + ": must declare \"synthetic\": true");

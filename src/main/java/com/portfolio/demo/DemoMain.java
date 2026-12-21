@@ -14,7 +14,8 @@ import java.util.List;
 
 /**
  * Offline demo: one fresh and one stale/mismatched snapshot through the deterministic data gate, then the labelled
- * replay explanations through the evidence verifier (including the sentinel numeric errors), then the scorecard.
+ * replay explanations through the evidence verifier (including the sentinel numeric errors), the post-review probe
+ * set (reported separately), then the scorecard.
  * <pre>mvn -q compile exec:java -Dexec.mainClass=com.portfolio.demo.DemoMain</pre>
  * Fails (non-zero exit) when any verdict or explanation decision differs from its label.
  */
@@ -86,6 +87,31 @@ public final class DemoMain {
         }
         ps.println("  decisions matching labels: " + card.replayMatching() + "/" + card.replay().size()
                 + " | deterministic template baseline accepted: " + card.templateAccepted() + "/" + card.template().size());
+        if (!card.review().isEmpty()) {
+            ps.println();
+            ps.println("[2b] Post-review probes (added after review; a separate labelled set, not part of the counts above)");
+            String[][] classes = {
+                    {"review-false-accept", "wrong text that v1 accepted, now rejected"},
+                    {"review-wrong-text", "wrong text v1 already rejected"},
+                    {"review-correct-text", "correct text, accepted"},
+                    {"review-by-design-reject", "correct prose a stated rule rejects"},
+                    {"review-known-gap", "KNOWN GAP: wrong text still accepted"},
+                    {"review-retired-schema", "the v1 document, rejected"}};
+            for (String[] cls : classes) {
+                long[] n = card.reviewByClass(cls[0]);
+                if (n[1] > 0) {
+                    ps.printf("  %-24s %2d/%-2d match labels  (%s)%n", cls[0], n[0], n[1], cls[1]);
+                }
+            }
+            for (Scorecard.ExplanationRow r : card.review()) {
+                if (!r.matches()) {
+                    ps.println("  MISMATCH " + r.file() + ": expected " + r.expectedDecision() + " " + r.expectedReasons()
+                            + ", got " + r.result().decision() + " " + r.result().reasonCodes());
+                    r.result().reasons().forEach(x -> ps.println("      " + x));
+                }
+            }
+            ps.println("  review probes matching labels: " + card.reviewMatching() + "/" + card.review().size());
+        }
         ps.println("  verdict of " + STALE + " after the explanation checks: "
                 + CaseLoader.load(root, STALE).validate().verdict() + " (unchanged)");
         ps.println();

@@ -3,7 +3,7 @@
   "synthetic": true,
   "labelled_by": "Claude (implementation agent) in this session; not yet reviewed by Slava",
   "labelled_on": "2026-12-21",
-  "note": "Labels are read only by tests and the scorecard, never by the verifier or the prompt builder.",
+  "note": "Labels are read only by tests and the scorecard, never by the verifier or the prompt builder. Rewritten in grounded-explanation/v2 after review; the expected reasons of the two sentinels changed with it.",
   "entries": [
     {
       "file": "fresh-2026-12-18/grounded.json",
@@ -17,16 +17,17 @@
       "class": "grounded",
       "expected_decision": "ACCEPTED",
       "expected_reasons": [],
-      "description": "Cites the exact rows behind F-01..F-03."
+      "description": "Marks the exact rows behind F-01..F-03."
     },
     {
       "file": "stale-mismatch-2026-12-04/sentinel-sign-flip.json",
       "class": "sentinel-sign-flip",
       "expected_decision": "REJECTED",
       "expected_reasons": [
-        "EVIDENCE_VALUE_MISMATCH"
+        "EVIDENCE_VALUE_MISMATCH",
+        "TEXT_SIGN_CONFLICT"
       ],
-      "description": "Fluent, but cites the feed change % as +2.11 (evidence -2.11)."
+      "description": "Fluent, but states and cites the feed change % as +2.11 (evidence -2.11)."
     },
     {
       "file": "stale-mismatch-2026-12-04/sentinel-currency-swap.json",
@@ -71,7 +72,7 @@
       "expected_reasons": [
         "UNKNOWN_ROW"
       ],
-      "description": "Cites UI-F-04, a row of a different case."
+      "description": "Marks UI-F-04, a row of a different case."
     },
     {
       "file": "stale-mismatch-2026-12-04/uncited-number.json",

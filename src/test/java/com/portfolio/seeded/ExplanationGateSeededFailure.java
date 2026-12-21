@@ -13,8 +13,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * SEEDED FAILURE - intentionally red; run with: mvn test -Pseeded-failure
  *
- * Pretends the fluent sentinel explanation (feed change % cited as +2.11 instead of -2.11) should be accepted.
- * The build must fail with the evidence mismatch, which proves a fluent but wrong explanation cannot pass.
+ * Pretends the fluent sentinel explanation (feed change % stated and cited as +2.11 instead of -2.11) should be
+ * accepted. The build must fail with the evidence mismatch, which proves the gate blocks this kind of error (a wrong
+ * value or sign tied to its evidence row). It does not prove that every wrong explanation is blocked: see the known
+ * gaps in docs/feature/grounded-explanation-layer.md.
  */
 class ExplanationGateSeededFailure {
 

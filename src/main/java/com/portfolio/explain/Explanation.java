@@ -11,7 +11,11 @@ import java.util.Objects;
  */
 public final class Explanation {
 
-    public static final String SCHEMA_VERSION = "grounded-explanation/v1";
+    /**
+     * v2 (after review): every ticker, date, number and currency in a text carries an inline marker
+     * {@code [ROW-ID.field]} right after it, so the verifier can bind it to one evidence value.
+     */
+    public static final String SCHEMA_VERSION = "grounded-explanation/v2";
 
     public enum Status { EXPLAINED, ABSTAIN }
 

@@ -1,9 +1,9 @@
 {
-  "schema_version": "grounded-explanation/v1",
+  "schema_version": "grounded-explanation/v2",
   "explanation_id": "missing-abstain",
   "case_id": "missing-data-2026-12-18",
   "status": "ABSTAIN",
-  "abstain_reason": "The as-of date and one price are missing, so no values can be explained.",
+  "abstain_reason": "The as-of date and a price are missing, so no values can be explained.",
   "summary": "Explanation withheld because required price and date evidence is missing.",
   "claims": [],
   "missing_evidence": [
