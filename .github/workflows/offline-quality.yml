@@ -33,6 +33,10 @@ jobs:
         shell: bash
         run: mvn -B -ntp test
 
+      - name: Unit lane test-count floor (fewer tests than expected fails the build)
+        shell: bash
+        run: python3 .github/scripts/check_test_counts.py "target/surefire-reports/TEST-*.xml" 372
+
       - name: Offline demo (fresh vs stale input, explanation evidence checks)
         shell: bash
         run: |
@@ -63,6 +67,10 @@ jobs:
           mvn -B -ntp test -Pui-snapshot
           -Dwebdriver.chrome.driver="$CHROMEWEBDRIVER/chromedriver"
           -Dgf.chrome.args=--no-sandbox
+
+      - name: UI snapshot lane test-count floor
+        shell: bash
+        run: python3 .github/scripts/check_test_counts.py "target/surefire-reports/TEST-com.runners.OfflineSnapshotRunner.xml" 9
 
       - name: Upload reports
         if: always()

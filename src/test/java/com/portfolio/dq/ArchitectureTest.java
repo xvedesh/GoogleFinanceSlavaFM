@@ -1,5 +1,6 @@
 package com.portfolio.dq;
 
+import com.portfolio.explain.LiveLaneConfig;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -13,6 +14,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Keeps the separation honest: the comparison module never touches a browser, the clock or credentials. */
 class ArchitectureTest {
@@ -41,13 +43,20 @@ class ArchitectureTest {
 
     @Test
     void pureModuleNeverReadsTheSystemClock() throws IOException {
-        assertEquals(List.of(), offenders("LocalDate.now("));
-        assertEquals(List.of(), offenders("Instant.now("));
-        assertEquals(List.of(), offenders("System.currentTimeMillis("));
+        // LocalDateTime/ZonedDateTime/OffsetDateTime, Clock and Date added after review (R-11)
+        for (String needle : new String[]{"LocalDate.now(", "LocalDateTime.now(", "ZonedDateTime.now(", "OffsetDateTime.now(",
+                "Instant.now(", "System.currentTimeMillis(", "java.time.Clock", "Clock.system", "new Date(", "java.util.Date"}) {
+            assertEquals(List.of(), offenders(needle), needle);
+        }
     }
 
     @Test
     void pureModuleNeverReadsCredentialVariables() throws IOException {
         assertEquals(List.of(), offenders("API_KEY"));
+        // added after review (R-11): the only environment read is the opt-in live-lane switch, and it reads only AI_EVAL_*
+        assertEquals(List.of(Paths.get("src/main/java/com/portfolio/explain/LiveLaneConfig.java").toString()),
+                offenders("getenv"));
+        assertEquals(List.of(), offenders("System.getProperties("));
+        assertTrue(LiveLaneConfig.VARIABLES.stream().allMatch(v -> v.startsWith("AI_EVAL_")), LiveLaneConfig.VARIABLES::toString);
     }
 }

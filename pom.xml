@@ -37,6 +37,9 @@
                 <version>3.0.0-M9</version>
                 <configuration>
                     <!-- Failures are visible: testFailureIgnore was removed (it made every run green). -->
+                    <!-- A lane that selects no tests fails instead of passing green (added after review, R-11). -->
+                    <failIfNoTests>true</failIfNoTests>
+                    <failIfNoSpecifiedTests>true</failIfNoSpecifiedTests>
                     <argLine>@{argLine} -Dfile.encoding=UTF-8</argLine>
                     <includes>
                         <include>${surefire.includes}</include>
