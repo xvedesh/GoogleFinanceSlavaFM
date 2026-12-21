@@ -1,0 +1,22 @@
+{
+  "lane": "seeded-failure (mvn test -Pseeded-failure)",
+  "source": "Surefire/Cucumber JUnit XML (runner output)",
+  "totals": {
+    "tests": 1,
+    "passed": 0,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "suite": "com.portfolio.seeded.DataGateSeededFailure",
+      "file": "TEST-com.portfolio.seeded.DataGateSeededFailure.xml",
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

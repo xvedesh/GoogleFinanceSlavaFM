@@ -8,10 +8,25 @@
     <artifactId>ST_Simple</artifactId>
     <version>1.0-SNAPSHOT</version>
 
+    <!--
+      Lanes (see README "Test lanes"):
+        mvn test                      offline unit lane (default): pure data-quality module, fixtures, no browser, no network
+        mvn test -Pui-snapshot        preserved Selenium POM against local synthetic HTML snapshots (headless Chrome, file:// only)
+        mvn test -Pseeded-failure     controlled failing run: MUST fail for the named data-quality reasons
+        mvn test -Plive-smoke         original @SuggestedStocks scenarios against live third-party sites (opt-in, not run in CI)
+    -->
     <properties>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
+        <maven.compiler.release>11</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <junit.jupiter.version>5.9.1</junit.jupiter.version>
+        <jacoco.version>0.8.12</jacoco.version>
+        <!-- default (offline unit) lane test selection; profiles override -->
+        <surefire.includes>**/*Test.java</surefire.includes>
+        <gf.browser>chrome</gf.browser>
+        <gf.live.smoke>false</gf.live.smoke>
+        <!-- set by jacoco:prepare-agent; empty fallback keeps surefire working when JaCoCo is skipped -->
+        <argLine/>
     </properties>
 
     <build>
@@ -21,17 +36,89 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.0.0-M9</version>
                 <configuration>
-                    <parallel>methods</parallel>
-                    <threadCount>4</threadCount>
-                    <perCoreThreadCount>false</perCoreThreadCount>
-                    <testFailureIgnore>true</testFailureIgnore>
+                    <!-- Failures are visible: testFailureIgnore was removed (it made every run green). -->
+                    <argLine>@{argLine} -Dfile.encoding=UTF-8</argLine>
                     <includes>
-                        <include>**/CukesRunner*.java</include>
+                        <include>${surefire.includes}</include>
                     </includes>
+                    <systemPropertyVariables>
+                        <BROWSER>${gf.browser}</BROWSER>
+                        <gf.live.smoke>${gf.live.smoke}</gf.live.smoke>
+                    </systemPropertyVariables>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <!-- Denominator: target/classes = src/main/java (pure data-quality + explanation module). -->
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <!-- used to regenerate the Excel fixture (see WatchlistWorkbookGenerator) -->
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>ui-snapshot</id>
+            <properties>
+                <surefire.includes>**/OfflineSnapshotRunner.java</surefire.includes>
+                <gf.browser>chrome-headless</gf.browser>
+                <jacoco.destFile>${project.build.directory}/jacoco-ui-snapshot.exec</jacoco.destFile>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.jacoco</groupId>
+                        <artifactId>jacoco-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>report</id>
+                                <configuration>
+                                    <dataFile>${project.build.directory}/jacoco-ui-snapshot.exec</dataFile>
+                                    <outputDirectory>${project.reporting.outputDirectory}/jacoco-ui-snapshot</outputDirectory>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>seeded-failure</id>
+            <properties>
+                <surefire.includes>**/*SeededFailure.java</surefire.includes>
+                <jacoco.skip>true</jacoco.skip>
+            </properties>
+        </profile>
+        <profile>
+            <id>live-smoke</id>
+            <properties>
+                <surefire.includes>**/CukesRunner.java</surefire.includes>
+                <gf.live.smoke>true</gf.live.smoke>
+                <jacoco.skip>true</jacoco.skip>
+            </properties>
+        </profile>
+    </profiles>
 
     <dependencies>
 
@@ -66,18 +153,34 @@
             <artifactId>reporting-plugin</artifactId>
             <version>7.11.0</version>
         </dependency>
+        <!-- JSON for fixtures/snapshots. Already on the classpath transitively via webdrivermanager 5.7.0;
+             declared explicitly (same version) because src/main uses it directly. -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.10.1</version>
+        </dependency>
         <!--JUnit 5 Dependency  -->
         <!-- https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-engine -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-engine</artifactId>
-            <version>5.9.1</version>
+            <version>${junit.jupiter.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>5.9.0</version>
+            <version>${junit.jupiter.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Without the vintage engine the JUnit Platform provider never discovers the JUnit4
+             @RunWith(Cucumber.class) runners: the baseline "mvn test" ran 0 tests and reported BUILD SUCCESS. -->
+        <dependency>
+            <groupId>org.junit.vintage</groupId>
+            <artifactId>junit-vintage-engine</artifactId>
+            <version>${junit.jupiter.version}</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>junit</groupId>

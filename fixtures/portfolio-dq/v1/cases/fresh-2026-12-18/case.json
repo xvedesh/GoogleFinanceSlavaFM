@@ -1,0 +1,26 @@
+{
+  "case_id": "fresh-2026-12-18",
+  "title": "Fresh en-US UI capture reconciles with the Excel watchlist and the reference feed (age 3 days = limit)",
+  "synthetic": true,
+  "watchlist": {
+    "path": "../../watchlists/watchlist-synthetic.xlsx",
+    "sheet": "Suggested"
+  },
+  "ui_html": "snapshot.html",
+  "ui_capture": "ui-capture.json",
+  "feed": "feed.json",
+  "policy": {
+    "row_id": "POLICY",
+    "reference_date": "2026-12-21",
+    "max_age_days": 3,
+    "price_tolerance": "0.01",
+    "percent_tolerance": "0.05",
+    "require_all_expected": true
+  },
+  "labels": {
+    "expected_verdict": "PASS",
+    "expected_error_codes": [],
+    "labelled_by": "fixture author (Claude coding agent, 2026-12-21 session); expected outcome derived by hand from the rows",
+    "note": "Boundary: as-of 2026-12-18 is exactly max_age_days (3) before the reference date, so it is still fresh."
+  }
+}

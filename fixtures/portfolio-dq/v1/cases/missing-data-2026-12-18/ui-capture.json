@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "snapshot_id": "UI-M",
+  "kind": "UI_HTML_CAPTURE",
+  "meta_row_id": "UI-M-00",
+  "locale": "en-US",
+  "as_of": null,
+  "captured_from": "snapshot.html",
+  "captured_by": "com.readers.GoogleFinanceSnapshotReader",
+  "rows": [
+    {
+      "row_id": "UI-M-01",
+      "symbol": "SYN-ALFA",
+      "name": "Alfa Synthetic Corp",
+      "price": "$1,234.50",
+      "currency": null,
+      "change": "+12.30",
+      "change_percent": "+1.01%",
+      "direction": "up"
+    },
+    {
+      "row_id": "UI-M-02",
+      "symbol": "SYN-BRVO",
+      "name": "Bravo Synthetic Industries",
+      "price": "$87.20",
+      "currency": null,
+      "change": "-0.65",
+      "change_percent": "-0.74%",
+      "direction": "down"
+    },
+    {
+      "row_id": "UI-M-03",
+      "symbol": "SYN-CHRL",
+      "name": "Charlie Synthetic Labs",
+      "price": "—",
+      "currency": null,
+      "change": "—",
+      "change_percent": "—",
+      "direction": null
+    }
+  ]
+}

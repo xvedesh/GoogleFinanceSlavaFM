@@ -1,0 +1,5 @@
+10-unit: mvn clean test -> exit 0
+11-ui-snapshot: mvn test -Pui-snapshot -> exit 0
+12-seeded-failure: mvn test -Pseeded-failure -> exit 1
+13-live-smoke-refused: mvn test -Dsurefire.includes=**/CukesRunner.java -Dgf.browser=netscape -Denv1=http://127.0.0.1:9/ -Denv2=http://127.0.0.1:9/ -Djacoco.skip=true -> exit 1
+14-live-smoke-dryrun: mvn test -Plive-smoke -Dcucumber.execution.dry-run=true -Dgf.browser=netscape -Denv1=http://127.0.0.1:9/ -Denv2=http://127.0.0.1:9/ -> exit 0

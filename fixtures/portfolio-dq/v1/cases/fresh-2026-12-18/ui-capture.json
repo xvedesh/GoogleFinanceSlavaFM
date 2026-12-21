@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "snapshot_id": "UI-F",
+  "kind": "UI_HTML_CAPTURE",
+  "meta_row_id": "UI-F-00",
+  "locale": "en-US",
+  "as_of": "Dec 18, 2026",
+  "captured_from": "snapshot.html",
+  "captured_by": "com.readers.GoogleFinanceSnapshotReader",
+  "rows": [
+    {
+      "row_id": "UI-F-01",
+      "symbol": "SYN-ALFA",
+      "name": "Alfa Synthetic Corp",
+      "price": "$1,234.50",
+      "currency": null,
+      "change": "+12.30",
+      "change_percent": "+1.01%",
+      "direction": "up"
+    },
+    {
+      "row_id": "UI-F-02",
+      "symbol": "SYN-BRVO",
+      "name": "Bravo Synthetic Industries",
+      "price": "$87.20",
+      "currency": null,
+      "change": "-0.65",
+      "change_percent": "-0.74%",
+      "direction": "down"
+    },
+    {
+      "row_id": "UI-F-03",
+      "symbol": "SYN-CHRL",
+      "name": "Charlie Synthetic Labs",
+      "price": "$45.05",
+      "currency": null,
+      "change": "+0.18",
+      "change_percent": "+0.40%",
+      "direction": "up"
+    },
+    {
+      "row_id": "UI-F-04",
+      "symbol": "SYN-DLTA",
+      "name": "Delta Synthetic Energy",
+      "price": "$310.00",
+      "currency": null,
+      "change": "-6.82",
+      "change_percent": "-2.15%",
+      "direction": "down"
+    },
+    {
+      "row_id": "UI-F-05",
+      "symbol": "SYN-ECHO",
+      "name": "Echo Synthetic Retail",
+      "price": "$98.10",
+      "currency": null,
+      "change": "0.00",
+      "change_percent": "0.00%",
+      "direction": "flat"
+    },
+    {
+      "row_id": "UI-F-06",
+      "symbol": "SYN-FXTR",
+      "name": "Foxtrot Synthetic Media",
+      "price": "$12.75",
+      "currency": null,
+      "change": "-0.10",
+      "change_percent": "-0.78%",
+      "direction": "down"
+    }
+  ]
+}

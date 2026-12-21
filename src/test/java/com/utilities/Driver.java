@@ -12,6 +12,12 @@ public class Driver {
 
     static String browser;
 
+    /**
+     * Driver binaries resolved by WebDriverManager are cached inside the project (not in the shared
+     * ~/.cache/selenium) unless -Dgf.wdm.cache=... says otherwise.
+     */
+    static final String WDM_CACHE = System.getProperty("gf.wdm.cache", "target/webdrivermanager");
+
     private Driver() {
     }
 
@@ -20,41 +26,76 @@ public class Driver {
     /**
      * Retrieves the WebDriver from the pool, initializing it if necessary based on the system or configuration property.
      * This method supports multiple browsers including Chrome, Firefox, and their headless modes. If no browser is specified
-     * via system properties, it defaults to the browser specified in the 'configuration.properties' file.
+     * via the BROWSER system property, it defaults to the browser specified in the 'config.properties' file.
      * The method ensures that only one instance of WebDriver is created per thread to avoid unwanted interactions between tests.
      *
-     * Upon initialization, the browser window is maximized. For headless modes, the browser does not display a UI,
-     * allowing tests to run in a headless environment like CI/CD pipelines.
+     * Upon initialization, a headed browser window is maximized. For headless modes, the browser does not display a UI and
+     * uses a fixed 1366x900 viewport, allowing tests to run in a headless environment like CI/CD pipelines.
+     *
+     * Note: this is a local driver pool (one local browser per thread). There is no RemoteWebDriver / Selenium Grid code.
      *
      * @return The WebDriver instance for the current thread.
      */
     public static WebDriver getDriver() {
         if (driverPool.get() == null) {
-            if (System.getProperty("BROWSER") == null) {
+            // Baseline bug: when -DBROWSER was set, `browser` stayed null and the switch threw a NullPointerException.
+            browser = System.getProperty("BROWSER");
+            if (browser == null || browser.isBlank()) {
                 browser = ConfigurationReader.getProperty("browser");
             }
             System.out.println("Browser: " + browser);
             switch (browser) {
                 case "chrome":
-                    WebDriverManager.chromedriver().clearDriverCache().setup();
+                    setupChromeDriver();
                     driverPool.set(new ChromeDriver());
                     break;
                 case "chrome-headless":
-                    WebDriverManager.chromedriver().clearDriverCache().setup();
-                    driverPool.set(new ChromeDriver(new ChromeOptions().setHeadless(true)));
+                    setupChromeDriver();
+                    driverPool.set(new ChromeDriver(new ChromeOptions().setHeadless(true)
+                            .addArguments("--window-size=1366,900", "--disable-dev-shm-usage")));
                     break;
                 case "firefox":
-                    WebDriverManager.firefoxdriver().clearDriverCache().setup();
+                    setupFirefoxDriver();
                     driverPool.set((new FirefoxDriver()));
                     break;
                 case "firefox-headless":
-                    WebDriverManager.firefoxdriver().clearDriverCache().setup();
+                    setupFirefoxDriver();
                     driverPool.set(new FirefoxDriver(new FirefoxOptions().setHeadless(true)));
                     break;
+                default:
+                    throw new IllegalArgumentException("Unsupported browser '" + browser
+                            + "': use chrome, chrome-headless, firefox or firefox-headless");
             }
-            driverPool.get().manage().window().maximize();
+            if (!browser.endsWith("-headless")) {
+                driverPool.get().manage().window().maximize();
+            }
         }
         return driverPool.get();
+    }
+
+    /** True when the current thread already owns a browser (so teardown never starts one just to screenshot it). */
+    public static boolean isActive() {
+        return driverPool.get() != null;
+    }
+
+    /**
+     * Baseline called clearDriverCache() before every driver start: that deleted the shared ~/.cache/selenium,
+     * forced a network download for every scenario and could delete a binary another thread was starting.
+     * An explicitly provided driver (-Dwebdriver.chrome.driver=..., e.g. CI's preinstalled chromedriver) skips
+     * WebDriverManager entirely.
+     */
+    private static void setupChromeDriver() {
+        if (System.getProperty("webdriver.chrome.driver") != null) {
+            return;
+        }
+        WebDriverManager.chromedriver().cachePath(WDM_CACHE).resolutionCachePath(WDM_CACHE).setup();
+    }
+
+    private static void setupFirefoxDriver() {
+        if (System.getProperty("webdriver.gecko.driver") != null) {
+            return;
+        }
+        WebDriverManager.firefoxdriver().cachePath(WDM_CACHE).resolutionCachePath(WDM_CACHE).setup();
     }
 
     /**

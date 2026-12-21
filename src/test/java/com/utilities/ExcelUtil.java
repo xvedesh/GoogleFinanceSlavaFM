@@ -3,9 +3,12 @@ package com.utilities;
 
 import org.apache.poi.ss.usermodel.*;
 import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -16,6 +19,8 @@ public class ExcelUtil {
     private Sheet workSheet;
     private Workbook workBook;
     private String path;
+    /** Locale-independent text formatting (cell.toString() gave "1.0" for 1 and locale-specific dates). */
+    private final DataFormatter formatter = new DataFormatter(Locale.US);
 
     /**
      * Initializes an ExcelUtil instance which loads the workbook and worksheet from the given path and sheet name.
@@ -25,33 +30,48 @@ public class ExcelUtil {
      */
     public ExcelUtil(String path, String sheetName) {
         this.path = path;
-        try {
-            FileInputStream ExcelFile = new FileInputStream(path);
-            workBook = WorkbookFactory.create(ExcelFile);
-            workSheet = workBook.getSheet(sheetName);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        try (FileInputStream excelFile = new FileInputStream(path)) {
+            workBook = WorkbookFactory.create(excelFile);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Cannot read workbook " + path, e);
+        }
+        workSheet = workBook.getSheet(sheetName);
+        if (workSheet == null) {
+            throw new IllegalArgumentException("No sheet '" + sheetName + "' in " + path);
         }
     }
 
     /**
-     * Retrieves all data from the worksheet as a list of maps.
+     * Retrieves the data rows of the worksheet as a list of maps.
      * Each map represents a row where the key is the column name and the value is the cell content.
+     * The header row is not returned as data (the baseline returned it as the first "data" row, which callers
+     * had to filter out), and empty rows are skipped instead of throwing a NullPointerException.
      *
-     * @return List of maps, each representing a row with column names as keys and cell contents as values.
+     * @return List of maps, each representing a data row with column names as keys and cell contents as values.
      */
     public List<Map<String, String>> getDataList() {
         List<String> columns = getColumnsNames();
         List<Map<String, String>> data = new ArrayList<>();
 
-        for (int i = 0; i < rowCount(); i++) {
+        for (int i = 1; i < rowCount(); i++) {
             Row row = workSheet.getRow(i);
+            if (row == null) {
+                continue;
+            }
             Map<String, String> rowMap = new HashMap<>();
+            boolean blank = true;
             for (Cell cell : row) {
                 int columnIndex = cell.getColumnIndex();
-                rowMap.put(columns.get(columnIndex), cell.toString());
+                if (columnIndex >= columns.size()) {
+                    continue;
+                }
+                String value = formatter.formatCellValue(cell).strip();
+                blank &= value.isEmpty();
+                rowMap.put(columns.get(columnIndex), value);
             }
-            data.add(rowMap);
+            if (!blank) {
+                data.add(rowMap);
+            }
         }
         return data;
     }
@@ -65,7 +85,7 @@ public class ExcelUtil {
         List<String> columns = new ArrayList<>();
 
         for (Cell cell : workSheet.getRow(0)) {
-            columns.add(cell.toString());
+            columns.add(formatter.formatCellValue(cell).strip());
         }
         return columns;
     }
