@@ -22,6 +22,9 @@ public final class GoogleFinanceSnapshotReader {
 
     public static final String READER_ID = "com.readers.GoogleFinanceSnapshotReader";
 
+    /** Locale used to read a page that declares none (recorded as an assumption on the snapshot). */
+    public static final String DEFAULT_LOCALE = "en-US";
+
     public MarketSnapshot capture() {
         GoogleFinance page = new GoogleFinance();
         String file = sourceName(Driver.getDriver().getCurrentUrl());
@@ -57,9 +60,13 @@ public final class GoogleFinanceSnapshotReader {
                     pct == null ? null : blankToNull(pct.getAttribute("data-direction")),
                     new SourceRef(file, locator)));
         }
+        // Without <html lang> the number and date format is unknown. en-US is used to read the page, and the
+        // snapshot records that this was an assumption, so the validator reports it (ASSUMED_LOCALE) instead of
+        // presenting the parsed values as facts.
         return new MarketSnapshot(snapshotId, SourceKind.UI_HTML_CAPTURE, metaRowId,
-                locale == null ? "en-US" : locale, asOf, rows,
-                new SourceRef(file, "[aria-labelledby='smart-watchlist-title']"));
+                locale == null ? DEFAULT_LOCALE : locale, asOf, rows,
+                new SourceRef(file, "[aria-labelledby='smart-watchlist-title']"),
+                locale == null ? List.of(MarketSnapshot.ASSUMED_LOCALE) : List.of());
     }
 
     private static WebElement first(WebElement row, By by) {

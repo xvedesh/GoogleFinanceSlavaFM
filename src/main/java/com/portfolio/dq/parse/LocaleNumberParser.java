@@ -9,11 +9,30 @@ import java.util.Set;
  * Strict, locale-declared decimal parser. Unlike {@link java.text.DecimalFormat} it never stops at the first
  * unexpected character and never accepts misplaced grouping ("1,23.4"), so "parsed" always means "fully parsed".
  *
- * <p>Supported sign forms: leading '+', leading '-' or U+2212 (minus sign), accounting parentheses "(12.30)".
+ * <p>Supported sign forms: leading '+', leading '-', a leading dash variant used as a minus sign (U+2010..U+2015,
+ * U+2212, U+FE63, U+FF0D; see {@link #MINUS_VARIANTS}), accounting parentheses "(12.30)". A dash on its own is a
+ * placeholder (missing value), not a sign.
  */
 public final class LocaleNumberParser {
 
     private static final Set<String> PLACEHOLDERS = Set.of("", "-", "\u2013", "\u2014", "n/a", "na", "--");
+
+    /**
+     * Characters read as a minus sign when they directly precede a number: hyphen, non-breaking hyphen, figure dash,
+     * en dash, em dash, horizontal bar (U+2010..U+2015), minus sign (U+2212), small and full-width hyphen-minus
+     * (U+FE63, U+FF0D). The explanation verifier uses the same set, so text and data read signs the same way.
+     */
+    public static final String MINUS_VARIANTS = "\u2010\u2011\u2012\u2013\u2014\u2015\u2212\uFE63\uFF0D";
+
+    /** Replaces every minus variant with '-'. */
+    public static String normalizeMinus(String s) {
+        StringBuilder b = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            b.append(MINUS_VARIANTS.indexOf(c) >= 0 ? '-' : c);
+        }
+        return b.toString();
+    }
 
     private LocaleNumberParser() {
     }
@@ -27,7 +46,7 @@ public final class LocaleNumberParser {
         if (isPlaceholder(raw)) {
             return ParsedValue.missing(raw);
         }
-        String s = raw.strip().replace('\u2212', '-');
+        String s = normalizeMinus(raw.strip());
         boolean negative = false;
         boolean accounting = false;
         if (s.startsWith("(") && s.endsWith(")")) {

@@ -27,6 +27,11 @@ public final class SnapshotJsonWriter {
         o.addProperty("meta_row_id", s.metaRowId());
         o.addProperty("locale", s.locale());
         o.addProperty("as_of", s.asOf());
+        if (!s.assumptions().isEmpty()) {
+            JsonArray assumed = new JsonArray();
+            s.assumptions().forEach(assumed::add);
+            o.add("assumptions", assumed);
+        }
         if (capturedFrom != null) {
             o.addProperty("captured_from", capturedFrom);
         }

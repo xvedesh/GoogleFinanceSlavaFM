@@ -11,6 +11,9 @@ import java.util.Objects;
  */
 public final class MarketSnapshot {
 
+    /** Assumption marker: the source declared no locale and {@link #locale()} is a default, not a fact. */
+    public static final String ASSUMED_LOCALE = "locale";
+
     private final String snapshotId;
     private final SourceKind kind;
     private final String metaRowId;
@@ -18,9 +21,19 @@ public final class MarketSnapshot {
     private final String asOf;
     private final List<RawQuote> rows;
     private final SourceRef source;
+    private final List<String> assumptions;
 
     public MarketSnapshot(String snapshotId, SourceKind kind, String metaRowId, String locale, String asOf,
                           List<RawQuote> rows, SourceRef source) {
+        this(snapshotId, kind, metaRowId, locale, asOf, rows, source, List.of());
+    }
+
+    /**
+     * @param assumptions values the reader had to assume rather than read (e.g. {@link #ASSUMED_LOCALE}); the
+     *                    validator reports each one as a finding
+     */
+    public MarketSnapshot(String snapshotId, SourceKind kind, String metaRowId, String locale, String asOf,
+                          List<RawQuote> rows, SourceRef source, List<String> assumptions) {
         this.snapshotId = Objects.requireNonNull(snapshotId, "snapshotId");
         this.kind = Objects.requireNonNull(kind, "kind");
         this.metaRowId = Objects.requireNonNull(metaRowId, "metaRowId");
@@ -28,6 +41,7 @@ public final class MarketSnapshot {
         this.asOf = asOf;
         this.rows = Collections.unmodifiableList(new ArrayList<>(Objects.requireNonNull(rows, "rows")));
         this.source = Objects.requireNonNull(source, "source");
+        this.assumptions = Collections.unmodifiableList(new ArrayList<>(Objects.requireNonNull(assumptions, "assumptions")));
     }
 
     public String snapshotId() { return snapshotId; }
@@ -40,6 +54,8 @@ public final class MarketSnapshot {
     public String asOf() { return asOf; }
     public List<RawQuote> rows() { return rows; }
     public SourceRef source() { return source; }
+    /** What the reader assumed instead of reading; empty when everything was read from the source. */
+    public List<String> assumptions() { return assumptions; }
 
     @Override
     public boolean equals(Object o) {
@@ -47,11 +63,12 @@ public final class MarketSnapshot {
         if (!(o instanceof MarketSnapshot)) return false;
         MarketSnapshot other = (MarketSnapshot) o;
         return snapshotId.equals(other.snapshotId) && kind == other.kind && metaRowId.equals(other.metaRowId)
-                && locale.equals(other.locale) && Objects.equals(asOf, other.asOf) && rows.equals(other.rows);
+                && locale.equals(other.locale) && Objects.equals(asOf, other.asOf) && rows.equals(other.rows)
+                && assumptions.equals(other.assumptions);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(snapshotId, kind, metaRowId, locale, asOf, rows);
+        return Objects.hash(snapshotId, kind, metaRowId, locale, asOf, rows, assumptions);
     }
 }

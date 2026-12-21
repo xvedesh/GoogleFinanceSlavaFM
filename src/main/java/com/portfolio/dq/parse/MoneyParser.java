@@ -55,7 +55,7 @@ public final class MoneyParser {
         }
         String s = raw.strip();
         String sign = "";
-        if (s.startsWith("-") || s.startsWith("+") || s.startsWith("\u2212")) {
+        if (s.startsWith("+") || (!s.isEmpty() && (s.charAt(0) == '-' || LocaleNumberParser.MINUS_VARIANTS.indexOf(s.charAt(0)) >= 0))) {
             sign = s.substring(0, 1);
             s = s.substring(1);
         }

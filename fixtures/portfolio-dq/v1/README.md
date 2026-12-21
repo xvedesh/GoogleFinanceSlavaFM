@@ -13,6 +13,7 @@ repo-defined `data-qa` / `data-row-id` hooks for the typed fields. They are not 
 | `cases/<case-id>/ui-capture.json` | Golden capture: the exact typed snapshot `com.readers.GoogleFinanceSnapshotReader` produces from `snapshot.html`. The browser lane asserts equality; the offline lanes use it. |
 | `cases/<case-id>/feed.json` | Independent reference feed (canonical numbers, explicit ISO currency) for UI-vs-feed reconciliation. |
 | `cases/<case-id>/case.json` | Policy (reference date, staleness limit, tolerances) and **labels** (expected verdict and error codes). Labels are read only by tests and scorers. |
+| `ui-only/no-lang.html` | Added after review (R-10): the fresh page without `<html lang>`. The reader must record the assumed locale, and the gate reports `ASSUMED_LOCALE`. |
 | `ui-only/scope-leak.html` | Page with a second section outside the suggestions region, used to show the legacy positive-dynamic XPath is not scoped. |
 | `explanations/<case-id>/*.json` | **Replay** explanations (schema `grounded-explanation/v1`), written by hand in this session to exercise the evidence verifier: grounded, sentinel numeric errors, advice language, incomplete, wrong row, uncited number, abstain. None is the output of a model call (`provenance.model_call: false`). |
 | `explanations/labels.json` | Expected verifier decision and reason codes per replay explanation. Labelled by the implementation agent (Claude) in this session; not yet reviewed by Slava. |

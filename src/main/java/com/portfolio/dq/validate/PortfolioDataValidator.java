@@ -24,6 +24,9 @@ import java.util.Objects;
  * reference feed. Checks run in a fixed order so finding ids (F-01, F-02, ...) are stable for a given input:
  * watchlist integrity, UI snapshot integrity, feed integrity, freshness, membership, currency vs watchlist,
  * UI-vs-feed reconciliation.
+ *
+ * <p>Sign rules treat a value that is zero at its displayed precision ("0.00%") as compatible with either sign or
+ * direction cue: a +0.01 move on a $1,198.40 price rounds to 0.00% and is not a contradiction.
  */
 public final class PortfolioDataValidator {
 
@@ -57,6 +60,10 @@ public final class PortfolioDataValidator {
     // ---------------------------------------------------------------- watchlist
 
     private void checkWatchlist(List<WatchlistRow> watchlist, Collector out) {
+        if (watchlist.isEmpty()) {
+            out.add(FindingCode.EMPTY_INPUT, Severity.ERROR, "WATCHLIST", null, "rows", "at least 1 row", "0 rows",
+                    List.of(), Map.of(), "the watchlist has no rows, so nothing can be checked");
+        }
         Map<String, List<String>> bySymbol = new LinkedHashMap<>();
         for (WatchlistRow row : watchlist) {
             String s = TickerMembership.normalize(row.symbol());
@@ -66,6 +73,15 @@ public final class PortfolioDataValidator {
                 continue;
             }
             bySymbol.computeIfAbsent(s, k -> new ArrayList<>()).add(row.rowId());
+            if (row.expectedCurrency() == null) {
+                out.add(FindingCode.MISSING_EXPECTED_CURRENCY, Severity.ERROR, "WATCHLIST", s, "currency",
+                        "an ISO currency", "blank", List.of(row.rowId()), Map.of(),
+                        s + " (" + row.rowId() + ") has no expected currency, so its quote currency cannot be checked");
+            } else if (!isIsoCode(row.expectedCurrency())) {
+                out.add(FindingCode.UNKNOWN_CURRENCY, Severity.ERROR, "WATCHLIST", s, "currency", "an ISO currency",
+                        row.expectedCurrency(), List.of(row.rowId()), Map.of(),
+                        s + " (" + row.rowId() + ") expected currency '" + row.expectedCurrency() + "' is not an upper-case ISO-4217 code");
+            }
         }
         bySymbol.forEach((symbol, rowIds) -> {
             if (rowIds.size() > 1) {
@@ -80,6 +96,16 @@ public final class PortfolioDataValidator {
 
     private void checkSnapshot(ParsedSnapshot snap, String scope, ValidationPolicy policy, Collector out) {
         String meta = snap.metaRowId();
+        if (snap.quotes().isEmpty()) {
+            out.add(FindingCode.EMPTY_INPUT, Severity.ERROR, scope, null, "rows", "at least 1 row", "0 rows",
+                    List.of(meta), Map.of(), scope + " snapshot " + snap.snapshotId() + " has no rows");
+        }
+        if (snap.raw().assumptions().contains(MarketSnapshot.ASSUMED_LOCALE)) {
+            out.add(FindingCode.ASSUMED_LOCALE, Severity.ERROR, scope, null, "locale", "a declared locale",
+                    "assumed " + snap.raw().locale(), List.of(meta), Map.of(),
+                    scope + " snapshot " + snap.snapshotId() + " declares no locale; numbers and dates were read as "
+                            + snap.raw().locale() + ", which may misread them");
+        }
         ParsedValue<LocalDate> asOf = snap.asOf();
         if (asOf.status() == ParsedValue.Status.MISSING) {
             out.add(FindingCode.MISSING_AS_OF, Severity.ERROR, scope, null, "as_of", "an as-of date", "none",
@@ -144,7 +170,7 @@ public final class PortfolioDataValidator {
         ParsedValue<BigDecimal> change = q.change();
         ParsedValue<BigDecimal> pct = q.changePercent();
         boolean signsConsistent = true;
-        if (change.isOk() && pct.isOk() && change.value().signum() != pct.value().signum()) {
+        if (change.isOk() && pct.isOk() && !signsCompatible(change.value(), pct.value())) {
             signsConsistent = false;
             out.add(FindingCode.SIGN_MISMATCH, Severity.ERROR, scope, symbol, "change_percent",
                     "same sign as change " + signed(change.value()), signed(pct.value()), ev,
@@ -152,16 +178,24 @@ public final class PortfolioDataValidator {
                     symbol + " change " + signed(change.value()) + " and change % " + signed(pct.value()) + " have opposite signs");
         }
         ParsedValue<BigDecimal> moved = pct.isOk() ? pct : change;
-        if (q.directionCue().isOk() && moved.isOk() && Direction.ofSign(moved.value()) != q.directionCue().value()) {
+        if (q.directionCue().isOk() && moved.isOk() && moved.value().signum() != 0
+                && Direction.ofSign(moved.value()) != q.directionCue().value()) {
             signsConsistent = false;
             out.add(FindingCode.SIGN_MISMATCH, Severity.ERROR, scope, symbol, "direction",
                     Direction.ofSign(moved.value()).wire(), q.directionCue().value().wire(), ev,
                     kv("direction", q.directionCue().value().wire(), "change_percent", moved.value().toPlainString()),
                     symbol + " shows direction '" + q.directionCue().value().wire() + "' but the value is " + signed(moved.value()));
         }
-        if (signsConsistent && price.isOk() && change.isOk() && pct.isOk()) {
+        // A non-positive price is already NON_POSITIVE_PRICE; the previous-close check needs a positive price.
+        if (signsConsistent && price.isOk() && price.value().signum() > 0 && change.isOk() && pct.isOk()) {
             BigDecimal previous = price.value().subtract(change.value());
-            if (previous.signum() > 0) {
+            if (previous.signum() <= 0) {
+                out.add(FindingCode.INCONSISTENT_CHANGE, Severity.ERROR, scope, symbol, "change",
+                        "price - change > 0", previous.toPlainString(), ev,
+                        kv("implied_previous_close", previous.toPlainString()),
+                        symbol + " change " + signed(change.value()) + " implies a previous close of "
+                                + previous.toPlainString() + " (price - change), which is not positive");
+            } else {
                 BigDecimal computed = change.value().multiply(HUNDRED)
                         .divide(previous, MathContext.DECIMAL64).setScale(2, RoundingMode.HALF_UP);
                 if (computed.subtract(pct.value()).abs().compareTo(policy.percentTolerance()) > 0) {
@@ -242,8 +276,8 @@ public final class PortfolioDataValidator {
     private void checkCurrencyAgainstWatchlist(List<WatchlistRow> watchlist, ParsedSnapshot ui, Collector out) {
         for (WatchlistRow row : watchlist) {
             String symbol = TickerMembership.normalize(row.symbol());
-            if (symbol == null || row.expectedCurrency() == null) {
-                continue;
+            if (symbol == null || row.expectedCurrency() == null || !isIsoCode(row.expectedCurrency())) {
+                continue; // reported by checkWatchlist
             }
             ParsedQuote q = firstQuote(ui, symbol);
             if (q == null || !q.currency().isOk()) {
@@ -300,14 +334,44 @@ public final class PortfolioDataValidator {
                                     + " > " + policy.priceTolerance().toPlainString());
                 }
             }
+            boolean pctSigns = true;
             if (u.changePercent().isOk() && f.changePercent().isOk()
-                    && u.changePercent().value().signum() != f.changePercent().value().signum()) {
+                    && !signsCompatible(u.changePercent().value(), f.changePercent().value())) {
+                pctSigns = false;
                 out.add(FindingCode.SIGN_MISMATCH, Severity.ERROR, "UI_VS_FEED", symbol, "change_percent",
                         signed(f.changePercent().value()), signed(u.changePercent().value()), ev,
                         kv("ui_change_percent", u.changePercent().value().toPlainString(),
                                 "feed_change_percent", f.changePercent().value().toPlainString()),
                         symbol + " change % " + signed(u.changePercent().value()) + " (" + u.rowId() + ") vs feed "
                                 + signed(f.changePercent().value()) + " (" + f.rowId() + "): opposite signs");
+            }
+            // Size of the move, not only its sign. Skipped when the change % signs already disagree: that row pair
+            // is reported once, as SIGN_MISMATCH.
+            if (pctSigns && u.changePercent().isOk() && f.changePercent().isOk()) {
+                BigDecimal diff = u.changePercent().value().subtract(f.changePercent().value()).abs();
+                if (diff.compareTo(policy.percentTolerance()) > 0) {
+                    out.add(FindingCode.CHANGE_MISMATCH, Severity.ERROR, "UI_VS_FEED", symbol, "change_percent",
+                            signed(f.changePercent().value()), signed(u.changePercent().value()), ev,
+                            kv("ui_change_percent", u.changePercent().value().toPlainString(),
+                                    "feed_change_percent", f.changePercent().value().toPlainString(),
+                                    "abs_difference", diff.toPlainString()),
+                            symbol + " change % " + signed(u.changePercent().value()) + " (" + u.rowId() + ") vs feed "
+                                    + signed(f.changePercent().value()) + " (" + f.rowId() + "), |diff| " + diff.toPlainString()
+                                    + " > " + policy.percentTolerance().toPlainString());
+                }
+            }
+            if (pctSigns && sameCurrency && u.change().isOk() && f.change().isOk()) {
+                BigDecimal diff = u.change().value().subtract(f.change().value()).abs();
+                if (diff.compareTo(policy.priceTolerance()) > 0) {
+                    out.add(FindingCode.CHANGE_MISMATCH, Severity.ERROR, "UI_VS_FEED", symbol, "change",
+                            signed(f.change().value()), signed(u.change().value()), ev,
+                            kv("ui_change", u.change().value().toPlainString(),
+                                    "feed_change", f.change().value().toPlainString(),
+                                    "abs_difference", diff.toPlainString()),
+                            symbol + " change " + signed(u.change().value()) + " (" + u.rowId() + ") vs feed "
+                                    + signed(f.change().value()) + " (" + f.rowId() + "), |diff| " + diff.toPlainString()
+                                    + " > " + policy.priceTolerance().toPlainString());
+                }
             }
         }
     }
@@ -362,6 +426,15 @@ public final class PortfolioDataValidator {
             m.put(keyValues[i], keyValues[i + 1]);
         }
         return m;
+    }
+
+    /** Same sign, or at least one value is zero at its displayed precision (zero is compatible with either sign). */
+    static boolean signsCompatible(BigDecimal a, BigDecimal b) {
+        return a.signum() == 0 || b.signum() == 0 || a.signum() == b.signum();
+    }
+
+    private static boolean isIsoCode(String c) {
+        return c.matches("[A-Z]{3}");
     }
 
     static String signed(BigDecimal v) {

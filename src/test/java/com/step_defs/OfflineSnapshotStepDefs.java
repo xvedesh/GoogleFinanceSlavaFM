@@ -88,6 +88,18 @@ public class OfflineSnapshotStepDefs {
         Assert.assertEquals(report.summaryLine(), csv(codes), report.errorCodes());
     }
 
+    @Then("the capture records the assumption {string}")
+    public void the_capture_records_the_assumption(String assumption) {
+        Assert.assertEquals("assumptions recorded by the page-reading layer", List.of(assumption), captured.assumptions());
+    }
+
+    @Then("validated against case {string}, the verdict is {string} with error codes {string}")
+    public void validated_against_case_the_verdict_is_with_error_codes(String caseId, String verdict, String codes) {
+        ValidationReport report = CaseLoader.load(CaseLoader.fixturesRoot(), caseId).validateWith(captured);
+        Assert.assertEquals(report.summaryLine(), verdict, report.verdict().name());
+        Assert.assertEquals(report.summaryLine(), csv(codes), report.errorCodes());
+    }
+
     @Then("the repaired legacy membership step finds every expected ticker")
     public void the_repaired_legacy_membership_step_finds_every_expected_ticker() {
         TickerMembership m = PageUtils.identifySuggestedStocks(true);

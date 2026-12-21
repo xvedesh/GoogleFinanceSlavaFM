@@ -17,7 +17,7 @@ import java.util.Set;
 public final class SnapshotJsonReader {
 
     static final Set<String> TOP = Set.of("snapshot_id", "kind", "meta_row_id", "locale", "as_of", "rows",
-            "synthetic", "note", "captured_from", "captured_by");
+            "synthetic", "note", "captured_from", "captured_by", "assumptions");
     static final Set<String> ROW = Set.of("row_id", "symbol", "name", "price", "currency", "change",
             "change_percent", "direction");
 
@@ -62,6 +62,19 @@ public final class SnapshotJsonReader {
                     Json.optString(r, "direction", where),
                     new SourceRef(name, "$.rows[" + i + "]")));
         }
+        List<String> assumptions = new ArrayList<>();
+        JsonElement assumedEl = o.get("assumptions");
+        if (assumedEl != null) {
+            if (!assumedEl.isJsonArray()) {
+                throw new IllegalArgumentException(name + ": 'assumptions' must be an array of strings");
+            }
+            for (JsonElement a : assumedEl.getAsJsonArray()) {
+                if (!a.isJsonPrimitive() || !a.getAsJsonPrimitive().isString()) {
+                    throw new IllegalArgumentException(name + ": 'assumptions' must be an array of strings");
+                }
+                assumptions.add(a.getAsString());
+            }
+        }
         return new MarketSnapshot(
                 Json.requireString(o, "snapshot_id", name),
                 kind,
@@ -69,6 +82,7 @@ public final class SnapshotJsonReader {
                 Json.requireString(o, "locale", name),
                 Json.optString(o, "as_of", name),
                 rows,
-                new SourceRef(name, "$"));
+                new SourceRef(name, "$"),
+                assumptions);
     }
 }

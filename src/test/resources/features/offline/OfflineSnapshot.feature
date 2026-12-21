@@ -34,3 +34,10 @@ Feature: Offline UI snapshot lane - the preserved Google Finance page object rea
     And the synthetic snapshot page for case "sign-error-2026-12-18" is open
     Then the legacy positive-dynamic locator returns "SYN-ALFA,SYN-BRVO,SYN-CHRL,SYN-FXTR"
     And the repaired legacy positive-dynamic step fails mentioning "SYN-BRVO"
+
+  # Added after review (R-10): a page without <html lang> is read as en-US, and that assumption is reported.
+  Scenario: A page that declares no locale is captured with the assumption recorded and fails the gate
+    Given the synthetic UI-only page "no-lang.html" is open
+    When the page-reading layer captures the suggestions section
+    Then the capture records the assumption "locale"
+    And validated against case "fresh-2026-12-18", the verdict is "FAIL" with error codes "ASSUMED_LOCALE"

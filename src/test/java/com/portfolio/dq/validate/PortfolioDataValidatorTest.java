@@ -217,8 +217,9 @@ class PortfolioDataValidatorTest {
         MarketSnapshot drift = feedSnapshot("2026-12-17",
                 fd("F1", "SYN-ALFA", "100.02", "USD", "1.02", "1.03"), fd("F2", "SYN-BRVO", "50.00", "EUR", "0.50", "1.01"));
         ValidationReport r = run(TWO, uiSnap, drift);
-        assertEquals(List.of("AS_OF_MISMATCH/ERROR", "PRICE_MISMATCH/ERROR", "CURRENCY_MISMATCH/ERROR", "SIGN_MISMATCH/ERROR"),
-                codes(r));
+        // CHANGE_MISMATCH added after review (R-08): SYN-ALFA change +1.00 vs feed +1.02 exceeds the 0.01 tolerance
+        assertEquals(List.of("AS_OF_MISMATCH/ERROR", "PRICE_MISMATCH/ERROR", "CHANGE_MISMATCH/ERROR", "CURRENCY_MISMATCH/ERROR",
+                "SIGN_MISMATCH/ERROR"), codes(r));
         assertEquals("0.02", only(r, FindingCode.PRICE_MISMATCH).facts().get("abs_difference"));
         assertEquals("UI_VS_FEED", only(r, FindingCode.CURRENCY_MISMATCH).scope());
         assertEquals(List.of("U2", "F2"), only(r, FindingCode.SIGN_MISMATCH).evidenceRowIds());
