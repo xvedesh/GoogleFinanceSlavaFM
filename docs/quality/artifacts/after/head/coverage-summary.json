@@ -1,0 +1,194 @@
+{
+  "tool": "JaCoCo 0.8.12 (maven plugin for main scope; CLI report for the test-classes scope)",
+  "scopes": {
+    "main, all of target/classes (unit)": {
+      "classes": 75,
+      "lines_covered": 2775,
+      "lines_total": 2947,
+      "line_pct": 94.2,
+      "branches_covered": 1425,
+      "branches_total": 1705,
+      "branch_pct": 83.6
+    },
+    "main com.portfolio.dq.* (unit)": {
+      "classes": 36,
+      "lines_covered": 1136,
+      "lines_total": 1207,
+      "line_pct": 94.1,
+      "branches_covered": 556,
+      "branches_total": 670,
+      "branch_pct": 83.0
+    },
+    "main com.portfolio.explain (unit)": {
+      "classes": 38,
+      "lines_covered": 1576,
+      "lines_total": 1663,
+      "line_pct": 94.8,
+      "branches_covered": 831,
+      "branches_total": 985,
+      "branch_pct": 84.4
+    },
+    "main com.portfolio.demo (unit)": {
+      "classes": 1,
+      "lines_covered": 63,
+      "lines_total": 77,
+      "line_pct": 81.8,
+      "branches_covered": 38,
+      "branches_total": 50,
+      "branch_pct": 76.0
+    },
+    "legacy test-classes, all page/step/utility/reader classes (unit)": {
+      "classes": 17,
+      "lines_covered": 75,
+      "lines_total": 373,
+      "line_pct": 20.1,
+      "branches_covered": 27,
+      "branches_total": 144,
+      "branch_pct": 18.8
+    },
+    "legacy, the 13 baseline classes (unit)": {
+      "classes": 13,
+      "lines_covered": 72,
+      "lines_total": 258,
+      "line_pct": 27.9,
+      "branches_covered": 25,
+      "branches_total": 96,
+      "branch_pct": 26.0
+    },
+    "legacy logic subset ExcelUtil+StocksMapping+PageUtils (unit)": {
+      "classes": 3,
+      "lines_covered": 47,
+      "lines_total": 127,
+      "line_pct": 37.0,
+      "branches_covered": 17,
+      "branches_total": 59,
+      "branch_pct": 28.8
+    },
+    "main, all of target/classes (ui)": {
+      "classes": 75,
+      "lines_covered": 914,
+      "lines_total": 2947,
+      "line_pct": 31.0,
+      "branches_covered": 384,
+      "branches_total": 1705,
+      "branch_pct": 22.5
+    },
+    "main com.portfolio.dq.* (ui)": {
+      "classes": 36,
+      "lines_covered": 914,
+      "lines_total": 1207,
+      "line_pct": 75.7,
+      "branches_covered": 384,
+      "branches_total": 670,
+      "branch_pct": 57.3
+    },
+    "main com.portfolio.explain (ui)": {
+      "classes": 38,
+      "lines_covered": 0,
+      "lines_total": 1663,
+      "line_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 985,
+      "branch_pct": 0.0
+    },
+    "main com.portfolio.demo (ui)": {
+      "classes": 1,
+      "lines_covered": 0,
+      "lines_total": 77,
+      "line_pct": 0.0,
+      "branches_covered": 0,
+      "branches_total": 50,
+      "branch_pct": 0.0
+    },
+    "legacy test-classes, all page/step/utility/reader classes (ui)": {
+      "classes": 17,
+      "lines_covered": 254,
+      "lines_total": 373,
+      "line_pct": 68.1,
+      "branches_covered": 88,
+      "branches_total": 144,
+      "branch_pct": 61.1
+    },
+    "legacy, the 13 baseline classes (ui)": {
+      "classes": 13,
+      "lines_covered": 149,
+      "lines_total": 258,
+      "line_pct": 57.8,
+      "branches_covered": 57,
+      "branches_total": 96,
+      "branch_pct": 59.4
+    },
+    "legacy logic subset ExcelUtil+StocksMapping+PageUtils (ui)": {
+      "classes": 3,
+      "lines_covered": 97,
+      "lines_total": 127,
+      "line_pct": 76.4,
+      "branches_covered": 42,
+      "branches_total": 59,
+      "branch_pct": 71.2
+    },
+    "main, all of target/classes (merged)": {
+      "classes": 75,
+      "lines_covered": 2784,
+      "lines_total": 2947,
+      "line_pct": 94.5,
+      "branches_covered": 1426,
+      "branches_total": 1705,
+      "branch_pct": 83.6
+    },
+    "main com.portfolio.dq.* (merged)": {
+      "classes": 36,
+      "lines_covered": 1145,
+      "lines_total": 1207,
+      "line_pct": 94.9,
+      "branches_covered": 557,
+      "branches_total": 670,
+      "branch_pct": 83.1
+    },
+    "main com.portfolio.explain (merged)": {
+      "classes": 38,
+      "lines_covered": 1576,
+      "lines_total": 1663,
+      "line_pct": 94.8,
+      "branches_covered": 831,
+      "branches_total": 985,
+      "branch_pct": 84.4
+    },
+    "main com.portfolio.demo (merged)": {
+      "classes": 1,
+      "lines_covered": 63,
+      "lines_total": 77,
+      "line_pct": 81.8,
+      "branches_covered": 38,
+      "branches_total": 50,
+      "branch_pct": 76.0
+    },
+    "legacy test-classes, all page/step/utility/reader classes (merged)": {
+      "classes": 17,
+      "lines_covered": 275,
+      "lines_total": 373,
+      "line_pct": 73.7,
+      "branches_covered": 97,
+      "branches_total": 144,
+      "branch_pct": 67.4
+    },
+    "legacy, the 13 baseline classes (merged)": {
+      "classes": 13,
+      "lines_covered": 167,
+      "lines_total": 258,
+      "line_pct": 64.7,
+      "branches_covered": 64,
+      "branches_total": 96,
+      "branch_pct": 66.7
+    },
+    "legacy logic subset ExcelUtil+StocksMapping+PageUtils (merged)": {
+      "classes": 3,
+      "lines_covered": 102,
+      "lines_total": 127,
+      "line_pct": 80.3,
+      "branches_covered": 44,
+      "branches_total": 59,
+      "branch_pct": 74.6
+    }
+  }
+}

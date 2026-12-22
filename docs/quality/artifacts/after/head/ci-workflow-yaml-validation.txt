@@ -1,0 +1,4 @@
+yaml 6.0.3 parsed OK
+triggers: {'push': None, 'pull_request': None, 'workflow_dispatch': {'inputs': {'run_live_smoke': {'description': 'Also run the live smoke against third-party sites (non-deterministic; CAPTCHAs are never bypassed)', 'type': 'boolean', 'default': False}}}}
+offline | if: None | steps: ['actions/checkout@v4', 'actions/setup-java@v4', 'Unit lane (parsers, validator, explanation verifier, legacy utilities) + JaCoCo', 'Unit lane test-count floor (fewer tests than expected fails the build)', 'Offline demo (fresh vs stale input, explanation evidence checks)', 'Seeded failures must fail, for the named reasons', 'Offline UI snapshot lane (headless Chrome on local file:// synthetic pages)', 'UI snapshot lane test-count floor', 'Upload reports']
+live-smoke | if: github.event_name == 'workflow_dispatch' && inputs.run_live_smoke | steps: ['Warning', 'actions/checkout@v4', 'actions/setup-java@v4', 'Live smoke (opt-in)', 'Upload live smoke reports']

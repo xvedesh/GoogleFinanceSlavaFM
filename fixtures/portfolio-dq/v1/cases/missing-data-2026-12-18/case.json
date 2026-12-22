@@ -1,0 +1,30 @@
+{
+  "case_id": "missing-data-2026-12-18",
+  "title": "UI capture without an as-of date and with a missing SYN-CHRL price; watchlist lists SYN-BRVO twice",
+  "synthetic": true,
+  "watchlist": {
+    "path": "../../watchlists/watchlist-duplicates.csv"
+  },
+  "ui_html": "snapshot.html",
+  "ui_capture": "ui-capture.json",
+  "feed": null,
+  "policy": {
+    "row_id": "POLICY",
+    "reference_date": "2026-12-21",
+    "max_age_days": 3,
+    "price_tolerance": "0.01",
+    "percent_tolerance": "0.05",
+    "require_all_expected": true
+  },
+  "labels": {
+    "expected_verdict": "FAIL",
+    "expected_error_codes": [
+      "DUPLICATE_TICKER",
+      "MISSING_AS_OF",
+      "MISSING_CHANGE",
+      "MISSING_PRICE"
+    ],
+    "labelled_by": "fixture author (Claude coding agent, 2026-12-21 session); expected outcome derived by hand from the rows",
+    "note": "Explanations for this case must abstain: price and as-of date data are missing."
+  }
+}

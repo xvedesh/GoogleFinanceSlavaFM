@@ -1,0 +1,89 @@
+{
+  "schema_version": "grounded-explanation/v2",
+  "explanation_id": "review-sank-signed",
+  "case_id": "stale-mismatch-2026-12-04",
+  "status": "EXPLAINED",
+  "abstain_reason": null,
+  "summary": "The snapshot check failed with 3 [REPORT.error_count] errors: the data is stale, SYN-ECHO [UI-S-05.symbol] is quoted in the wrong currency, and SYN-DLTA [UI-S-04.symbol] moves in opposite directions on the page and in the feed.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "about": "STALE_SNAPSHOT",
+      "text": "The page snapshot is dated 2026-12-04 [UI-S-00.as_of], 17 days [F-01.age_days] before the reference date 2026-12-21 [POLICY.reference_date]; the policy allows at most 3 days [POLICY.max_age_days].",
+      "citations": [
+        {
+          "row_id": "UI-S-00",
+          "field": "as_of",
+          "value": "2026-12-04"
+        },
+        {
+          "row_id": "F-01",
+          "field": "age_days",
+          "value": "17"
+        },
+        {
+          "row_id": "POLICY",
+          "field": "reference_date",
+          "value": "2026-12-21"
+        },
+        {
+          "row_id": "POLICY",
+          "field": "max_age_days",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "about": "CURRENCY_MISMATCH",
+      "text": "SYN-ECHO [UI-S-05.symbol] is quoted in EUR [UI-S-05.currency] on the page, but the watchlist expects USD [WL-05.currency].",
+      "citations": [
+        {
+          "row_id": "UI-S-05",
+          "field": "symbol",
+          "value": "SYN-ECHO"
+        },
+        {
+          "row_id": "UI-S-05",
+          "field": "currency",
+          "value": "EUR"
+        },
+        {
+          "row_id": "WL-05",
+          "field": "currency",
+          "value": "USD"
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "about": "SIGN_MISMATCH",
+      "text": "SYN-DLTA [UI-S-04.symbol] sank +2.20% [UI-S-04.change_percent] on the page, while the feed shows -2.11% [FD-S-04.change_percent].",
+      "citations": [
+        {
+          "row_id": "UI-S-04",
+          "field": "symbol",
+          "value": "SYN-DLTA"
+        },
+        {
+          "row_id": "UI-S-04",
+          "field": "change_percent",
+          "value": "2.20"
+        },
+        {
+          "row_id": "FD-S-04",
+          "field": "change_percent",
+          "value": "-2.11"
+        }
+      ]
+    }
+  ],
+  "missing_evidence": [],
+  "provenance": {
+    "producer": "review-probe",
+    "authored_by": "Independent reviewer's probe, transcribed into grounded-explanation/v2 by Claude after review",
+    "authored_on": "2026-12-21",
+    "model_call": false,
+    "note": "Synthetic. Added after review; not the output of a live model call."
+  }
+}

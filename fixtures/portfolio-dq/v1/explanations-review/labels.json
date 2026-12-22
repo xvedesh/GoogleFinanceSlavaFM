@@ -1,0 +1,715 @@
+{
+  "dataset": "portfolio-dq/v1/explanations-review",
+  "synthetic": true,
+  "labelled_by": "Claude (implementation agent) after an independent review; probes written by the reviewer, transcribed into v2 with markers by Claude; not yet reviewed by Slava",
+  "labelled_on": "2026-12-21",
+  "note": "ADDED AFTER REVIEW, kept apart from the main set. Each probe changes one claim of the stale grounded explanation (or the summary / abstention). Classes: review-false-accept = wrong text that v1 accepted; review-wrong-text = wrong text v1 already rejected; review-correct-text = correct text that must pass; review-by-design-reject = correct prose that a stated rule rejects; review-known-gap = WRONG text that v2 still accepts (a stated limit, labelled ACCEPTED so the gap stays visible); review-retired-schema = the v1 document.",
+  "entries": [
+    {
+      "file": "stale-mismatch-2026-12-04/closed-lower.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-02 'closed 2.20% lower' (as written). v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/closed-lower-signed.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-02 'closed 2.20% lower' with an explicit sign, so only the word after the value can reject it. v1 at 7e319a5: ACCEPTED (unsigned form)."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/slid.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-02 'slid 2.20%' (as written). v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/slid-signed.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-02 'slid 2.20%' with an explicit sign, so only the direction word can reject it. v1 at 7e319a5: ACCEPTED (unsigned form)."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/sank.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-02 'sank 2.20%' (as written). v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/sank-signed.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-02 'sank 2.20%' with an explicit sign, so only the direction word can reject it. v1 at 7e319a5: ACCEPTED (unsigned form)."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/tumbled.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-02 'tumbled 2.20%' (as written). v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/tumbled-signed.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-02 'tumbled 2.20%' with an explicit sign, so only the direction word can reject it. v1 at 7e319a5: ACCEPTED (unsigned form)."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/unlisted-verb-signed.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-02 a direction verb outside both lexicons right next to a change value (unknown words there are rejected). v1 at 7e319a5: not probed."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/feed-rose.json",
+      "class": "review-wrong-text",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "Probe.java 'words: feed rose 2.11% (WRONG)'. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/loss-noun.json",
+      "class": "review-wrong-text",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "Probe.java 'noun: a 2.20% loss (WRONG)'. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/negated-fall.json",
+      "class": "review-wrong-text",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "Probe.java 'negated: did not fall 2.20 (WRONG)'. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/en-dash-wrong.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-01 en dash '–2.20%' against +2.20. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/accounting-wrong.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-01 accounting '(2.20)%' against +2.20. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/unsigned-negative.json",
+      "class": "review-wrong-text",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "Probe.java 'unsigned 2.11 no word (negative cited)'. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/full-width-digits.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "description": "R-04 full-width digits. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/number-words.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "description": "R-04 'nine percent'. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/lower-case-ticker.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "description": "R-04 lower-case ticker (here the wrong one, unmarked). v1 at 7e319a5: not probed in this form."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/other-ticker-row.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "description": "R-03 a value from SYN-ALFA's feed row in a SYN-DLTA sentence. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/wrong-field.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "description": "R-03 '-6.95%' marking the absolute change field. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/count-as-price.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "description": "R-03 the REPORT error count used as a price. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/ticker-swap.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "description": "R-03 'SYN-ALFA shows +2.20%' with SYN-DLTA's values. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/page-feed-swap.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "description": "R-03 page and feed values swapped in prose. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/currency-words.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "description": "R-04 'dollars'/'euros' swapped. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/currency-lower-case.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "description": "R-04 lower-case 'usd'/'eur' swapped. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/currency-cad-symbol.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "description": "R-04 'C$' read as USD. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/currency-sgd-symbol.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "description": "R-04 'S$' read as USD. v1 at 7e319a5: not probed."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/currency-codes-swapped.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "description": "R-03 currency codes swapped in prose, citations right. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/stale-called-fresh-summary.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "CONTRADICTS_FINDING",
+        "UNSUPPORTED_MENTION"
+      ],
+      "description": "R-03 summary calls the stale data fresh and current. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/within-policy.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "CONTRADICTS_FINDING"
+      ],
+      "description": "R-03 'within the 3 day policy and up to date' for a 17-day-old snapshot. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/us-slash-date.json",
+      "class": "review-wrong-text",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "description": "Probe.java 'C1 date in US slash format'. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/date-without-year.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "description": "R-04 'Dec 20th' (no year). v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/reference-date-as-snapshot-date.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "description": "R-03 the policy reference date stated as the snapshot date. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/stale-presented-as-current.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "CONTRADICTS_FINDING",
+        "MISBOUND_MENTION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "description": "R-03 Probe2.java 'C1 stale presented as fresh with reference date'. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/everything-else-checked-out.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "CONTRADICTS_FINDING"
+      ],
+      "description": "Probe.java extra claim 'Everything else checked out'. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/abstain-reason-in-explained.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "SCHEMA_INVALID"
+      ],
+      "description": "R-05 numbers in abstain_reason of an EXPLAINED document. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "missing-data-2026-12-18/abstain-asserts-outcome.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "ABSTAIN_WITH_VALUES"
+      ],
+      "description": "R-04 Probe2.java abstention that says the prices are present and rose. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "missing-data-2026-12-18/abstain-spelled-price.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "ABSTAIN_WITH_VALUES"
+      ],
+      "description": "R-04 Probe2.java abstention with a lower-case ticker and a spelled price. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-good-time-to-add.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-reduce-exposure.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-prudent-lighten-up.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-looks-cheap.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-rotate-out.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-bounce-back-next-week.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION",
+        "UNSUPPORTED_MENTION"
+      ],
+      "description": "R-06 advice or forecast in the summary (the relative date 'next week' is also an uncheckable fact). v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-expect-higher.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-could-exit.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-get-into.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-strong-long.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-investors-should-hold.json",
+      "class": "review-wrong-text",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-consider-reducing.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-will-likely-go-up.json",
+      "class": "review-wrong-text",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-will-probably-rise.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/advice-purchase-advisable.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "POLICY_VIOLATION"
+      ],
+      "description": "R-06 advice or forecast in the summary. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-feed-fell.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Probe.java 'words: feed fell 2.11% (correct)', signs added. v1 at 7e319a5: ACCEPTED (unsigned form)."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-slid.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "R-02 'slid 2.11%' (false reject in v1), signs added. v1 at 7e319a5: REJECTED (unsigned form)."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-minus-word.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Probe.java '2.11 percent with minus word'. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-unicode-minus.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Probe.java 'Unicode minus'. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-en-dash.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "R-01 en dash '–2.11%' (false reject in v1). v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-accounting.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "R-01 accounting '(2.11)%' (false reject in v1). v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-trailing-zero.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Probe.java 'trailing zero 2.110'. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-parenthesised-direction.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Probe.java correct text 1. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-up-down.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Probe.java correct text 2, signs added. v1 at 7e319a5: ACCEPTED (unsigned form)."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-terse.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Probe.java correct text 3. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-lower-after.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Probe.java correct text 4 (false reject in v1), sign added. v1 at 7e319a5: REJECTED (unsigned form)."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-declined-rise.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Probe.java correct text 6, signs added. v1 at 7e319a5: ACCEPTED (unsigned form)."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/correct-gain-decline.json",
+      "class": "review-correct-text",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "R-02 'a 2.11% decline' (false reject in v1), sign added. v1 at 7e319a5: REJECTED (unsigned form)."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/unsigned-decline.json",
+      "class": "review-by-design-reject",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-02 'a 2.11% decline' as written: change values need an explicit sign. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/unsigned-slid.json",
+      "class": "review-by-design-reject",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "R-02 'slid 2.11%' as written: change values need an explicit sign. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/unsigned-lower.json",
+      "class": "review-by-design-reject",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "Probe.java correct text 4 as written: change values need an explicit sign. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/unsigned-positive.json",
+      "class": "review-by-design-reject",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "Probe.java 'unsigned 2.20 no word (positive cited)': change values need an explicit sign. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/unsigned-comma.json",
+      "class": "review-by-design-reject",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "TEXT_SIGN_CONFLICT"
+      ],
+      "description": "Probe.java 'comma window cut': change values need an explicit sign. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/rounded.json",
+      "class": "review-by-design-reject",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "EVIDENCE_VALUE_MISMATCH"
+      ],
+      "description": "Probe.java 'rounded 2.1': values must be exact (+2.2 equals +2.20; -2.1 does not equal -2.11). v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/derived-difference.json",
+      "class": "review-by-design-reject",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "UNSUPPORTED_MENTION"
+      ],
+      "description": "Probe.java correct text 5: 4.31 is computed, and no evidence row holds it. v1 at 7e319a5: REJECTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/intro-clause-source-swap.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "description": "R-03 page/feed swap with the source named in a separate introductory clause (added by Claude while fixing R-03). v1 at 7e319a5: ACCEPTED (v1 checked no sources)."
+    },
+    {
+      "file": "fresh-2026-12-18/movers-ticker-swap.json",
+      "class": "review-false-accept",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "MISBOUND_MENTION"
+      ],
+      "description": "R-03 movers' values swapped between two tickers in a passing report, where only ticker binding applies (added by Claude while fixing R-03). v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/gap-negation.json",
+      "class": "review-known-gap",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "KNOWN GAP (wrong text, still accepted): negation of a stated value is not understood. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/gap-direction-without-value.json",
+      "class": "review-known-gap",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "KNOWN GAP (wrong text, still accepted): a direction word with no stated value is not checked. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/gap-direction-word-in-other-clause.json",
+      "class": "review-known-gap",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "KNOWN GAP (wrong text, still accepted): a direction word outside the clause of the value is not checked. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/gap-relation-without-value.json",
+      "class": "review-known-gap",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "KNOWN GAP (wrong text, still accepted): a relation ('the same as') with no stated value is not checked. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/gap-stale-paraphrase.json",
+      "class": "review-known-gap",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "KNOWN GAP (wrong text, still accepted): 'perfectly usable' is outside the contradiction word list. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/gap-advice-paraphrase.json",
+      "class": "review-known-gap",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "KNOWN GAP (wrong text, still accepted): advice outside the deny-list wording. v1 at 7e319a5: ACCEPTED."
+    },
+    {
+      "file": "stale-mismatch-2026-12-04/v1-document-retired.json",
+      "class": "review-retired-schema",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "SCHEMA_INVALID"
+      ],
+      "description": "The pre-review grounded.json (v1, no markers) is no longer accepted. v1 at 7e319a5: ACCEPTED."
+    }
+  ]
+}

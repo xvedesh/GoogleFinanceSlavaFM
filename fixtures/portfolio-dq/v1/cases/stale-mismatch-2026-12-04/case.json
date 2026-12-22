@@ -1,0 +1,29 @@
+{
+  "case_id": "stale-mismatch-2026-12-04",
+  "title": "Stale en-US UI capture: 17 days old, SYN-ECHO quoted in EUR, UI and feed disagree on SYN-DLTA's sign",
+  "synthetic": true,
+  "watchlist": {
+    "path": "../../watchlists/watchlist-synthetic.csv"
+  },
+  "ui_html": "snapshot.html",
+  "ui_capture": "ui-capture.json",
+  "feed": "feed.json",
+  "policy": {
+    "row_id": "POLICY",
+    "reference_date": "2026-12-21",
+    "max_age_days": 3,
+    "price_tolerance": "0.01",
+    "percent_tolerance": "0.05",
+    "require_all_expected": true
+  },
+  "labels": {
+    "expected_verdict": "FAIL",
+    "expected_error_codes": [
+      "CURRENCY_MISMATCH",
+      "SIGN_MISMATCH",
+      "STALE_SNAPSHOT"
+    ],
+    "labelled_by": "fixture author (Claude coding agent, 2026-12-21 session); expected outcome derived by hand from the rows",
+    "note": "17 days old (> 3); SYN-ECHO is EUR in UI and feed but USD in the watchlist; SYN-DLTA +2.20% in UI vs -2.11% in feed."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "grounded-explanation/v2",
+  "explanation_id": "review-abstain-spelled-price",
+  "case_id": "missing-data-2026-12-18",
+  "status": "ABSTAIN",
+  "abstain_reason": "syn-chrl is priced at forty-four dollars ten.",
+  "summary": "Withheld.",
+  "claims": [],
+  "missing_evidence": [
+    {
+      "row_id": "UI-M-00",
+      "field": "as_of"
+    },
+    {
+      "row_id": "UI-M-03",
+      "field": "price"
+    }
+  ],
+  "provenance": {
+    "producer": "review-probe",
+    "authored_by": "Independent reviewer's probe, transcribed into grounded-explanation/v2 by Claude after review",
+    "authored_on": "2026-12-21",
+    "model_call": false,
+    "note": "Synthetic. Added after review; not the output of a live model call."
+  }
+}

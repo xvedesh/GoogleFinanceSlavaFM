@@ -1,0 +1,28 @@
+{
+  "case_id": "sign-error-2026-12-18",
+  "title": "UI capture with internal sign errors: SYN-BRVO change +0.65 vs -0.74%, SYN-FXTR shows 'down' for +0.78%",
+  "synthetic": true,
+  "watchlist": {
+    "path": "../../watchlists/watchlist-synthetic.csv"
+  },
+  "ui_html": "snapshot.html",
+  "ui_capture": "ui-capture.json",
+  "feed": null,
+  "policy": {
+    "row_id": "POLICY",
+    "reference_date": "2026-12-21",
+    "max_age_days": 3,
+    "price_tolerance": "0.01",
+    "percent_tolerance": "0.05",
+    "require_all_expected": true
+  },
+  "labels": {
+    "expected_verdict": "FAIL",
+    "expected_error_codes": [
+      "SIGN_MISMATCH",
+      "SIGN_MISMATCH"
+    ],
+    "labelled_by": "fixture author (Claude coding agent, 2026-12-21 session); expected outcome derived by hand from the rows",
+    "note": "SYN-DLTA's accounting negative '(6.82)' must parse as -6.82 and raise nothing."
+  }
+}

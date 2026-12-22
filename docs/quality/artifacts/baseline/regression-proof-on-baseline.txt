@@ -1,0 +1,12 @@
+G-EXCEL-HEADER -> getDataList() size=7, first row={Symbol=Symbol}
+G-MAPPING-SET -> getExpectedStocksToSet()=[BABA, MSFT, TSLA, F, INDEX, NXST]
+G-CURRENV -> threw java.lang.NullPointerException: Cannot invoke "String.hashCode()" because "<local0>" is null
+Browser: null
+G-BROWSER-PROP -> threw java.lang.NullPointerException: Cannot invoke "String.hashCode()" because "<local0>" is null
+G-CONFIG-SWALLOW -> browser=chrome
+--- run from a folder without config.properties:
+G-EXCEL-HEADER -> threw java.lang.RuntimeException: java.io.FileNotFoundException: src\test\resources\Stocks.xlsx (The system cannot find the path specified)
+G-MAPPING-SET -> threw java.lang.RuntimeException: java.io.FileNotFoundException: src\test\resources\Stocks.xlsx (The system cannot find the path specified)
+G-BROWSER-PROP -> threw java.lang.NullPointerException: Cannot invoke "String.hashCode()" because "<local0>" is null
+java.io.FileNotFoundException: config.properties (The system cannot find the file specified)
+G-CONFIG-SWALLOW -> threw java.lang.NullPointerException: Cannot invoke "java.util.Properties.getProperty(String)" because "com.utilities.ConfigurationReader.properties" is null

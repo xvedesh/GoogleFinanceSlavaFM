@@ -1,0 +1,14 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+baseline,com.step_defs,StocksStepDefs,20,0,0,0,13,0,7,0,7,0
+baseline,com.step_defs,Hooks,23,0,2,0,8,0,4,0,3,0
+baseline,com.runners,FailedTestRunner,3,0,0,0,1,0,1,0,1,0
+baseline,com.runners,CukesRunner,3,0,0,0,1,0,1,0,1,0
+baseline,com.utilities,ConfigurationReader,28,0,0,0,11,0,3,0,3,0
+baseline,com.utilities,PageUtils,217,0,23,0,57,0,18,0,6,0
+baseline,com.utilities,ExcelUtil,112,0,6,0,26,0,7,0,4,0
+baseline,com.utilities,BrowserUtils,52,0,0,0,17,0,5,0,5,0
+baseline,com.utilities,Driver,91,0,11,0,23,0,10,0,3,0
+baseline,com.pages,Brave,12,0,0,0,5,0,3,0,3,0
+baseline,com.pages,DuckDuckGo,12,0,0,0,5,0,3,0,3,0
+baseline,com.pages,GoogleFinance,12,0,0,0,5,0,3,0,3,0
+baseline,com.mapping,StocksMapping,45,0,4,0,10,0,5,0,3,0

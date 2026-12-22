@@ -1,0 +1,22 @@
+{
+  "lane": "ui-snapshot (mvn test -Pui-snapshot)",
+  "source": "Surefire/Cucumber JUnit XML (runner output)",
+  "totals": {
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "suite": "com.runners.OfflineSnapshotRunner",
+      "file": "TEST-com.runners.OfflineSnapshotRunner.xml",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

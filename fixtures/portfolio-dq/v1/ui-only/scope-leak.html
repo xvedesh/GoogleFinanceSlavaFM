@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>SYNTHETIC market snapshot ui-only/scope-leak (test fixture)</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#202124}
+.synthetic-banner{background:#fff4e5;border:1px solid #f0b46c;padding:8px 12px;font-weight:bold}
+.SxcTic{display:grid;grid-template-columns:110px 260px 130px 90px 100px;gap:8px;padding:6px 0;border-bottom:1px solid #e0e0e0}
+.COaKTb{font-weight:bold}
+</style>
+</head>
+<body>
+<p class="synthetic-banner">SYNTHETIC TEST FIXTURE &mdash; fictional tickers and prices authored for GoogleFinanceSlavaFM tests (2026-12-21). Not real market data and not a copy of any provider&#39;s page. Only the structure the existing page object reads is mimicked.</p>
+<p class="as-of-line">As of <span data-qa="as-of">Dec 18, 2026</span></p>
+<section aria-labelledby="smart-watchlist-title" data-snapshot-id="UI-L" data-meta-row-id="UI-L-00">
+  <h2 id="smart-watchlist-title">You may be interested in</h2>
+  <div class="SxcTic" data-row-id="UI-L-01">
+    <div class="COaKTb">SYN-ALFA</div>
+    <div data-qa="name">Alfa Synthetic Corp</div>
+    <div data-qa="price">$1,234.50</div>
+    <span data-qa="change">+12.30</span>
+    <span data-qa="change-percent" data-direction="up">+1.01%</span>
+  </div>
+  <div class="SxcTic" data-row-id="UI-L-02">
+    <div class="COaKTb">SYN-BRVO</div>
+    <div data-qa="name">Bravo Synthetic Industries</div>
+    <div data-qa="price">$87.20</div>
+    <span data-qa="change">-0.65</span>
+    <span data-qa="change-percent" data-direction="down">-0.74%</span>
+  </div>
+</section>
+<section aria-labelledby="indexes-title">
+  <h2 id="indexes-title">Market indexes (synthetic, outside the suggestions section)</h2>
+  <div class="SxcTic" data-row-id="UI-L-90">
+    <div class="COaKTb">SYN-IDXA</div>
+    <div data-qa="name">Synthetic Composite Index A</div>
+    <div data-qa="price">4,512.10</div>
+    <span data-qa="change">+13.90</span>
+    <span data-qa="change-percent" data-direction="up">+0.31%</span>
+  </div>
+</section>
+</body>
+</html>

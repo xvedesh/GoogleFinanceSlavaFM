@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "snapshot_id": "UI-G",
+  "kind": "UI_HTML_CAPTURE",
+  "meta_row_id": "UI-G-00",
+  "locale": "de-DE",
+  "as_of": "18.12.2026",
+  "captured_from": "snapshot.html",
+  "captured_by": "com.readers.GoogleFinanceSnapshotReader",
+  "rows": [
+    {
+      "row_id": "UI-G-01",
+      "symbol": "SYN-ALFA",
+      "name": "Alfa Synthetic Corp",
+      "price": "1.234,50 €",
+      "currency": null,
+      "change": "+12,30",
+      "change_percent": "+1,01 %",
+      "direction": "up"
+    },
+    {
+      "row_id": "UI-G-02",
+      "symbol": "SYN-DLTA",
+      "name": "Delta Synthetic Energy",
+      "price": "310,00 €",
+      "currency": null,
+      "change": "−6,82",
+      "change_percent": "−2,15 %",
+      "direction": "down"
+    },
+    {
+      "row_id": "UI-G-03",
+      "symbol": "SYN-ECHO",
+      "name": "Echo Synthetic Retail",
+      "price": "98,10 €",
+      "currency": null,
+      "change": "0,00",
+      "change_percent": "0,00 %",
+      "direction": "flat"
+    }
+  ]
+}

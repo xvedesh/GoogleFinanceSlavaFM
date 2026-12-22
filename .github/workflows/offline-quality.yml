@@ -1,0 +1,123 @@
+name: offline-quality
+
+# Deterministic offline lanes on synthetic fixtures. No third-party site, no model call, no secrets.
+# The live smoke (DuckDuckGo / Brave / Google Finance) runs only on a manual dispatch with run_live_smoke = true.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_live_smoke:
+        description: "Also run the live smoke against third-party sites (non-deterministic; CAPTCHAs are never bypassed)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Unit lane (parsers, validator, explanation verifier, legacy utilities) + JaCoCo
+        shell: bash
+        run: mvn -B -ntp test
+
+      - name: Unit lane test-count floor (fewer tests than expected fails the build)
+        shell: bash
+        run: python3 .github/scripts/check_test_counts.py "target/surefire-reports/TEST-*.xml" 372
+
+      - name: Offline demo (fresh vs stale input, explanation evidence checks)
+        shell: bash
+        run: |
+          mkdir -p target/demo
+          mvn -B -ntp -q exec:java -Dexec.mainClass=com.portfolio.demo.DemoMain | tee target/demo/demo-output.txt
+
+      - name: Seeded failures must fail, for the named reasons
+        shell: bash
+        run: |
+          set +e
+          mvn -B -ntp test -Pseeded-failure > target/seeded-failure.log 2>&1
+          rc=$?
+          set -e
+          tail -n 40 target/seeded-failure.log
+          if [ "$rc" -eq 0 ]; then
+            echo "::error::seeded-failure lane passed, so the gates would not block a bad input"
+            exit 1
+          fi
+          grep -q "expected: <PASS> but was: <FAIL>" target/seeded-failure.log
+          grep -q "STALE_SNAPSHOT" target/seeded-failure.log
+          grep -q "expected: <ACCEPTED> but was: <REJECTED>" target/seeded-failure.log
+          grep -q "EVIDENCE_VALUE_MISMATCH" target/seeded-failure.log
+          echo "seeded failures failed as intended (mvn exit $rc)"
+
+      - name: Offline UI snapshot lane (headless Chrome on local file:// synthetic pages)
+        shell: bash
+        run: >
+          mvn -B -ntp test -Pui-snapshot
+          -Dwebdriver.chrome.driver="$CHROMEWEBDRIVER/chromedriver"
+          -Dgf.chrome.args=--no-sandbox
+
+      - name: UI snapshot lane test-count floor
+        shell: bash
+        run: python3 .github/scripts/check_test_counts.py "target/surefire-reports/TEST-com.runners.OfflineSnapshotRunner.xml" 9
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-quality-reports
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/
+            target/site/jacoco-ui-snapshot/
+            target/cucumber-offline/
+            target/ui-snapshot/
+            target/demo/
+            target/seeded-failure.log
+          if-no-files-found: warn
+
+  live-smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_live_smoke
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Warning
+        run: echo "::warning::Live smoke drives third-party sites (DuckDuckGo, Brave, Google Finance). Results are non-deterministic, may meet CAPTCHA or consent walls (never bypassed) and are not a quality gate."
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Live smoke (opt-in)
+        continue-on-error: true
+        shell: bash
+        run: >
+          mvn -B -ntp test -Plive-smoke -Dgf.browser=chrome-headless
+          -Dwebdriver.chrome.driver="$CHROMEWEBDRIVER/chromedriver"
+          -Dgf.chrome.args=--no-sandbox
+
+      - name: Upload live smoke reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-smoke-reports
+          path: |
+            target/surefire-reports/
+            target/cucumber*
+          if-no-files-found: warn
